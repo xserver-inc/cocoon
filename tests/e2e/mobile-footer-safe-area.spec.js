@@ -65,11 +65,14 @@ for (const {layout, width, tablet} of [
             menuTop: menuRect.top,
             menuHeight: menuRect.height,
             bottomGap: window.innerHeight - menuRect.bottom,
+            marginBottom: parseFloat(getComputedStyle(document.body).marginBottom),
             linkReceivesClick: Boolean(hit && link.contains(hit))
           };
         });
-        // タブレット幅ではFirefoxが返す安全領域を使わず画面下端に固定する
+        // タブレット幅ではFirefoxが返す安全領域を使わず画面下端へ固定
         expect(result.bottomGap).toBeCloseTo(tablet ? 0 : inset, 1);
+        // 599px以下は安全領域ぶんを加算した末尾余白、タブレット幅はフッター高さのみの確保
+        expect(result.marginBottom).toBeCloseTo(tablet ? 50 : 50 + inset, 1);
         expect(result.menuHeight).toBeCloseTo(50, 1);
         expect(result.linkBottom).toBeLessThanOrEqual(result.menuTop);
         expect(result.linkReceivesClick).toBe(true);
@@ -84,6 +87,9 @@ for (const scenario of [
   {name: 'スクロール表示', bodyClass: 'mblt-footer-mobile-buttons scrollable-mobile-buttons', margin: 0},
   {name: 'ヘッダーとフッターのスクロール表示', bodyClass: 'mblt-header-and-footer-mobile-buttons scrollable-mobile-buttons', margin: 0},
   {name: 'ヘッダーのみ', bodyClass: 'mblt-header-mobile-buttons', margin: 0},
+  {name: 'タブレット幅(600px)', bodyClass: 'mblt-footer-mobile-buttons', width: 600, margin: 50},
+  {name: 'ヘッダーとフッターのタブレット幅(600px)', bodyClass: 'mblt-header-and-footer-mobile-buttons', width: 600, margin: 50},
+  {name: 'タブレット幅(1023px)', bodyClass: 'mblt-footer-mobile-buttons', width: 1023, margin: 50},
   {name: 'PC幅', bodyClass: 'mblt-footer-mobile-buttons', width: 1024, margin: 0},
   {name: 'Firefox以外', bodyClass: 'mblt-footer-mobile-buttons', firefoxRules: false, margin: 50}
 ]) {

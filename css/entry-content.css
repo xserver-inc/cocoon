@@ -8184,7 +8184,7 @@ https://codepen.io/nxworld/pen/oLdoWb
     margin-bottom: 50px;
   }
   @supports (-moz-appearance: none) {
-    @media (max-width: 599px) {
+    @media screen and (max-width: 1023px) and (max-width: 599px) {
       .mblt-footer-mobile-buttons:not(.scrollable-mobile-buttons),
       .mblt-header-and-footer-mobile-buttons:not(.scrollable-mobile-buttons) {
         margin-bottom: calc(50px + env(safe-area-inset-bottom, 0px));
