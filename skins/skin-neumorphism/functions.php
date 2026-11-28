@@ -18,6 +18,7 @@ array(
 	'header_container_background_color' => '',
 	'header_background_color' => '',
 	'global_navi_background_color' => '',
+	'global_navi_text_color' => '',
 	'main_column_border_color' => '',
 	'sidebar_border_color' => '',
 	'appeal_area_background_color' => '',
@@ -97,7 +98,7 @@ $wp_customize->add_control(
 	$wp_customize->add_setting(
 		'color_bg',
 		array(
-			'default'           => '#d8eeff', // デフォルト値を設定
+			'default'           => S_DEFAULT['default']['bg'],
 			'sanitize_callback' => 'sanitize_hex_color',
 			'transport'         => 'postMessage',
 		)
@@ -120,7 +121,9 @@ add_action( 'customize_register', 'customizer_color' );
 
 //取得した色をhead内にCSS変数にして入れ込み
 function root_customize_css(){
-	$color_bg = esc_html( get_theme_mod( 'color_bg', S_DEFAULT['default']['bg'] ) );
+	$default_bg = S_DEFAULT['default']['bg'];
+	$color_bg = sanitize_hex_color( get_theme_mod( 'color_bg', $default_bg ) ) ?: $default_bg;
+	$navi_text_color = get_text_color_from_background_color( $color_bg );
 	$color_ki = generate_new_color( $color_bg, -0.7 );
 	$color_us = generate_new_color( $color_bg, 0.07 );
 	$color_hk = generate_new_color( $color_bg, 0.18 );
@@ -131,7 +134,9 @@ function root_customize_css(){
     ?>
         <style type="text/css">
                 :root{ 
-                        --color-bg:<?php echo $color_bg ?>;
+                        --color-bg:<?php echo esc_html( $color_bg ); ?>;
+						--neumorphism-default-bg:<?php echo esc_html( $default_bg ); ?>;
+						--neumorphism-navi-text-color:<?php echo esc_html( $navi_text_color ); ?>;
 						--color-ki:<?php echo $color_ki ?>;
 						--color-us:<?php echo $color_us ?>;
 						--color-hk:<?php echo $color_hk ?>;
@@ -139,6 +144,13 @@ function root_customize_css(){
 						--color-shadow-dark :<?php echo $dark_color ?>;
 						--corner :<?php echo $customizable_range,'px' ?>;
         }
+        <?php // Cocoon設定の共通CSSより後に適用するナビ文字色
+        if ( ! is_admin() ) : ?>
+        #navi .navi-in a,
+        #navi .navi-in a:hover {
+            color: var(--neumorphism-navi-text-color);
+        }
+        <?php endif; ?>
         </style>
     <?php
 }

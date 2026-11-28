@@ -4,6 +4,7 @@
 	wp.customize( 'color_bg', function( value ) {
 
 		value.bind( function( color ) {
+			color = color || root.css( '--neumorphism-default-bg' ).trim();
 
 			var keyColor = generateNewColor ( color, -0.7 );
 			var UsColor = generateNewColor ( color, 0.07 );
@@ -13,6 +14,7 @@
 
 			mergeStyle({
 				'--color-bg': color,
+				'--neumorphism-navi-text-color': getNaviTextColor( color ),
 				'--color-ki': keyColor,
 				'--color-us': UsColor,
 				'--color-hk': HkColor,
@@ -21,6 +23,18 @@
 			});
 		});
 	});
+
+	function getNaviTextColor( color ) {
+		var hex = color.slice( 1 );
+		if ( hex.length === 3 ) {
+			hex = hex.replace( /./g, '$&$&' );
+		}
+		var red = parseInt( hex.slice( 0, 2 ), 16 );
+		var green = parseInt( hex.slice( 2, 4 ), 16 );
+		var blue = parseInt( hex.slice( 4, 6 ), 16 );
+		// CocoonのPHP側と同じYIQ輝度によるナビ文字色の選択
+		return red * 299 + green * 587 + blue * 114 < 128000 ? '#fff' : '#333';
+	}
 
 	function mergeStyle( newStylesObj ) {
 		var mergeStylesObj = {};
