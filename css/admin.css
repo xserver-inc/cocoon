@@ -7571,11 +7571,7 @@ body.wp-admin {
 @supports (-moz-appearance: none) {
   .admin-settings .demo .mobile-footer-menu-buttons {
     padding-bottom: 0;
-  }
-  @media (max-width: 599px) {
-    .admin-settings .demo .mobile-footer-menu-buttons {
-      bottom: env(safe-area-inset-bottom, 0px);
-    }
+    bottom: var(--cocoon--mobile-footer-bottom-inset, 0px);
   }
   .admin-settings .demo body:not(.scrollable-mobile-buttons) .mobile-footer-menu-buttons {
     transition-property: opacity, transform;
@@ -16303,11 +16299,7 @@ body.wp-admin {
 @supports (-moz-appearance: none) {
   .admin-settings .demo .mobile-footer-menu-buttons {
     padding-bottom: 0;
-  }
-  @media (max-width: 599px) {
-    .admin-settings .demo .mobile-footer-menu-buttons {
-      bottom: env(safe-area-inset-bottom, 0px);
-    }
+    bottom: var(--cocoon--mobile-footer-bottom-inset, 0px);
   }
   .admin-settings .demo body:not(.scrollable-mobile-buttons) .mobile-footer-menu-buttons {
     transition-property: opacity, transform;
@@ -19414,12 +19406,17 @@ body.wp-admin {
   .admin-settings .demo .mblt-header-and-footer-mobile-buttons {
     margin-bottom: 50px;
   }
-  @supports (-moz-appearance: none) {
-    @media screen and (max-width: 1023px) and (max-width: 599px) {
-      .admin-settings .demo .mblt-footer-mobile-buttons:not(.scrollable-mobile-buttons),
-      .admin-settings .demo .mblt-header-and-footer-mobile-buttons:not(.scrollable-mobile-buttons) {
-        margin-bottom: calc(50px + env(safe-area-inset-bottom, 0px));
+  @supports (-moz-appearance: none) and (bottom: env(safe-area-inset-bottom, 0px)) {
+    .admin-settings .demo :is(.mblt-footer-mobile-buttons, .mblt-header-and-footer-mobile-buttons):not(:where([data-cocoon-mobile-footer-screen=large] *)):where([data-cocoon-mobile-footer-screen=compact] *, .scrollable-mobile-buttons) {
+      --cocoon--mobile-footer-bottom-inset: env(safe-area-inset-bottom, 0px);
+    }
+    @media screen and (max-width: 1023px) and (width < 600px) {
+      .admin-settings .demo :is(.mblt-footer-mobile-buttons, .mblt-header-and-footer-mobile-buttons):not(:where([data-cocoon-mobile-footer-screen=large] *)) {
+        --cocoon--mobile-footer-bottom-inset: env(safe-area-inset-bottom, 0px);
       }
+    }
+    .admin-settings .demo :is(.mblt-footer-mobile-buttons, .mblt-header-and-footer-mobile-buttons):not(.scrollable-mobile-buttons) {
+      margin-bottom: calc(50px + var(--cocoon--mobile-footer-bottom-inset, 0px));
     }
   }
   .admin-settings .demo .scrollable-mobile-buttons {
