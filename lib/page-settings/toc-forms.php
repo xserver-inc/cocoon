@@ -35,9 +35,25 @@ if ( !defined( 'ABSPATH' ) ) exit; ?>
                 ) );
                 $prev_wp_query = $GLOBALS['wp_query'];
                 $GLOBALS['wp_query'] = $toc_preview_query;
-                get_sanitize_preview_template_part('tmp/content');
-                $GLOBALS['wp_query'] = $prev_wp_query;
-                wp_reset_postdata();
+
+                // 目次プレビュー内で描画されるレーダーチャートだけの読み込み
+                $prepare_radar_preview = static function ($block_content) {
+                  cocoon_enqueue_radar_chart_script();
+                  // 保存済みブロックの描画時にChart.jsが未読み込みの場合の対処
+                  return str_replace(
+                    'var renderChart = function() {',
+                    "var renderChart = function() {\n      if (typeof window.Chart !== 'function') return;",
+                    $block_content
+                  );
+                };
+                add_filter('render_block_cocoon-blocks/radar', $prepare_radar_preview);
+                try {
+                  get_sanitize_preview_template_part('tmp/content');
+                } finally {
+                  remove_filter('render_block_cocoon-blocks/radar', $prepare_radar_preview);
+                  $GLOBALS['wp_query'] = $prev_wp_query;
+                  wp_reset_postdata();
+                }
                 ?>
               </article>
             </div>

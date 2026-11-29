@@ -20,7 +20,14 @@ function has_block_in_patterns($post_content, $block) {
 }
 endif;
 
-// Chart.jsファイルを読み込む
+// 共通のChart.js読み込み
+if ( !function_exists( 'cocoon_enqueue_radar_chart_script' ) ):
+function cocoon_enqueue_radar_chart_script() {
+  wp_enqueue_script('chart-js', 'https://cdn.jsdelivr.net/npm/chart.js', array(), null, true);
+}
+endif;
+
+// ブロックエディターと公開ページのChart.js読み込み
 add_action('enqueue_block_editor_assets', 'enqueue_block_editor_assets_radar');
 add_action('wp_enqueue_scripts', 'enqueue_block_editor_assets_radar');
 if ( !function_exists( 'enqueue_block_editor_assets_radar' ) ):
@@ -39,14 +46,7 @@ function enqueue_block_editor_assets_radar() {
       // 同期パターンにも含まれていないか確認する
       || has_block_in_patterns($post_content, 'cocoon-blocks/radar')
     ) {
-      // chart.jsをフッターで読み込む
-      wp_enqueue_script(
-          'chart-js',
-          'https://cdn.jsdelivr.net/npm/chart.js',
-          array(), // 依存関係
-          null,
-          true // フッターに追加
-      );
+      cocoon_enqueue_radar_chart_script();
     }
   }
 }

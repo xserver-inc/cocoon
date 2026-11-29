@@ -34,7 +34,8 @@ class TocPaginationIntegrationTest extends IntegrationTestCase
         }
         foreach (['wp_query', 'wp_the_query', 'post', 'id', 'authordata', 'currentday', 'currentmonth',
                   'page', 'pages', 'multipage', 'more', 'numpages',
-                  '_TOC_INDEX', '_TOC_AVAILABLE_H_COUNT', '_TOC_WIDGET_OR_SHORTCODE_USED'] as $name) {
+                  '_TOC_INDEX', '_TOC_AVAILABLE_H_COUNT', '_TOC_WIDGET_OR_SHORTCODE_USED',
+                  'wp_scripts', '_THEME_OPTIONS', '_FORM_SKIN_OPTIONS'] as $name) {
             $this->originalGlobals[$name] = [
                 'exists' => array_key_exists($name, $GLOBALS),
                 'value' => $GLOBALS[$name] ?? null,
@@ -95,6 +96,57 @@ class TocPaginationIntegrationTest extends IntegrationTestCase
     {
         preg_match_all('/<a href="([^"]*#toc\d+)"/', $html, $matches);
         return array_map(static fn($url) => html_entity_decode($url, ENT_QUOTES, 'UTF-8'), $matches[1]);
+    }
+
+    public function test_settings_preview_enqueues_chart_only_for_a_radar_block(): void
+    {
+        global $wpdb;
+        $radarMarkup = <<<'HTML'
+<!-- wp:cocoon-blocks/radar -->
+<div class="wp-block-cocoon-blocks-radar radar-chart-block">
+<canvas id="toc-preview-radar"></canvas>
+<script>
+var renderChart = function() {
+  new Chart(document.getElementById('toc-preview-radar'), {type: 'radar'});
+};
+</script>
+</div>
+<!-- /wp:cocoon-blocks/radar -->
+HTML;
+        $plainPost = $this->createArticle('<p>目次プレビューの通常の本文</p>');
+        $radarPost = $this->createArticle('');
+        // スクリプトを含む保存済みブロックのテスト用データ
+        $this->assertSame(1, $wpdb->update($wpdb->posts, ['post_content' => $radarMarkup], ['ID' => $radarPost]));
+        clean_post_cache($radarPost);
+        $GLOBALS['wp_scripts'] = new \WP_Scripts();
+        clear_global_skin_theme_options();
+
+        // 目次プレビューのランダム取得をテスト用投稿に固定
+        $renderPreview = static function (int $postId): string {
+            $selectPost = static function (\WP_Query $query) use ($postId): void {
+                if ($query->get('orderby') === 'rand' && (int) $query->get('posts_per_page') === 1 && $query->get('no_found_rows')) {
+                    $query->set('post__in', [$postId]);
+                }
+            };
+            add_action('pre_get_posts', $selectPost);
+            ob_start();
+            try {
+                require get_cocoon_template_directory() . '/lib/page-settings/toc-forms.php';
+                return ob_get_contents();
+            } finally {
+                ob_end_clean();
+                remove_action('pre_get_posts', $selectPost);
+            }
+        };
+
+        $this->assertStringContainsString('目次プレビューの通常の本文', $renderPreview($plainPost));
+        $this->assertFalse(wp_script_is('chart-js', 'enqueued'));
+
+        $html = $renderPreview($radarPost);
+        $this->assertTrue(wp_script_is('chart-js', 'enqueued'));
+        $this->assertStringContainsString('id="toc-preview-radar"', $html);
+        $this->assertStringContainsString("if (typeof window.Chart !== 'function') return;", $html);
+        $this->assertSame($radarMarkup, apply_filters('render_block_cocoon-blocks/radar', $radarMarkup));
     }
 
     /**
