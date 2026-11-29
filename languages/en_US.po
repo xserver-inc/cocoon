@@ -2298,6 +2298,7 @@ msgstr ""
 #: lib/custom-fields/seo-field.php:166
 #: lib/html-forms.php:518
 #: lib/html-forms.php:584
+#: lib/page-settings/skin-forms.php:156
 msgid "詳細設定"
 msgstr "Advanced settings"
 
@@ -10336,6 +10337,10 @@ msgstr "By changing the skin, you can easily change the design of the site."
 #: lib/page-settings/skin-forms.php:78
 msgid "選択中"
 msgstr "Selected"
+
+#: lib/page-settings/skin-forms.php:167
+msgid "種類を選ぶ"
+msgstr "Choose a type"
 
 #: lib/page-settings/skin-forms.php:125
 #. translators: %d: 代表候補を除いたシリーズ内の候補数
@@ -21895,3 +21900,7 @@ msgstr ""
 msgctxt "アクセス解析グラフ軸の短縮日付書式"
 msgid "n/j"
 msgstr "n/j"
+
+#: lib/page-settings/skin-forms.php:164
+msgid "保存後に詳細設定を開けます。"
+msgstr "Save your changes to open advanced settings."

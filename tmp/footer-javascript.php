@@ -56,24 +56,30 @@ if (!is_amp()): ?>
         });
       })(jQuery);
       </script>
-    <?php else: // httpの際?>
-      <script src="//cdn.jsdelivr.net/clipboard.js/1.5.13/clipboard.min.js"></script>
+    <?php else: // HTTP環境での共有URLコピー ?>
+      <script src="<?php echo esc_url(get_cocoon_template_directory_uri().'/plugins/clipboard.js-master/dist/clipboard.min.js'); ?>"></script>
       <script>
-      (function($){
-        const selector = '.copy-button';//clipboardで使う要素を指定
-        $(selector).click(function(event){
+      (function($, ClipboardJS){
+        if (typeof $ !== 'function' || typeof ClipboardJS !== 'function') {
+          return;
+        }
+
+        // 既存スキンが参照する Clipboard 名との互換性
+        window.Clipboard = ClipboardJS;
+        const selector = '.copy-button';
+        $(selector).on('click', function(event){
           //クリック動作をキャンセル
           event.preventDefault();
         });
 
         //クリップボード動作
-        const clipboard = new Clipboard(selector);
+        const clipboard = new ClipboardJS(selector);
         clipboard.on('success', function(e) {
           $('.copy-info').fadeIn(500).delay(1000).fadeOut(500);
 
           e.clearSelection();
         });
-      })(jQuery);
+      })(window.jQuery, window.ClipboardJS);
       </script>
     <?php endif; ?>
 

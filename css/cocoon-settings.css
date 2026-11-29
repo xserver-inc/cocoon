@@ -660,6 +660,74 @@
   z-index: 2;
   pointer-events: auto;
 }
+.toplevel_page_theme-settings .wrap.admin-settings .cocoon-skin-option-details {
+  position: relative;
+  z-index: 2;
+  align-self: flex-start;
+  max-inline-size: calc(100% - 24px);
+  margin: 0 12px 8px;
+  color: var(--cocoon-settings-text-muted);
+  font-size: 12px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+.toplevel_page_theme-settings .wrap.admin-settings .cocoon-skin-option-details > .button {
+  max-inline-size: 100%;
+  white-space: normal;
+}
+.toplevel_page_theme-settings .wrap.admin-settings .cocoon-skin-option-details > .button > .dashicons {
+  inline-size: 1em;
+  block-size: 1em;
+  margin-inline-end: 0.3em;
+  font-size: 1.15em;
+  vertical-align: -0.15em;
+}
+.toplevel_page_theme-settings .wrap.admin-settings .cocoon-skin-option-details > a.button,
+.toplevel_page_theme-settings .wrap.admin-settings .cocoon-skin-option-details > .cocoon-skin-option-details-hint {
+  display: none;
+}
+.toplevel_page_theme-settings .wrap.admin-settings .cocoon-skin-option-details > .cocoon-skin-option-details-hint {
+  margin-block-start: 4px;
+}
+.toplevel_page_theme-settings .wrap.admin-settings :where(.cocoon-skin-options input[name=skin_url]:checked) ~ .cocoon-skin-option-details > a.button {
+  display: inline-block;
+}
+.toplevel_page_theme-settings .wrap.admin-settings :where(.cocoon-skin-options input[name=skin_url]:checked) ~ .cocoon-skin-option-details > a + button.button {
+  display: none;
+}
+.toplevel_page_theme-settings .wrap.admin-settings :where(.cocoon-skin-options input[name=skin_url]:checked) ~ .cocoon-skin-option-details > .cocoon-skin-option-details-hint {
+  display: block;
+}
+.toplevel_page_theme-settings .wrap.admin-settings :where(.cocoon-skin-options li:has(> .cocoon-skin-option-details) > label > .hvn-custom-link) {
+  display: none;
+}
+.toplevel_page_theme-settings .wrap.admin-settings :where(.cocoon-skin-settings-trigger).button {
+  position: relative;
+  z-index: 2;
+  align-self: flex-start;
+  max-inline-size: calc(100% - 24px);
+  margin: 0 12px 11px;
+  line-height: 1.4;
+  white-space: normal;
+}
+.toplevel_page_theme-settings .wrap.admin-settings :where(.cocoon-skin-settings-panel) {
+  margin-block: 16px;
+  scroll-margin-block-start: 80px;
+}
+.toplevel_page_theme-settings .wrap.admin-settings .cocoon-skin-settings-panel[hidden] {
+  display: none;
+}
+.toplevel_page_theme-settings .wrap.admin-settings :where(.cocoon-skin-settings-panel) > .hndle {
+  margin: 0;
+  padding: 12px 16px;
+  border-block-end: 1px solid var(--cocoon-settings-border-subtle);
+  font-size: 14px;
+  cursor: default;
+}
+.toplevel_page_theme-settings .wrap.admin-settings :where(.cocoon-skin-settings-panel > fieldset) {
+  min-inline-size: 0;
+  border: 0;
+}
 .toplevel_page_theme-settings .wrap.admin-settings :where(.cocoon-skin-option-action).button {
   position: absolute;
   inset-block-start: 8px;
@@ -711,6 +779,13 @@
   margin-block-start: auto;
   padding: 8px 12px 11px;
   border-block-start: 1px solid #f0f0f1;
+}
+.toplevel_page_theme-settings .wrap.admin-settings :where(.cocoon-skin-series-variants-label) {
+  flex: 0 0 100%;
+  color: var(--cocoon-settings-text);
+  font-size: 12px;
+  font-weight: normal;
+  line-height: 1.4;
 }
 .toplevel_page_theme-settings .wrap.admin-settings :where(.cocoon-skin-variant-button) {
   display: inline-flex;
@@ -795,7 +870,7 @@
 }
 .toplevel_page_theme-settings .wrap.admin-settings :where(.cocoon-skin-preview-dialog) {
   box-sizing: border-box;
-  inline-size: min(720px, 100% - 24px);
+  inline-size: min(1040px, 100% - 24px);
   max-block-size: calc(100vh - 24px);
   max-block-size: calc(100dvh - 24px);
   margin: auto;
@@ -829,10 +904,9 @@
 }
 .toplevel_page_theme-settings .wrap.admin-settings :where(.cocoon-skin-preview-media img) {
   display: block;
-  max-inline-size: 100%;
-  max-block-size: 65vh;
-  max-block-size: 65dvh;
-  margin-inline: auto;
+  inline-size: 100%;
+  max-block-size: min(80vh, 100vh - 112px);
+  max-block-size: min(80dvh, 100dvh - 112px);
   object-fit: contain;
 }
 .toplevel_page_theme-settings .wrap.admin-settings :where(.postbox > .inside) :where(input[type=text], input[type=password], input[type=search], input[type=url], input[type=email], input[type=number], textarea, select):not(:where(.demo *, .wp-picker-container *, .iris-picker *, .wp-editor-wrap *)) {

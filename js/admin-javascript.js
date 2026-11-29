@@ -83,7 +83,19 @@ skinOptions?.querySelectorAll( '.cocoon-radiobox-group' ).forEach( ( details, in
   primaryList.className = 'cocoon-skin-series-primary';
   variantBar.className = 'cocoon-skin-series-variants';
   variantBar.setAttribute( 'role', 'group' );
-  variantBar.setAttribute( 'aria-label', seriesLabel );
+  const variantLabelText = skinOptions.dataset.variantLabel;
+  variantBar.setAttribute(
+    'aria-label',
+    variantLabelText ? seriesLabel + ' ' + variantLabelText : seriesLabel
+  );
+  if ( variantLabelText ) {
+    // シリーズ内の候補ボタンと一緒に表示する見出し
+    const variantLabel = document.createElement( 'span' );
+    variantLabel.className = 'cocoon-skin-series-variants-label';
+    variantLabel.textContent = variantLabelText;
+    variantLabel.setAttribute( 'aria-hidden', 'true' );
+    variantBar.append( variantLabel );
+  }
   variants.classList.add( 'cocoon-skin-series-options' );
   variants.id = 'cocoon-skin-series-options-' + index;
   variants.setAttribute( 'aria-label', seriesLabel );
@@ -116,9 +128,10 @@ skinOptions?.querySelectorAll( '.cocoon-radiobox-group' ).forEach( ( details, in
         .find( ( candidate ) => candidate.parentElement === variants );
       variants.insertBefore( primary, next ?? null );
     }
-    const action = row.querySelector( '.cocoon-skin-option-action' );
     if ( author ) {
-      row.insertBefore( author, action );
+      const nextControl = row.querySelector( ':scope > .cocoon-skin-option-details' ) ??
+        row.querySelector( '.cocoon-skin-option-action' );
+      row.insertBefore( author, nextControl );
     }
     primaryList.append( row );
     primary = row;
@@ -172,6 +185,52 @@ skinOptions?.querySelectorAll( '.cocoon-radiobox-group' ).forEach( ( details, in
   showPrimary( primary );
   details.replaceWith( primaryList, variantBar, variants );
 } );
+
+const skinSettings = document.querySelector( '.cocoon-skin-settings' );
+if ( skinOptions && skinSettings ) {
+  const radioSelector = 'input[name="skin_url"]';
+  const panelSelector = '[data-skin-settings-url]';
+  const panels = skinSettings.querySelectorAll( panelSelector );
+  const baseSkin = skinSettings.querySelector( '[data-skin-settings-base]' );
+  const fadeinPanel = baseSkin?.closest( panelSelector );
+  const matchesSkin = ( panel, url ) =>
+    url !== '' &&
+    ( panel.dataset.skinSettingsUrl === url || panel.dataset.skinSourceUrl === url );
+
+  function syncSkinSettings() {
+    const selectedUrl =
+      skinOptions.querySelector( radioSelector + ':checked' )?.value ??
+      skinSettings.dataset.selectedSkin;
+    // 「ふわっと追加」で選んだベーススキンの設定欄も表示対象
+    const baseUrl = fadeinPanel && matchesSkin( fadeinPanel, selectedUrl ) ? baseSkin.value : '';
+    panels.forEach( ( panel ) => {
+      const visible = matchesSkin( panel, selectedUrl ) || matchesSkin( panel, baseUrl );
+      panel.hidden = ! visible;
+      // 非表示の設定欄をフォームの検証と送信から除外
+      panel.querySelector( 'fieldset' ).disabled = ! visible;
+    } );
+  }
+
+  skinOptions.addEventListener( 'change', syncSkinSettings );
+  baseSkin?.addEventListener( 'change', syncSkinSettings );
+  skinOptions.querySelectorAll( '.cocoon-skin-settings-trigger' ).forEach( ( button ) => {
+    const radio = button.closest( 'li' )?.querySelector( radioSelector );
+    const panel = document.getElementById( button.getAttribute( 'aria-controls' ) );
+    if ( ! radio || ! panel ) {
+      return;
+    }
+    button.addEventListener( 'click', () => {
+      if ( ! radio.checked ) {
+        radio.checked = true;
+        radio.dispatchEvent( new Event( 'change', { bubbles: true } ) );
+      }
+      panel.focus( { preventScroll: true } );
+      panel.scrollIntoView( { block: 'start' } );
+    } );
+    button.disabled = false;
+  } );
+  syncSkinSettings();
+}
 
 const skinPreview = document.getElementById( 'cocoon-skin-preview' );
 if ( skinPreview && typeof skinPreview.showModal === 'function' ) {

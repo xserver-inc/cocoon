@@ -1559,7 +1559,110 @@ const testSkinSeriesSelectionPreservesFormValue = () => {
   }
 };
 
-// 失敗時に終了コードを返す自己完結テスト
+const testSkinSettingsFollowSelection = () => {
+  const dom = new JSDOM(
+    `<form>
+      <div class="cocoon-skin-options" data-show-variants>
+        <ul>
+          <li><input id="skin-none" type="radio" name="skin_url" value="" checked></li>
+          <li>
+            <input id="skin-fade" type="radio" name="skin_url" value="fade">
+            <button type="button" class="cocoon-skin-settings-trigger" aria-controls="fade-settings" disabled>オプション設定</button>
+          </li>
+          <li>
+            <input type="radio" name="skin_url" value="filtered-color">
+            <button type="button" class="cocoon-skin-settings-trigger" aria-controls="color-settings" disabled>オプション設定</button>
+          </li>
+        </ul>
+      </div>
+      <div class="cocoon-skin-settings" data-selected-skin="">
+        <section id="fade-settings" data-skin-settings-url="fade" data-skin-source-url="fade" tabindex="-1" hidden>
+          <fieldset disabled>
+            <input name="raku_fadein_type" value="fade-1">
+            <select name="raku_base_skin_url" data-skin-settings-base>
+              <option value="">なし</option>
+              <option value="color">ゆっくり色が変化</option>
+            </select>
+          </fieldset>
+        </section>
+        <section id="color-settings" data-skin-settings-url="filtered-color" data-skin-source-url="color" tabindex="-1" hidden>
+          <fieldset disabled>
+            <input name="raku_color_changing_duration" type="number" value="60" min="1" max="120">
+          </fieldset>
+        </section>
+      </div>
+    </form>`,
+    { runScripts: 'outside-only' }
+  );
+  try {
+    const { window } = dom;
+    const { document } = window;
+    const form = document.querySelector( 'form' );
+    const fade = document.getElementById( 'fade-settings' );
+    const color = document.getElementById( 'color-settings' );
+    const fadeRadio = document.getElementById( 'skin-fade' );
+    const base = form.elements.namedItem( 'raku_base_skin_url' );
+    const duration = form.elements.namedItem( 'raku_color_changing_duration' );
+    const formValue = ( name ) => new window.FormData( form ).get( name );
+    const scrolledPanels = [];
+    window.HTMLElement.prototype.scrollIntoView = function () {
+      scrolledPanels.push( this.id );
+    };
+    window.eval(
+      fs.readFileSync(
+        path.resolve( __dirname, '../../js/admin-javascript.js' ),
+        'utf8'
+      )
+    );
+
+    assert.strictEqual( fade.hidden, true );
+    assert.strictEqual( color.hidden, true );
+    assert.strictEqual( formValue( 'raku_fadein_type' ), null );
+    assert.strictEqual( formValue( duration.name ), null );
+
+    fadeRadio.focus();
+    fadeRadio.click();
+    assert.strictEqual( fade.hidden, false );
+    assert.strictEqual( color.hidden, true );
+    assert.strictEqual( document.activeElement, fadeRadio );
+    assert.deepStrictEqual( scrolledPanels, [] );
+    assert.strictEqual( formValue( 'raku_fadein_type' ), 'fade-1' );
+    form.elements.namedItem( 'raku_fadein_type' ).value = 'fade-2';
+
+    base.value = 'color';
+    base.dispatchEvent( new window.Event( 'change', { bubbles: true } ) );
+    assert.strictEqual( color.hidden, false );
+    assert.strictEqual( formValue( duration.name ), '60' );
+    duration.value = '72';
+
+    document.querySelector( 'button[aria-controls="color-settings"]' ).click();
+    assert.strictEqual( fade.hidden, true );
+    assert.strictEqual( color.hidden, false );
+    assert.strictEqual( document.activeElement, color );
+    assert.deepStrictEqual( scrolledPanels, [ 'color-settings' ] );
+    assert.strictEqual( formValue( 'skin_url' ), 'filtered-color' );
+    assert.strictEqual( formValue( base.name ), null );
+    assert.strictEqual( formValue( duration.name ), '72' );
+
+    document.querySelector( 'button[aria-controls="fade-settings"]' ).click();
+    assert.strictEqual( document.activeElement, fade );
+    assert.strictEqual( formValue( 'raku_fadein_type' ), 'fade-2' );
+    assert.strictEqual( formValue( duration.name ), '72' );
+
+    duration.value = '121';
+    assert.strictEqual( duration.validity.rangeOverflow, true );
+    document.getElementById( 'skin-none' ).click();
+    assert.strictEqual( fade.hidden, true );
+    assert.strictEqual( color.hidden, true );
+    assert.strictEqual( formValue( base.name ), null );
+    assert.strictEqual( formValue( duration.name ), null );
+    assert.strictEqual( form.checkValidity(), true );
+  } finally {
+    dom.window.close();
+  }
+};
+
+// 失敗時の終了コードとテスト全体の実行
 ( async () => {
   process.stdout.write( 'Running navigation and form behavior test...\n' );
   await testNavigationAndFormBehavior();
@@ -1606,6 +1709,8 @@ const testSkinSeriesSelectionPreservesFormValue = () => {
   testInlineBootScriptFallback();
   process.stdout.write( 'スキンの代表行と保存値の同期を検証中...\n' );
   testSkinSeriesSelectionPreservesFormValue();
+  process.stdout.write( 'スキン選択に応じた設定欄と送信値を検証中...\n' );
+  testSkinSettingsFollowSelection();
   process.stdout.write( 'Cocoon settings navigation DOM tests passed.\n' );
 } )().catch( ( error ) => {
   process.stderr.write( `${ error.stack || error }\n` );

@@ -28,35 +28,49 @@ if ( !defined( 'ABSPATH' ) ) exit; ?>
         <?php generate_label_tag(OP_SKIN_URL, __('スキン一覧', THEME_NAME) ); ?>
       </div>
       <?php
-      $skin_options = array(
-        '' => array('skin_name' => __( 'なし', THEME_NAME ), 'author_label' => ''),
+      $skin_directory = get_cocoon_template_directory().'/skins';
+      $skin_options = get_cocoon_skin_picker_options();
+      $selected_skin_url = get_skin_url();
+      $fadein_skin_url = local_to_url($skin_directory.'/raku-add-fadein/style.css');
+      $settings_titles = array(
+        'raku-add-fadein' => __( 'ふわっと追加', THEME_NAME ),
+        'raku-color-changing' => __( 'ゆっくり色が変化', THEME_NAME ),
       );
+      $settings_panels = array();
+      // インストール済みの同梱スキンだけを対象にした設定欄の準備
+      foreach ($settings_titles as $slug => $title) {
+        $directory = $skin_directory.'/'.$slug;
+        $source_url = local_to_url($directory.'/style.css');
+        if (!$source_url || !is_file($directory.'/settings.php')) {
+          continue;
+        }
+        require_once $directory.'/settings.php';
+        $settings_panels[$source_url] = array('id' => $slug.'-settings', 'title' => $title, 'url' => $source_url);
+      }
+      $settings_label = __( 'オプション設定', THEME_NAME );
+      $details_label = __( '詳細設定', THEME_NAME );
+      $can_customize = current_user_can('customize');
       $option_groups = array();
       $group_authors = array();
-      foreach (get_skin_infos() as $info) {
-        $file_url = $info['file_url'];
-        // 表示対象外のスキンと同じURLの候補の除外
-        if (!DEBUG_MODE && (!$info['visibility'] || is_exclude_skin($file_url))) {
-          continue;
+      foreach ($skin_options as $file_url => $info) {
+        $source_url = $info['file_url'] ?? '';
+        // URLフィルター適用後のカードと設定欄の対応
+        if (isset($settings_panels[$source_url])) {
+          $settings_panels[$source_url]['url'] = $file_url;
         }
-        $file_url = apply_filters('cocoon_skin_file_url', $file_url);
-        if (isset($skin_options[$file_url])) {
-          continue;
-        }
-
-        $author = (string) $info['author'];
+        $author = (string) ($info['author'] ?? '');
         $author_uri = esc_url($info['author_uri'] ?? '');
         $author_name = esc_html($author);
         if ($author_name && $author_uri) {
           $author_name = '<a href="'.$author_uri.'" target="_blank" rel="noopener">'.$author_name.'</a>';
         }
-        $info['author_label'] = $author_name ? esc_html__( '作者', THEME_NAME ).': '.$author_name : '';
-        $skin_options[$file_url] = $info;
+        $author_label = $author_name ? esc_html__( '作者', THEME_NAME ).': '.$author_name : '';
+        $skin_options[$file_url]['author_label'] = $author_label;
 
         $group = $info['skin_group'] ?? '';
         if ($group !== '') {
           $option_groups[$file_url] = $group;
-          $group_authors[$group][$author] ??= $info['author_label'];
+          $group_authors[$group][$author] ??= $author_label;
         }
       }
 
@@ -135,19 +149,85 @@ if ( !defined( 'ABSPATH' ) ) exit; ?>
             $controls .= '<a class="button cocoon-skin-option-action" href="'.$skin_page_uri.'" target="_blank" rel="noopener">'.esc_html__( '詳細', THEME_NAME ).'</a>';
           }
         }
+        // 設定のあるスキンの無効ボタンと保存済みの遷移先
+        if ($can_customize && !empty($info['customizer'])) {
+          $details_name = esc_attr($details_label.' – '.$skin_name);
+          $details_content = '<span class="dashicons dashicons-admin-tools" aria-hidden="true"></span>'.esc_html($details_label);
+          $details = sprintf(
+            '<button type="button" class="button" aria-label="%1$s" disabled>%2$s</button>',
+            $details_name,
+            $details_content
+          );
+          if ($file_url === $selected_skin_url) {
+            $details_url = add_query_arg(
+              'autofocus',
+              array_map('rawurlencode', $info['customizer']),
+              admin_url('customize.php')
+            );
+            $details = sprintf(
+              '<a class="button" href="%1$s" target="_blank" rel="noopener" aria-label="%2$s">%3$s</a>',
+              esc_url($details_url),
+              $details_name,
+              $details_content
+            ).$details;
+          } else {
+            $details .= '<span class="cocoon-skin-option-details-hint">'.
+              esc_html__( '保存後に詳細設定を開けます。', THEME_NAME ).'</span>';
+          }
+          $controls = '<div class="cocoon-skin-option-details">'.$details.'</div>'.$controls;
+        }
         if ($author_label) {
           $controls = '<span class="cocoon-skin-option-author">'.$author_label.'</span>'.$controls;
+        }
+        $settings_panel = $settings_panels[$info['file_url'] ?? ''] ?? null;
+        if ($settings_panel) {
+          $controls .= sprintf(
+            '<button type="button" class="button cocoon-skin-settings-trigger" aria-controls="%1$s" aria-label="%2$s" disabled>%3$s</button>',
+            esc_attr($settings_panel['id']),
+            esc_attr($settings_label.' – '.$skin_name),
+            esc_html($settings_label)
+          );
         }
         $options[$file_url] = array('label' => $label, 'controls' => $controls);
       }
       ?>
       <div class="cocoon-skin-options"
         data-no-image-uri="<?php echo esc_url($skin_no_image_uri); ?>"
+        data-variant-label="<?php esc_attr_e( '種類を選ぶ', THEME_NAME ); ?>"
         data-show-variants="<?php /* translators: %d: 代表候補を除いたシリーズ内の候補数 */ echo esc_attr__( 'ほかの候補 (%d)', THEME_NAME ); ?>"
         data-hide-variants="<?php esc_attr_e( '候補を閉じる', THEME_NAME ); ?>">
-        <?php generate_radiobox_tag(OP_SKIN_URL, $options, get_skin_url(), null, $option_groups, $group_captions); ?>
+        <?php generate_radiobox_tag(OP_SKIN_URL, $options, $selected_skin_url, null, $option_groups, $group_captions); ?>
       </div>
       <?php generate_tips_tag(__( 'スキンを選択してください。', THEME_NAME )); ?>
+    </div>
+
+    <div class="cocoon-skin-settings" data-selected-skin="<?php echo esc_attr($selected_skin_url); ?>">
+      <?php
+      $fadein_active = isset($settings_panels[$fadein_skin_url])
+        && in_array($selected_skin_url, array($fadein_skin_url, $settings_panels[$fadein_skin_url]['url']), true);
+      $base_skin_url = $fadein_active ? SkinRakuFadeinSettings::get_base_skin_url() : '';
+      foreach ($settings_panels as $source_url => $panel):
+        // 選択済みスキンと「ふわっと追加」のベーススキンの初期表示
+        $panel_urls = array($source_url, $panel['url']);
+        $visible = in_array($selected_skin_url, $panel_urls, true) || in_array($base_skin_url, $panel_urls, true);
+        $heading_id = $panel['id'].'-title';
+        ?>
+        <section id="<?php echo esc_attr($panel['id']); ?>" class="postbox cocoon-skin-settings-panel"
+          aria-labelledby="<?php echo esc_attr($heading_id); ?>" tabindex="-1"
+          data-skin-settings-url="<?php echo esc_attr($panel['url']); ?>"
+          data-skin-source-url="<?php echo esc_attr($source_url); ?>"<?php echo $visible ? '' : ' hidden'; ?>>
+          <h3 id="<?php echo esc_attr($heading_id); ?>" class="hndle"><?php echo esc_html($panel['title']); ?></h3>
+          <fieldset class="inside"<?php echo $visible ? '' : ' disabled'; ?>>
+            <?php
+            if ($source_url === $fadein_skin_url) {
+              SkinRakuFadeinSettings::render($skin_options);
+            } else {
+              SkinRakuColorChangingSettings::render();
+            }
+            ?>
+          </fieldset>
+        </section>
+      <?php endforeach; ?>
     </div>
 
     <table class="form-table">

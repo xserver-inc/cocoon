@@ -1,11 +1,13 @@
 <?php //スキンから親テーマの定義済み関数等をオーバーライドして設定の書き換えが可能
 if ( !defined( 'ABSPATH' ) ) exit;
 
+require_once __DIR__.'/settings.php';
+
 // ベーススキン・・・スタイルを適用するスキン。実際に表示されるスキン（当スキンはフェイドインを追加するのみ）
 class SkinRaku {
     // DBに保存するためのオプション名
-    const BASE_SKIN_OPTION_NAME   = 'raku_base_skin_url';
-    const FADEIN_TYPE_OPTION_NAME = 'raku_fadein_type';
+    const BASE_SKIN_OPTION_NAME   = SkinRakuFadeinSettings::BASE_SKIN_OPTION_NAME;
+    const FADEIN_TYPE_OPTION_NAME = SkinRakuFadeinSettings::FADEIN_TYPE_OPTION_NAME;
     // スキン
     const MYSKIN = 'raku-add-fadein';
     // ベーススキンの各種URL
@@ -37,9 +39,9 @@ class SkinRaku {
          ベーススキンの情報取得・設定
         ----------------------------------------------------*/
         // フェイドインタイプ
-        $this->fadein_type = get_theme_option(self::FADEIN_TYPE_OPTION_NAME, self::FADEIN_TYPE_OPTION_NAME.'1');
+        $this->fadein_type = SkinRakuFadeinSettings::get_fadein_type();
         // ベーススキンURL
-        $this->skin_base = get_theme_option(self::BASE_SKIN_OPTION_NAME, '');
+        $this->skin_base = SkinRakuFadeinSettings::get_base_skin_url();
         // ベーススキンの各種URL
         $this->skin_base_keyframes = str_ireplace('style.css', 'keyframes.css', $this->skin_base);
         $this->skin_base_js        = str_ireplace('style.css', 'javascript.js', $this->skin_base);
@@ -87,10 +89,6 @@ class SkinRaku {
         lib\utils.php(307,316,329,978)
         ----------------------------------------------------*/
         add_action('wp_enqueue_scripts_before_skin_style', [$this, 'wp_enqueue_style_theme_skin_style_keyframes'], 1 );
-        /*----------------------------------------------------
-         管理画面用のみの処理
-        ----------------------------------------------------*/
-        add_filter('admin_footer_text', [$this, 'custom_admin_footer']);
         /*----------------------------------------------------
         フェイドイン処理
         ----------------------------------------------------*/
@@ -250,84 +248,7 @@ class SkinRaku {
         }
     }
 
-    /*----------------------------------------------------
-     管理画面用のみの処理
-    ----------------------------------------------------*/
-    public function custom_admin_footer() {
-        /*----------------------------------------------------
-         スキン情報
-        ----------------------------------------------------*/
-    ?>
-<script>
-(function ($) {
-    $(document).ready(function() {
-        const skin_url_list = $('#skin .form-table [name="skin_url"]');
-        /*----------------------------------------------------
-         追加する「フェイドイン」用HTMLを作成
-        ----------------------------------------------------*/
-        let tr_fadein = '<tr>';
-        tr_fadein += '<th scope="row"><?php generate_label_tag(OP_SKIN_URL, __('ふわっとタイプ', THEME_NAME) ); ?></th>';
-        tr_fadein += '<td><ul>';
-        <?php
-        $fadein_type = [
-            self::FADEIN_TYPE_OPTION_NAME.'1' => __('１．ふわっと' , THEME_NAME),
-            self::FADEIN_TYPE_OPTION_NAME.'2' => __('２．下からふわっと' , THEME_NAME),
-            self::FADEIN_TYPE_OPTION_NAME.'3' => __('３．メインは左から、サイドは右からふわっと' , THEME_NAME),
-            self::FADEIN_TYPE_OPTION_NAME.'4' => __('４．ヘッダー部分は上から、メインは左から、サイドは右からふわっと' , THEME_NAME),
-        ];
-        foreach ($fadein_type as $id => $type) : ?>
-        tr_fadein += '<li><input type="radio" name="<?=self::FADEIN_TYPE_OPTION_NAME?>" id="<?=$id?>" value="<?=$id?>" <?php the_checkbox_checked($id, $this->fadein_type); ?>><label for="<?=$id?>"><?=$type?></label></li>';
-        <?php endforeach; ?>
-        tr_fadein += '</ul>';
-        tr_fadein += '<p class="tips"><span class="fa fa-info-circle" aria-hidden="true"></span> <?php _e('ふわっとのタイプを選択してください。', THEME_NAME); ?><br><?php _e('（詳しくは実際にご確認ください）', THEME_NAME); ?></p>';
-        tr_fadein += '</td></tr>';
-        // 追加
-        skin_url_list.closest('tr').after(tr_fadein);
-        /*----------------------------------------------------
-         追加する「スキン一覧表示（ベース）」用HTMLを作成
-        ----------------------------------------------------*/
-        let myskin_name = '';
-        let tr_base_skin = '<tr>';
-        tr_base_skin += '<th scope="row"><?php generate_label_tag(OP_SKIN_URL, __('スキン一覧表示（ベース）', THEME_NAME) ); ?></th>';
-        tr_base_skin += '<td><select id="<?=self::BASE_SKIN_OPTION_NAME?>" name="<?=self::BASE_SKIN_OPTION_NAME?>" style="margin-bottom: 1em;">';
-        // skin_urlのリストからtdを作成
-        skin_url_list.each(function() {
-            const li = $(this).closest('li');
-            const label = li.find('label').first();
-            const skin_url = $(this).val();
-            // 候補の正式名の取得と従来のラベルへのフォールバック
-            const skin_label2 = label.find('[data-skin-name]').attr('data-skin-name') ??
-                label.clone().find('.tooltip').remove().end().text().trim();
-            if (skin_url.indexOf('/<?=self::MYSKIN?>/') !== -1) {
-                // 当スキン（名前を避けておく）
-                myskin_name = skin_label2;
-            } else {
-                // その他のスキン
-                if (skin_url === '') {
-                    tr_base_skin += '<option value=""><?php _e('なし', THEME_NAME); ?></option>';
-                } else {
-                    const option = $('<option>').val(skin_url).text(skin_label2);
-                    if (skin_url === '<?=$this->skin_base?>') {
-                        option.attr('selected', 'selected');
-                    }
-                    tr_base_skin += option.prop('outerHTML');
-                }
-            }
-        });
-        tr_base_skin += '</select>';
-        tr_base_skin += '<p class="tips"><span class="fa fa-info-circle" aria-hidden="true"></span>'+'<?php _e('スキンを選択してください。', THEME_NAME); ?>'+'<?php _e('こちらで選択したスキンが表示されます。', THEME_NAME); ?>';
-        tr_base_skin += '<br><?php echo sprintf(__('※現在選択中の【%s】は動作を追加するものです', THEME_NAME), "'+myskin_name+'"); ?></p>';
-        tr_base_skin += '</td></tr>';
-        // 追加
-        skin_url_list.closest('tr').after(tr_base_skin);
-    });
-})(jQuery);
-</script>
-    <?php
-    }
-    /*----------------------------------------------------
-    フェイドイン処理
-    ----------------------------------------------------*/
+    // フェイドインタイプのbodyクラスへの追加
     function add_body_class($classes){
         $classes[] = $this->fadein_type;
         return $classes;

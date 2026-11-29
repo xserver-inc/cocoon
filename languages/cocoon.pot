@@ -2329,6 +2329,7 @@ msgstr ""
 #: lib/custom-fields/seo-field.php:166
 #: lib/html-forms.php:555
 #: lib/html-forms.php:621
+#: lib/page-settings/skin-forms.php:156
 msgid "詳細設定"
 msgstr ""
 
@@ -11453,6 +11454,10 @@ msgstr ""
 msgid "選択中"
 msgstr ""
 
+#: lib/page-settings/skin-forms.php:167
+msgid "種類を選ぶ"
+msgstr ""
+
 #. translators: %d: 代表候補を除いたシリーズ内の候補数
 #: lib/page-settings/skin-forms.php:146
 #, php-format
@@ -20501,4 +20506,8 @@ msgstr ""
 #: blocks/src/micro/micro-text/block.json
 msgctxt "block keyword"
 msgid "text"
+msgstr ""
+
+#: lib/page-settings/skin-forms.php:164
+msgid "保存後に詳細設定を開けます。"
 msgstr ""

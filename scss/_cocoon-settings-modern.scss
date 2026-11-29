@@ -792,6 +792,92 @@
     pointer-events: auto;
   }
 
+  .cocoon-skin-option-details {
+    position: relative;
+    z-index: 2;
+    align-self: flex-start;
+    max-inline-size: calc(100% - 24px);
+    margin: 0 12px 8px;
+    color: var(--cocoon-settings-text-muted);
+    font-size: 12px;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+
+    > .button {
+      max-inline-size: 100%;
+      white-space: normal;
+    }
+
+    > .button > .dashicons {
+      inline-size: 1em;
+      block-size: 1em;
+      margin-inline-end: 0.3em;
+      font-size: 1.15em;
+      vertical-align: -0.15em;
+    }
+
+    > a.button,
+    > .cocoon-skin-option-details-hint {
+      display: none;
+    }
+
+    > .cocoon-skin-option-details-hint {
+      margin-block-start: 4px;
+    }
+  }
+
+  // 選択済みカードのリンクと保存案内の切り替え
+  :where(.cocoon-skin-options input[name='skin_url']:checked) ~ .cocoon-skin-option-details {
+    > a.button {
+      display: inline-block;
+    }
+
+    > a + button.button {
+      display: none;
+    }
+
+    > .cocoon-skin-option-details-hint {
+      display: block;
+    }
+  }
+
+  // カード内の詳細設定ボタンと旧リンクの重複表示の防止
+  :where(.cocoon-skin-options li:has(> .cocoon-skin-option-details) > label > .hvn-custom-link) {
+    display: none;
+  }
+
+  :where(.cocoon-skin-settings-trigger).button {
+    position: relative;
+    z-index: 2;
+    align-self: flex-start;
+    max-inline-size: calc(100% - 24px);
+    margin: 0 12px 11px;
+    line-height: 1.4;
+    white-space: normal;
+  }
+
+  :where(.cocoon-skin-settings-panel) {
+    margin-block: 16px;
+    scroll-margin-block-start: 80px;
+  }
+
+  .cocoon-skin-settings-panel[hidden] {
+    display: none;
+  }
+
+  :where(.cocoon-skin-settings-panel) > .hndle {
+    margin: 0;
+    padding: 12px 16px;
+    border-block-end: 1px solid var(--cocoon-settings-border-subtle);
+    font-size: 14px;
+    cursor: default;
+  }
+
+  :where(.cocoon-skin-settings-panel > fieldset) {
+    min-inline-size: 0;
+    border: 0;
+  }
+
   // サムネイル右下の控えめなプレビュー・詳細ボタンによるバッジとの重なり回避
   :where(.cocoon-skin-option-action).button {
     position: absolute;
@@ -854,6 +940,14 @@
     margin-block-start: auto;
     padding: 8px 12px 11px;
     border-block-start: 1px solid #f0f0f1;
+  }
+
+  :where(.cocoon-skin-series-variants-label) {
+    flex: 0 0 100%;
+    color: var(--cocoon-settings-text);
+    font-size: 12px;
+    font-weight: normal;
+    line-height: 1.4;
   }
 
   :where(.cocoon-skin-variant-button) {
@@ -956,7 +1050,7 @@
 
   :where(.cocoon-skin-preview-dialog) {
     box-sizing: border-box;
-    inline-size: min(720px, calc(100% - 24px));
+    inline-size: min(1040px, calc(100% - 24px));
     max-block-size: calc(100vh - 24px);
     max-block-size: calc(100dvh - 24px);
     margin: auto;
@@ -995,10 +1089,10 @@
 
   :where(.cocoon-skin-preview-media img) {
     display: block;
-    max-inline-size: 100%;
-    max-block-size: 65vh;
-    max-block-size: 65dvh;
-    margin-inline: auto;
+    inline-size: 100%;
+    // 見出しと余白の高さを差し引いた画像の表示上限
+    max-block-size: min(80vh, calc(100vh - 112px));
+    max-block-size: min(80dvh, calc(100dvh - 112px));
     object-fit: contain;
   }
 

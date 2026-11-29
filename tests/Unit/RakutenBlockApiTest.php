@@ -35,7 +35,7 @@ class RakutenBlockApiTest extends TestCase
 
         // 定数定義
         if (!defined('COCOON_RAKUTEN_API_VERSION')) {
-            define('COCOON_RAKUTEN_API_VERSION', '20260401');
+            define('COCOON_RAKUTEN_API_VERSION', '20260701');
         }
         if (!defined('COCOON_RAKUTEN_API_LEGACY_VERSION')) {
             define('COCOON_RAKUTEN_API_LEGACY_VERSION', '20220601');
@@ -151,7 +151,7 @@ class RakutenBlockApiTest extends TestCase
         // 新APIエンドポイントであることを確認
         $requestedUrl = $test_mock_wp_remote_get_url;
         $requestedArgs = $test_mock_wp_remote_get_args;
-        $this->assertStringContainsString('https://openapi.rakuten.co.jp/ichibams/api/IchibaItem/Search/20260401', $requestedUrl);
+        $this->assertStringContainsString('https://openapi.rakuten.co.jp/ichibams/api/IchibaItem/Search/20260701', $requestedUrl);
         // accessKeyがクエリに含まれていること
         $this->assertStringContainsString('accessKey=test_access_key', $requestedUrl);
         

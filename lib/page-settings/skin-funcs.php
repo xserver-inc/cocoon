@@ -160,6 +160,20 @@ function get_skin_infos(){
   //親テーマと子テーマのファイル配列をマージ
   $skin_dirs = array_merge( $child_dirs, $parent_dirs );
 
+  // 同梱スキンのカスタマイザーの遷移先
+  $bundled_customizers = array(
+    'skin-made-in-heaven' => array('panel' => 'hvn_cocoon'),
+    'skin-grayish-topfull' => array('panel' => 'font_pat_panel'),
+    'nagi' => array('panel' => 'nagi_customizer_panel'),
+    'one' => array('section' => 'theme_setting'),
+    'skin-neumorphism' => array('section' => 'section_neumorphism'),
+    'skin-tegakinote-blue-coral' => array('section' => 'font_pattern_section'),
+    'skin-tegakinote-dark-sky' => array('section' => 'font_pattern_section'),
+    'skin-tegakinote-green-orange' => array('section' => 'font_pattern_section'),
+    'skin-tegakinote-pink-lemon' => array('section' => 'font_pattern_section'),
+    'skin-tegakinote-white-banana' => array('section' => 'font_pattern_section'),
+  );
+
   $results = array();
   foreach($skin_dirs as $dir){
     $style_css_file = $dir.'/style.css';
@@ -190,6 +204,20 @@ function get_skin_infos(){
           $skin_color = '';
           if (preg_match('/^[ \t*]*Skin Color:[ \t]*(#[a-f0-9]{6})(?=[ \t\r\n]|$)/mi', $css, $m)) {
             $skin_color = $m[1];
+          }
+          // ヘッダーのパネル優先と同梱スキンの既定の遷移先
+          $customizer = array();
+          foreach (array('panel', 'section') as $type) {
+            if (preg_match('~^[ \t/*]*Skin Customizer '.$type.':[ \t]*([^\r\n]*)~mi', $css, $m)) {
+              $target_id = trim(explode('*/', $m[1], 2)[0]);
+              if ($target_id !== '') {
+                $customizer = array($type => $target_id);
+                break;
+              }
+            }
+          }
+          if (!$customizer && in_array($dir, $parent_dirs, true)) {
+            $customizer = $bundled_customizers[basename($dir)] ?? array();
           }
           //優先度（順番）が設定されている場合は順番取得
           if (preg_match('/Priority: *(.+)/i', $css, $m)) {
@@ -258,6 +286,7 @@ function get_skin_infos(){
             'skin_label' => $skin_label,
             'skin_group' => $skin_group,
             'skin_color' => $skin_color,
+            'customizer' => $customizer,
             'description' => $description,
             'dir_url' => $dir_url,
             'priority' => $priority,
@@ -277,6 +306,26 @@ function get_skin_infos(){
   uasort($results, 'skin_files_comp');//スキンを優先度順に並び替え
 
   return $results;
+}
+endif;
+
+// スキン一覧とベーススキン選択で共通の表示候補
+if ( !function_exists( 'get_cocoon_skin_picker_options' ) ):
+function get_cocoon_skin_picker_options() {
+  $options = array(
+    '' => array('skin_name' => __( 'なし', THEME_NAME )),
+  );
+  foreach (get_skin_infos() as $info) {
+    $file_url = $info['file_url'];
+    if (!DEBUG_MODE && (!$info['visibility'] || is_exclude_skin($file_url))) {
+      continue;
+    }
+    $file_url = apply_filters('cocoon_skin_file_url', $file_url);
+    if (!isset($options[$file_url])) {
+      $options[$file_url] = $info;
+    }
+  }
+  return $options;
 }
 endif;
 

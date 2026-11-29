@@ -536,7 +536,7 @@ const themeAmp = readThemeFile( 'lib/amp.php' );
 const adminScss = readThemeFile( 'scss/admin.scss' );
 const adminCss = readThemeFile( 'css/admin.css' );
 const rakuColorChanging = readThemeFile(
-  'skins/raku-color-changing/functions.php'
+  'skins/raku-color-changing/settings.php'
 );
 
 assert.match(
