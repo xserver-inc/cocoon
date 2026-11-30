@@ -22059,6 +22059,10 @@ msgstr ""
 "actuellement WordPress %3$s et PHP %4$s ; la mise à jour ne peut donc pas "
 "être effectuée."
 
+#: lib/page-settings/skin-forms.php:164
+msgid "保存後に詳細設定を開けます。"
+msgstr "Enregistrez les modifications pour ouvrir les paramètres avancés."
+
 #: lib/plugin-update-checker/Puc/v5p6/Plugin/Ui.php:217
 #, php-format
 msgctxt "the plugin title"
@@ -22379,7 +22383,3 @@ msgstr ""
 msgctxt "アクセス解析グラフ軸の短縮日付書式"
 msgid "n/j"
 msgstr "j/n"
-
-#: lib/page-settings/skin-forms.php:164
-msgid "保存後に詳細設定を開けます。"
-msgstr "Enregistrez les modifications pour ouvrir les paramètres avancés."

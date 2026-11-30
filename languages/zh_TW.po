@@ -20530,6 +20530,10 @@ msgstr ""
 "更新至此 Cocoon 版本需要 WordPress %1$s 以上及 PHP %2$s 以上版本。目前使用的是 WordPress %3$s 與 "
 "PHP %4$s，因此無法更新。"
 
+#: lib/page-settings/skin-forms.php:164
+msgid "保存後に詳細設定を開けます。"
+msgstr "儲存變更後，即可開啟詳細設定。"
+
 #: lib/plugin-update-checker/Puc/v5p6/Plugin/Ui.php:217
 #, php-format
 msgctxt "the plugin title"
@@ -20844,7 +20848,3 @@ msgstr "在編輯器內搜尋並選擇樂天商品，插入靜態商品連結。
 msgctxt "アクセス解析グラフ軸の短縮日付書式"
 msgid "n/j"
 msgstr "n/j"
-
-#: lib/page-settings/skin-forms.php:164
-msgid "保存後に詳細設定を開けます。"
-msgstr "儲存變更後，即可開啟詳細設定。"
