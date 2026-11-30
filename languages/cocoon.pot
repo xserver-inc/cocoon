@@ -2329,7 +2329,7 @@ msgstr ""
 #: lib/custom-fields/seo-field.php:166
 #: lib/html-forms.php:555
 #: lib/html-forms.php:621
-#: lib/page-settings/skin-forms.php:156
+#: lib/page-settings/skin-forms.php:51
 msgid "詳細設定"
 msgstr ""
 
@@ -2798,7 +2798,7 @@ msgstr ""
 #: lib/page-settings/sns-follow-forms.php:100
 #: lib/page-settings/sns-share-forms-bottom.php:104
 #: lib/page-settings/sns-share-forms-top.php:91
-#: lib/page-settings/toc-forms.php:78
+#: lib/page-settings/toc-forms.php:94
 #: lib/shortcodes.php:517
 #: lib/widgets/display-widgets.php:170
 msgid "固定ページ"
@@ -3858,8 +3858,8 @@ msgstr ""
 
 #: lib/page-access/analytics/map-post-picker.php:144
 #: lib/page-access/click-analytics/render-func.php:125
-#: lib/page-settings/skin-forms.php:192
-#: lib/page-settings/toc-forms.php:119
+#: lib/page-settings/skin-forms.php:272
+#: lib/page-settings/toc-forms.php:135
 #: lib/page-settings/toc-funcs.php:86
 #: skins/skin-grayish-topfull/tmp-grayish/cstm-mobile-search-button.php:23
 msgid "閉じる"
@@ -4397,7 +4397,7 @@ msgstr ""
 
 #: lib/page-access/click-analytics/render-func.php:49
 #: lib/page-settings/settings-tabs.php:26
-#: lib/page-settings/toc-forms.php:96
+#: lib/page-settings/toc-forms.php:112
 #: lib/page-settings/toc-funcs.php:62
 #: lib/toc.php:217
 #: lib/widgets/toc.php:19
@@ -4493,8 +4493,8 @@ msgid "画像"
 msgstr ""
 
 #: lib/page-access/click-analytics/render-func.php:121
-#: lib/page-settings/skin-forms.php:135
-#: lib/page-settings/skin-forms.php:198
+#: lib/page-settings/skin-forms.php:149
+#: lib/page-settings/skin-forms.php:278
 msgid "詳細"
 msgstr ""
 
@@ -4618,7 +4618,7 @@ msgid "読み込み先: %s"
 msgstr ""
 
 #: lib/page-access/click-analytics/render-func.php:230
-#: lib/page-settings/skin-forms.php:196
+#: lib/page-settings/skin-forms.php:276
 msgid "画像を読み込めませんでした。"
 msgstr ""
 
@@ -4920,8 +4920,7 @@ msgstr ""
 #: lib/page-settings/blogcard-in-forms.php:108
 #: lib/page-settings/image-forms.php:109
 #: lib/page-settings/image-forms.php:129
-#: lib/page-settings/skin-forms.php:32
-#: skins/raku-add-fadein/functions.php:307
+#: lib/page-settings/skin-funcs.php:316
 #: skins/skin-made-in-heaven/lib/panel-main.php:81
 #: skins/skin-made-in-heaven/lib/panel-visual.php:41
 #: skins/skin-made-in-heaven/lib/panel-visual.php:88
@@ -5332,8 +5331,8 @@ msgstr ""
 #: lib/page-settings/single-forms.php:95
 #: lib/page-settings/single-forms.php:285
 #: lib/page-settings/skin-forms.php:18
-#: lib/page-settings/skin-forms.php:115
-#: lib/page-settings/skin-forms.php:118
+#: lib/page-settings/skin-forms.php:129
+#: lib/page-settings/skin-forms.php:132
 #: lib/page-settings/sns-follow-forms.php:23
 #: lib/page-settings/sns-share-forms-bottom.php:21
 #: lib/page-settings/sns-share-forms-top.php:21
@@ -6072,7 +6071,7 @@ msgstr ""
 #: lib/page-settings/page-forms.php:56
 #: lib/page-settings/recommended-forms.php:39
 #: lib/page-settings/single-forms.php:429
-#: lib/page-settings/toc-forms.php:176
+#: lib/page-settings/toc-forms.php:192
 msgid "表示しない"
 msgstr ""
 
@@ -10368,7 +10367,7 @@ msgid "通知の種類を選択してください。背景色も変わり、重�
 msgstr ""
 
 #: lib/page-settings/notice-forms.php:106
-#: skins/skin-neumorphism/functions.php:113
+#: skins/skin-neumorphism/functions.php:114
 msgid "色"
 msgstr ""
 
@@ -11446,67 +11445,87 @@ msgstr ""
 msgid "スキン一覧"
 msgstr ""
 
-#: lib/page-settings/skin-forms.php:53
+#: lib/page-settings/skin-forms.php:36
+#: lib/page-settings/skin-translations.php:77
+#: skins/raku-add-fadein/settings.php:64
+msgid "ふわっと追加"
+msgstr ""
+
+#: lib/page-settings/skin-forms.php:37
+#: lib/page-settings/skin-translations.php:80
+msgid "ゆっくり色が変化"
+msgstr ""
+
+#: lib/page-settings/skin-forms.php:50
+#: skins/silk/functions.php:1230
+msgid "オプション設定"
+msgstr ""
+
+#: lib/page-settings/skin-forms.php:67
 msgid "作者"
 msgstr ""
 
-#: lib/page-settings/skin-forms.php:77
+#: lib/page-settings/skin-forms.php:91
 msgid "選択中"
 msgstr ""
 
-#: lib/page-settings/skin-forms.php:167
+#: lib/page-settings/skin-forms.php:175
+msgid "保存後に詳細設定を開けます。"
+msgstr ""
+
+#: lib/page-settings/skin-forms.php:196
 msgid "種類を選ぶ"
 msgstr ""
 
 #. translators: %d: 代表候補を除いたシリーズ内の候補数
-#: lib/page-settings/skin-forms.php:146
+#: lib/page-settings/skin-forms.php:197
 #, php-format
 msgid "ほかの候補 (%d)"
 msgstr ""
 
 #. translators: %d: 代表候補を除いたシリーズ内の候補数
-#: lib/page-settings/skin-forms.php:147
+#: lib/page-settings/skin-forms.php:198
 msgid "候補を閉じる"
 msgstr ""
 
-#: lib/page-settings/skin-forms.php:150
-#: skins/raku-add-fadein/functions.php:318
+#: lib/page-settings/skin-forms.php:201
+#: skins/raku-add-fadein/settings.php:62
 msgid "スキンを選択してください。"
 msgstr ""
 
-#: lib/page-settings/skin-forms.php:159
+#: lib/page-settings/skin-forms.php:239
 msgid "スキン一覧表示"
 msgstr ""
 
-#: lib/page-settings/skin-forms.php:164
+#: lib/page-settings/skin-forms.php:244
 msgid "全てのスキンを表示する"
 msgstr ""
 
-#: lib/page-settings/skin-forms.php:165
+#: lib/page-settings/skin-forms.php:245
 msgid "親テーマのスキンのみ表示する"
 msgstr ""
 
-#: lib/page-settings/skin-forms.php:166
+#: lib/page-settings/skin-forms.php:246
 msgid "子テーマのスキンのみ表示する"
 msgstr ""
 
-#: lib/page-settings/skin-forms.php:169
+#: lib/page-settings/skin-forms.php:249
 msgid "スキン一覧に含めて表示するスキンを選択してください。"
 msgstr ""
 
-#: lib/page-settings/skin-forms.php:177
+#: lib/page-settings/skin-forms.php:257
 msgid "オリジナルスキン"
 msgstr ""
 
-#: lib/page-settings/skin-forms.php:180
+#: lib/page-settings/skin-forms.php:260
 msgid "もしスキンを作成された際には、是非ご連絡ください。サイトで紹介させていただければと思います。"
 msgstr ""
 
-#: lib/page-settings/skin-forms.php:181
+#: lib/page-settings/skin-forms.php:261
 msgid "詳しくはこちら"
 msgstr ""
 
-#: lib/page-settings/skin-forms.php:181
+#: lib/page-settings/skin-forms.php:261
 msgid "オリジナルスキンのCocoonサイト紹介について"
 msgstr ""
 
@@ -11650,20 +11669,12 @@ msgstr ""
 msgid "てがきノート(ホワイトバナナ)"
 msgstr ""
 
-#: lib/page-settings/skin-translations.php:77
-msgid "ふわっと追加"
-msgstr ""
-
 #: lib/page-settings/skin-translations.php:78
 msgid "ほんわかライトニング"
 msgstr ""
 
 #: lib/page-settings/skin-translations.php:79
 msgid "みるらいと"
-msgstr ""
-
-#: lib/page-settings/skin-translations.php:80
-msgid "ゆっくり色が変化"
 msgstr ""
 
 #: lib/page-settings/skin-translations.php:81
@@ -12211,7 +12222,7 @@ msgstr ""
 #: lib/page-settings/sns-follow-forms.php:88
 #: lib/page-settings/sns-share-forms-bottom.php:92
 #: lib/page-settings/sns-share-forms-top.php:79
-#: lib/page-settings/toc-forms.php:72
+#: lib/page-settings/toc-forms.php:88
 msgid "表示ページ"
 msgstr ""
 
@@ -12867,202 +12878,202 @@ msgstr ""
 msgid "プラグインのTable of contentsに似た目次設定です。"
 msgstr ""
 
-#: lib/page-settings/toc-forms.php:44
+#: lib/page-settings/toc-forms.php:60
 msgid "デモの記事はランダムです。H2見出しがない本文には目次は表示されません。"
 msgstr ""
 
-#: lib/page-settings/toc-forms.php:52
+#: lib/page-settings/toc-forms.php:68
 msgid "目次の表示"
 msgstr ""
 
-#: lib/page-settings/toc-forms.php:56
+#: lib/page-settings/toc-forms.php:72
 msgid "目次を表示する"
 msgstr ""
 
-#: lib/page-settings/toc-forms.php:57
+#: lib/page-settings/toc-forms.php:73
 msgid "投稿・固定ページの内容から目次を自動付加します。※[toc]ショートコードで目次を表示させている場合は一貫して表示されます。"
 msgstr ""
 
-#: lib/page-settings/toc-forms.php:62
+#: lib/page-settings/toc-forms.php:78
 msgid "本文全ての目次を表示する"
 msgstr ""
 
-#: lib/page-settings/toc-forms.php:63
+#: lib/page-settings/toc-forms.php:79
 msgid "分割ページの内容も含め、本文全文から目次を作成し表示します。"
 msgstr ""
 
-#: lib/page-settings/toc-forms.php:76
+#: lib/page-settings/toc-forms.php:92
 msgid "投稿ページ"
 msgstr ""
 
-#: lib/page-settings/toc-forms.php:80
+#: lib/page-settings/toc-forms.php:96
 msgid "カテゴリーページ"
 msgstr ""
 
-#: lib/page-settings/toc-forms.php:82
+#: lib/page-settings/toc-forms.php:98
 msgid "タグページ"
 msgstr ""
 
-#: lib/page-settings/toc-forms.php:84
+#: lib/page-settings/toc-forms.php:100
 msgid "上記のページの目次表示を切り替えることができます。※[toc]ショートコードで目次を表示させている場合は一貫して表示されます。"
 msgstr ""
 
-#: lib/page-settings/toc-forms.php:92
+#: lib/page-settings/toc-forms.php:108
 msgid "目次タイトル"
 msgstr ""
 
-#: lib/page-settings/toc-forms.php:97
+#: lib/page-settings/toc-forms.php:113
 msgid "目次の上にラベル表示されるタイトルを入力してください。"
 msgstr ""
 
-#: lib/page-settings/toc-forms.php:105
+#: lib/page-settings/toc-forms.php:121
 msgid "目次切り替え"
 msgstr ""
 
-#: lib/page-settings/toc-forms.php:109
+#: lib/page-settings/toc-forms.php:125
 msgid "目次の表示切替機能を有効にする"
 msgstr ""
 
-#: lib/page-settings/toc-forms.php:110
+#: lib/page-settings/toc-forms.php:126
 msgid "目次内容の表示を切り替えるスイッチング機能を有効にするか。"
 msgstr ""
 
-#: lib/page-settings/toc-forms.php:114
+#: lib/page-settings/toc-forms.php:130
 msgid "開："
 msgstr ""
 
-#: lib/page-settings/toc-forms.php:115
+#: lib/page-settings/toc-forms.php:131
 #: lib/page-settings/toc-funcs.php:78
 msgid "開く"
 msgstr ""
 
-#: lib/page-settings/toc-forms.php:118
+#: lib/page-settings/toc-forms.php:134
 msgid "閉："
 msgstr ""
 
-#: lib/page-settings/toc-forms.php:120
+#: lib/page-settings/toc-forms.php:136
 msgid "目次を「開く」「閉じる」のキャプションを変更します。"
 msgstr ""
 
-#: lib/page-settings/toc-forms.php:123
+#: lib/page-settings/toc-forms.php:139
 msgid "最初から目次内容を表示する"
 msgstr ""
 
-#: lib/page-settings/toc-forms.php:124
+#: lib/page-settings/toc-forms.php:140
 msgid "ページ読み込み時に内容を表示した状態にするか。"
 msgstr ""
 
-#: lib/page-settings/toc-forms.php:133
+#: lib/page-settings/toc-forms.php:149
 msgid "表示条件"
 msgstr ""
 
-#: lib/page-settings/toc-forms.php:142
+#: lib/page-settings/toc-forms.php:158
 msgid "つ以上見出しがあるとき"
 msgstr ""
 
-#: lib/page-settings/toc-forms.php:143
+#: lib/page-settings/toc-forms.php:159
 msgid "設定した数以上の見出し数がある時のみ表示されます。"
 msgstr ""
 
-#: lib/page-settings/toc-forms.php:151
+#: lib/page-settings/toc-forms.php:167
 #: lib/widgets/toc.php:90
 msgid "目次表示の深さ"
 msgstr ""
 
-#: lib/page-settings/toc-forms.php:156
+#: lib/page-settings/toc-forms.php:172
 #: lib/widgets/toc.php:93
 msgid "H2見出しまで"
 msgstr ""
 
-#: lib/page-settings/toc-forms.php:157
+#: lib/page-settings/toc-forms.php:173
 #: lib/widgets/toc.php:94
 msgid "H3見出しまで"
 msgstr ""
 
-#: lib/page-settings/toc-forms.php:158
+#: lib/page-settings/toc-forms.php:174
 #: lib/widgets/toc.php:95
 msgid "H4見出しまで"
 msgstr ""
 
-#: lib/page-settings/toc-forms.php:159
+#: lib/page-settings/toc-forms.php:175
 #: lib/widgets/toc.php:96
 msgid "H5見出しまで"
 msgstr ""
 
-#: lib/page-settings/toc-forms.php:160
+#: lib/page-settings/toc-forms.php:176
 #: lib/widgets/toc.php:97
 msgid "H6見出しまで（デフォルト）"
 msgstr ""
 
-#: lib/page-settings/toc-forms.php:163
+#: lib/page-settings/toc-forms.php:179
 msgid "どの見出しの深さまで表示するかを設定します。"
 msgstr ""
 
-#: lib/page-settings/toc-forms.php:163
+#: lib/page-settings/toc-forms.php:179
 msgid "こちらで表示設定がされていないと、ショートコードで深さを指定していたとしても表示されません。"
 msgstr ""
 
-#: lib/page-settings/toc-forms.php:171
+#: lib/page-settings/toc-forms.php:187
 msgid "目次ナンバーの表示"
 msgstr ""
 
-#: lib/page-settings/toc-forms.php:177
+#: lib/page-settings/toc-forms.php:193
 msgid "数字（デフォルト）"
 msgstr ""
 
-#: lib/page-settings/toc-forms.php:178
+#: lib/page-settings/toc-forms.php:194
 msgid "数字詳細（ex: 1.1.1）"
 msgstr ""
 
-#: lib/page-settings/toc-forms.php:179
+#: lib/page-settings/toc-forms.php:195
 msgid "ドット（黒丸）"
 msgstr ""
 
-#: lib/page-settings/toc-forms.php:180
+#: lib/page-settings/toc-forms.php:196
 msgid "ドット（白丸）"
 msgstr ""
 
-#: lib/page-settings/toc-forms.php:181
+#: lib/page-settings/toc-forms.php:197
 msgid "黒四角"
 msgstr ""
 
-#: lib/page-settings/toc-forms.php:184
+#: lib/page-settings/toc-forms.php:200
 msgid "設定項目手前の数字の表示形式を設定します。"
 msgstr ""
 
-#: lib/page-settings/toc-forms.php:192
+#: lib/page-settings/toc-forms.php:208
 msgid "目次の中央表示"
 msgstr ""
 
-#: lib/page-settings/toc-forms.php:196
+#: lib/page-settings/toc-forms.php:212
 msgid "目次をメインカラムの中央に表示する"
 msgstr ""
 
-#: lib/page-settings/toc-forms.php:197
+#: lib/page-settings/toc-forms.php:213
 msgid "目次の表示位置です。無効にすると左側に表示されます。"
 msgstr ""
 
-#: lib/page-settings/toc-forms.php:205
+#: lib/page-settings/toc-forms.php:221
 msgid "目次の表示順"
 msgstr ""
 
-#: lib/page-settings/toc-forms.php:209
+#: lib/page-settings/toc-forms.php:225
 msgid "広告の手前に目次を表示する"
 msgstr ""
 
-#: lib/page-settings/toc-forms.php:210
+#: lib/page-settings/toc-forms.php:226
 msgid "広告やウィジェットの手前に目次を表示します。※最初のH2見出し手前に表示されているとき"
 msgstr ""
 
-#: lib/page-settings/toc-forms.php:218
+#: lib/page-settings/toc-forms.php:234
 msgid "見出し内タグ"
 msgstr ""
 
-#: lib/page-settings/toc-forms.php:222
+#: lib/page-settings/toc-forms.php:238
 msgid "H見出し内のタグを有効にする"
 msgstr ""
 
-#: lib/page-settings/toc-forms.php:223
+#: lib/page-settings/toc-forms.php:239
 msgid "h2-h6見出し内のHTMLタグをそのまま出力します。"
 msgstr ""
 
@@ -15907,123 +15918,122 @@ msgstr ""
 msgid "PCでの閲覧時左端に固定で表示されるサイドバーです。"
 msgstr ""
 
-#: skins/raku-add-fadein/functions.php:269
-msgid "ふわっとタイプ"
-msgstr ""
-
-#: skins/raku-add-fadein/functions.php:273
+#: skins/raku-add-fadein/settings.php:18
 msgid "１．ふわっと"
 msgstr ""
 
-#: skins/raku-add-fadein/functions.php:274
+#: skins/raku-add-fadein/settings.php:19
 msgid "２．下からふわっと"
 msgstr ""
 
-#: skins/raku-add-fadein/functions.php:275
+#: skins/raku-add-fadein/settings.php:20
 msgid "３．メインは左から、サイドは右からふわっと"
 msgstr ""
 
-#: skins/raku-add-fadein/functions.php:276
+#: skins/raku-add-fadein/settings.php:21
 msgid "４．ヘッダー部分は上から、メインは左から、サイドは右からふわっと"
 msgstr ""
 
-#: skins/raku-add-fadein/functions.php:282
+#: skins/raku-add-fadein/settings.php:41
+#: skins/raku-add-fadein/settings.php:44
+msgid "ふわっとタイプ"
+msgstr ""
+
+#: skins/raku-add-fadein/settings.php:47
 msgid "ふわっとのタイプを選択してください。"
 msgstr ""
 
-#: skins/raku-add-fadein/functions.php:282
+#: skins/raku-add-fadein/settings.php:47
 msgid "（詳しくは実際にご確認ください）"
 msgstr ""
 
-#: skins/raku-add-fadein/functions.php:291
+#: skins/raku-add-fadein/settings.php:52
 msgid "スキン一覧表示（ベース）"
 msgstr ""
 
-#: skins/raku-add-fadein/functions.php:318
+#: skins/raku-add-fadein/settings.php:63
 msgid "こちらで選択したスキンが表示されます。"
 msgstr ""
 
-#: skins/raku-add-fadein/functions.php:319
+#: skins/raku-add-fadein/settings.php:64
 #, php-format
 msgid "※現在選択中の【%s】は動作を追加するものです"
 msgstr ""
 
-#: skins/raku-color-changing/functions.php:243
-msgid "スキンカラー"
-msgstr ""
-
-#: skins/raku-color-changing/functions.php:250
-msgid "4色 選択してください。"
-msgstr ""
-
-#: skins/raku-color-changing/functions.php:256
-msgid "背景アニメーション<br><small>（選択した4色がゆっくり入れ替わる）</small>"
-msgstr ""
-
-#: skins/raku-color-changing/functions.php:258
-msgid "【一通り変化するまでの時間】"
-msgstr ""
-
-#: skins/raku-color-changing/functions.php:259
-msgid "秒（1～120秒）"
-msgstr ""
-
-#: skins/raku-color-changing/functions.php:260
-msgid "時間を短くする程「早く」、長くする程「ゆっくり」変化します。"
-msgstr ""
-
-#: skins/raku-color-changing/functions.php:261
-msgid "【不透明度】"
-msgstr ""
-
-#: skins/raku-color-changing/functions.php:263
-msgid "数字を小さくする程、透明になります。"
-msgstr ""
-
-#: skins/raku-color-changing/functions.php:264
-msgid "透明にする程、【Cocoon設定 > 全体】の「サイト背景色」や「サイト背景画像」がより透けて見えます。"
-msgstr ""
-
-#: skins/raku-color-changing/functions.php:265
-msgid "設定していない場合は単純に色が薄くなります。"
-msgstr ""
-
-#: skins/raku-color-changing/functions.php:271
-msgid "記事内のタイトル<br><small>（選択した4色を順に適用する）</small>"
-msgstr ""
-
-#: skins/raku-color-changing/functions.php:275
-#: skins/raku-color-changing/functions.php:298
+#: skins/raku-color-changing/settings.php:65
 msgid "適用する"
 msgstr ""
 
-#: skins/raku-color-changing/functions.php:276
-#: skins/raku-color-changing/functions.php:299
+#: skins/raku-color-changing/settings.php:66
 msgid "適用しない"
 msgstr ""
 
-#: skins/raku-color-changing/functions.php:283
+#: skins/raku-color-changing/settings.php:73
+msgid "スキンカラー"
+msgstr ""
+
+#: skins/raku-color-changing/settings.php:82
+msgid "4色 選択してください。"
+msgstr ""
+
+#: skins/raku-color-changing/settings.php:86
+msgid "背景アニメーション<br><small>（選択した4色がゆっくり入れ替わる）</small>"
+msgstr ""
+
+#: skins/raku-color-changing/settings.php:88
+msgid "【一通り変化するまでの時間】"
+msgstr ""
+
+#: skins/raku-color-changing/settings.php:89
+msgid "秒（1～120秒）"
+msgstr ""
+
+#: skins/raku-color-changing/settings.php:90
+msgid "時間を短くする程「早く」、長くする程「ゆっくり」変化します。"
+msgstr ""
+
+#: skins/raku-color-changing/settings.php:91
+msgid "【不透明度】"
+msgstr ""
+
+#: skins/raku-color-changing/settings.php:95
+msgid "数字を小さくする程、透明になります。"
+msgstr ""
+
+#: skins/raku-color-changing/settings.php:96
+msgid "透明にする程、【Cocoon設定 > 全体】の「サイト背景色」や「サイト背景画像」がより透けて見えます。"
+msgstr ""
+
+#: skins/raku-color-changing/settings.php:97
+msgid "設定していない場合は単純に色が薄くなります。"
+msgstr ""
+
+#: skins/raku-color-changing/settings.php:103
+msgid "記事内のタイトル<br><small>（選択した4色を順に適用する）</small>"
+msgstr ""
+
+#: skins/raku-color-changing/settings.php:106
 msgid "【不透明度（背景と線の色）】"
 msgstr ""
 
-#: skins/raku-color-changing/functions.php:285
-#: skins/raku-color-changing/functions.php:308
+#: skins/raku-color-changing/settings.php:108
+#: skins/raku-color-changing/settings.php:120
 msgid "数字を小さくする程、色が薄くなります。"
 msgstr ""
 
-#: skins/raku-color-changing/functions.php:286
+#: skins/raku-color-changing/settings.php:109
 msgid "【不透明度（H3タイトルの左側の線の色）】"
 msgstr ""
 
-#: skins/raku-color-changing/functions.php:288
+#: skins/raku-color-changing/settings.php:111
 msgid " H3タイトルの左側の線だけ色が濃い方が綺麗なため、個別に設定できます。"
 msgstr ""
 
-#: skins/raku-color-changing/functions.php:294
+#: skins/raku-color-changing/settings.php:115
 msgid "サイドバー内のタイトル<br><small>（選択した4色を順に適用する）</small>"
 msgstr ""
 
-#: skins/raku-color-changing/functions.php:306
+#: skins/raku-color-changing/settings.php:118
 msgid "【不透明度（背景色）】"
 msgstr ""
 
@@ -16085,10 +16095,6 @@ msgstr ""
 
 #: skins/silk/functions.php:1223
 msgid "JSONファイルを選択してください。"
-msgstr ""
-
-#: skins/silk/functions.php:1230
-msgid "オプション設定"
 msgstr ""
 
 #: skins/silk/functions.php:1232
@@ -17532,7 +17538,7 @@ msgstr ""
 msgid "本日読まれている記事"
 msgstr ""
 
-#: skins/skin-neumorphism/functions.php:87
+#: skins/skin-neumorphism/functions.php:88
 msgid "角の丸さ調節"
 msgstr ""
 
@@ -20506,8 +20512,4 @@ msgstr ""
 #: blocks/src/micro/micro-text/block.json
 msgctxt "block keyword"
 msgid "text"
-msgstr ""
-
-#: lib/page-settings/skin-forms.php:164
-msgid "保存後に詳細設定を開けます。"
 msgstr ""
