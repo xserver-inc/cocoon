@@ -101,13 +101,13 @@ endif;
 //投稿日・更新日タグを取得する
 if ( !function_exists( 'get_the_date_tags' ) ):
 function get_the_date_tags(){
-  $is_reservation_post = (get_the_time('U') >= get_update_time('U'));
-
+  // 日付逆転や同日更新を除外した更新日の取得
   $update_time = get_update_time();
+  $has_update_time = $update_time !== null;
   $published = is_seo_date_type_update_date_only() ? ' published' : null;
   $date_published = is_seo_date_type_update_date_only() ? 'datePublished ' : null;
-  $is_update_output = !$update_time || $is_reservation_post || is_seo_date_type_post_date_only();
-  //更新日が存在するときは、投稿日にupdatedクラスを出力しない
+  $is_update_output = !$has_update_time || is_seo_date_type_post_date_only();
+  // 投稿日を更新日として扱う場合のクラスと構造化データ属性の付与
   $updated = $is_update_output ? ' updated' : null;
   $date_modified = $is_update_output ? ' dateModified' : null;
   $display_none = is_seo_date_type_none() ? ' display-none' : null;
@@ -128,7 +128,7 @@ function get_the_date_tags(){
       '<time class="entry-date date published'.$updated.'" datetime="'.get_the_time('c').'" itemprop="datePublished'.$date_modified.'">'.get_the_time(get_site_date_format()).'</time>'.
     $post_date_tag_wrap_after;
   //timeタグがある更新日
-  $time_update_date_tag = '<span class="post-update'.$display_none.'"><span class="fa fa-history" aria-hidden="true"></span><time class="entry-date date'.$published.' updated" datetime="'.get_update_time('c').'" itemprop="'.$date_published.'dateModified">'.get_update_time(get_site_date_format()).'</time></span>';
+  $time_update_date_tag = '<span class="post-update'.$display_none.'"><span class="fa fa-history" aria-hidden="true"></span><time class="entry-date date'.$published.' updated" datetime="'.get_update_time('c').'" itemprop="'.$date_published.'dateModified">'.$update_time.'</time></span>';
   switch (get_seo_date_type()) {
     //投稿日のみを伝える
     case 'post_date_only':
@@ -137,7 +137,7 @@ function get_the_date_tags(){
     //更新日のみを伝える
     case 'update_date_only':
       //更新日がある場合
-      if ($update_time) {
+      if ($has_update_time) {
         $date_tags = $time_update_date_tag;
       } else {
         $date_tags = $time_post_date_tag;
@@ -147,7 +147,7 @@ function get_the_date_tags(){
     default:
       $date_tags = null;
       //更新日があるとき
-      if ($update_time && !$is_reservation_post) {
+      if ($has_update_time) {
         //投稿日
         $date_tags .= $span_post_date_tag;
 

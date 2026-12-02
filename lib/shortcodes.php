@@ -1038,7 +1038,7 @@ function updated_shortcode( $atts ) {
 
   if (is_singular()) {
     $up = get_update_time($format);
-    if ($up) {
+    if ($up !== null) {
       $res = $up;
     } else {
       $res = get_the_time($format);

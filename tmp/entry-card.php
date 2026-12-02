@@ -62,11 +62,11 @@ if (is_entry_card_type_big_card_first() && is_front_top_page() && $count === 1) 
           //更新日の取得
           $update_time = get_update_time(get_site_date_format());
           //投稿日の表示
-          if (is_entry_card_post_date_visible() || (is_entry_card_post_date_or_update_visible() && !$update_time && is_entry_card_post_update_visible())): ?>
+          if (is_entry_card_post_date_visible() || (is_entry_card_post_date_or_update_visible() && $update_time === null && is_entry_card_post_update_visible())): ?>
             <span class="post-date"><span class="fa fa-clock-o" aria-hidden="true"></span><span class="entry-date"><?php the_time(get_site_date_format()); ?></span></span>
           <?php endif ?>
           <?php //更新時の表示
-          if (is_entry_card_post_update_visible() && $update_time && (get_the_time('U') < get_update_time('U'))): ?>
+          if (is_entry_card_post_update_visible() && $update_time !== null): ?>
             <span class="post-update"><span class="fa fa-history" aria-hidden="true"></span><span class="entry-date"><?php echo $update_time; ?></span></span>
           <?php endif ?>
           <?php //投稿者の表示

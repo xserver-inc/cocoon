@@ -1424,7 +1424,7 @@ $display_class = $display ? '' : ' display-none';
   <span class="<?php echo $prefix; ?>-entry-card-post-date widget-entry-card-post-date post-date"><span class="fa fa-clock-o" aria-hidden="true"></span><span class="entry-date"><?php echo get_the_time(get_site_date_format(), $post_id); ?></span></span><?php
     //更新日の取得
     $update_time = get_update_time(get_site_date_format(), $post_id);
-  if($update_time):
+  if($update_time !== null):
   ?><span class="<?php echo $prefix; ?>-entry-card-update-date widget-entry-card-update-date post-update"><span class="fa fa-history" aria-hidden="true"></span><span class="entry-date"><?php echo $update_time; ?></span></span>  <?php
   endif; ?>
 </div><?php
@@ -1876,7 +1876,7 @@ function generate_info_list_tag($atts){
         <?php while ($query->have_posts()) : $query->the_post();
           $date = get_the_time(get_site_date_format());
           $update_date = get_update_time(get_site_date_format());
-          if ($modified && $update_date) {
+          if ($modified && $update_date !== null) {
             $date = $update_date;
           }
         ?>

@@ -1192,7 +1192,9 @@ function get_update_time($format = null, $post_id = null) {
   if (wp_date('Ymd', $ptime) === wp_date('Ymd', $mtime)) {
     return null;
   }
-  return wp_date($format, $mtime);
+  // 文字列 '0' を有効な日付として扱うための戻り値の正規化
+  $update_time = wp_date($format, $mtime);
+  return $update_time === false || $update_time === '' ? null : $update_time;
 }
 endif;
 
@@ -2439,7 +2441,7 @@ endif;
 if ( !function_exists( 'get_the_update_time' ) ):
 function get_the_update_time(){
   $update_time = get_update_time(get_site_date_format());
-  if ($update_time) {
+  if ($update_time !== null) {
     return $update_time;
   } else {
     return get_the_postdate_time();
