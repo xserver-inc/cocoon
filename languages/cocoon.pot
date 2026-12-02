@@ -2,38 +2,38 @@
 # This file is distributed under the GNU General Public License.
 msgid ""
 msgstr ""
+"Content-Transfer-Encoding: 8bit\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"MIME-Version: 1.0\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Project-Id-Version: Cocoon 2.9.6.3\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/theme/cocoon\n"
-"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"Language-Team: LANGUAGE <LL@li.org>\n"
-"MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=UTF-8\n"
-"Content-Transfer-Encoding: 8bit\n"
-"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"X-Generator: WP-CLI 2.12.0\n"
+"X-Generator: WP-CLI 3.0.1\n"
 
 #. Theme Name of the theme
-#: style.css
+#: style.css:3
 msgid "Cocoon"
 msgstr ""
 
 #. Theme URI of the theme
-#: style.css
+#: style.css:5
 msgid "https://wp-cocoon.com/"
 msgstr ""
 
 #. Description of the theme
-#: style.css
+#: style.css:4
 msgid "SEO・高速化・モバイルファースト最適化済みの無料テーマ。"
 msgstr ""
 
 #. Author of the theme
-#: style.css
+#: style.css:6
 msgid "わいひら"
 msgstr ""
 
 #. Author URI of the theme
-#: style.css
+#: style.css:7
 msgid "https://nelog.jp/"
 msgstr ""
 
@@ -1740,7 +1740,6 @@ msgstr ""
 msgid "%1$s at %2$s"
 msgstr ""
 
-#. translators: 1: date, 2: time
 #: lib/comments.php:57
 msgid "(Edit)"
 msgstr ""
@@ -4553,7 +4552,6 @@ msgstr ""
 msgid "%s: 昇順で並べ替え"
 msgstr ""
 
-#. translators: %s: 並べ替え対象の列名
 #: lib/page-access/click-analytics/render-func.php:162
 #, php-format
 msgid "%s: 降順で並べ替え"
@@ -11483,7 +11481,6 @@ msgstr ""
 msgid "ほかの候補 (%d)"
 msgstr ""
 
-#. translators: %d: 代表候補を除いたシリーズ内の候補数
 #: lib/page-settings/skin-forms.php:198
 msgid "候補を閉じる"
 msgstr ""
@@ -14571,82 +14568,82 @@ msgstr ""
 msgid "スキン制御"
 msgstr ""
 
-#: lib/utils.php:2660
+#: lib/utils.php:2662
 msgid "Cocoon："
 msgstr ""
 
-#: lib/utils.php:2661
+#: lib/utils.php:2663
 msgid "「ホームページの表示」が「固定ページ」になっていますが、表示するページが選択されていません。このままでは設定が正常に反映されない場合があります。"
 msgstr ""
 
-#: lib/utils.php:2663
+#: lib/utils.php:2665
 msgid "表示設定を開く"
 msgstr ""
 
-#: lib/utils.php:2787
+#: lib/utils.php:2789
 #, php-format
 msgid "%s min"
 msgid_plural "%s mins"
 msgstr[0] ""
 msgstr[1] ""
 
-#: lib/utils.php:2795
+#: lib/utils.php:2797
 #, php-format
 msgid "%s hour"
 msgid_plural "%s hours"
 msgstr[0] ""
 msgstr[1] ""
 
-#: lib/utils.php:2803
+#: lib/utils.php:2805
 #, php-format
 msgid "%s day"
 msgid_plural "%s days"
 msgstr[0] ""
 msgstr[1] ""
 
-#: lib/utils.php:2811
+#: lib/utils.php:2813
 #, php-format
 msgid "%s週間"
 msgid_plural "%s週間"
 msgstr[0] ""
 msgstr[1] ""
 
-#: lib/utils.php:2819
-#: lib/utils.php:2834
+#: lib/utils.php:2821
+#: lib/utils.php:2836
 #, php-format
 msgid "%sヶ月"
 msgid_plural "%sヶ月"
 msgstr[0] ""
 msgstr[1] ""
 
-#: lib/utils.php:2830
-#: lib/utils.php:2833
+#: lib/utils.php:2832
+#: lib/utils.php:2835
 #, php-format
 msgid "%s年"
 msgid_plural "%s年"
 msgstr[0] ""
 msgstr[1] ""
 
-#: lib/utils.php:2835
+#: lib/utils.php:2837
 #, php-format
 msgid "%1$s%2$s"
 msgstr ""
 
-#: lib/utils.php:4469
+#: lib/utils.php:4471
 msgid "<div class=\"blank-box bb-red\">誹謗中傷は予告なく削除します</div>"
 msgstr ""
 
-#: lib/utils.php:4470
+#: lib/utils.php:4472
 #: skins/skin-demo-php/functions.php:45
 msgid "スキンから入力したタイトル"
 msgstr ""
 
-#: lib/utils.php:4471
+#: lib/utils.php:4473
 #: skins/skin-demo-php/functions.php:46
 msgid "スキンから入力したアピールエリアメッセージです。"
 msgstr ""
 
-#: lib/utils.php:4472
+#: lib/utils.php:4474
 #: skins/skin-demo-php/functions.php:47
 msgid "スキンボタンキャプション"
 msgstr ""
@@ -17821,10 +17818,12 @@ msgid "チェックを入れると、グローバルナビの色（背景色・�
 msgstr ""
 
 #. Template Name of the theme
+#: templates/page-create-topic.php:4
 msgid "bbPress - Create Topic"
 msgstr ""
 
 #. Template Name of the theme
+#: templates/page-front-forums.php:4
 msgid "bbPress - Forums (Index)"
 msgstr ""
 
