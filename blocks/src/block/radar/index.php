@@ -80,21 +80,14 @@ function has_specific_blocks($post_content, $block_type_names) {
   // 投稿内容をブロックごとに解析
   $blocks = parse_blocks($post_content);
 
-  // 各ブロックをチェック
-  foreach ($blocks as $block) {
+  // 入れ子の深さにかかわらず全ブロックを調べるための走査
+  while ($blocks) {
+    $block = array_pop($blocks);
     if (isset($block['blockName']) && has_block_type_name($block['blockName'], $block_type_names)) {
-      return true; // 特定のブロックが見つかった場合
-    } else {
-      // innerBlocksのチェック
-      if (isset($block['innerBlocks'])) {
-        $innerBlocks = $block['innerBlocks'];
-        // innerBlocksをチェック
-        foreach ($innerBlocks as $block) {
-          if (has_block_type_name($block['blockName'], $block_type_names)) {
-            return true; // 特定のブロックが見つかった場合
-          }
-        }
-      }
+      return true;
+    }
+    foreach ($block['innerBlocks'] ?? [] as $inner_block) {
+      $blocks[] = $inner_block;
     }
   }
   return false; // 特定のブロックが見つからなかった場合
