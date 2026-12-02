@@ -49,8 +49,17 @@ class AccessRecordingIntegrationTest extends IntegrationTestCase
     private function fixture(string $status = 'publish', string $type = 'post'): int
     {
         $id = $this->createPost(array('post_status' => $status, 'post_type' => $type, 'post_title' => 'PV記録回帰テスト'));
-        $this->accessPostIds[] = $id;
+        $this->prepareAccessFixture($id);
         return $id;
+    }
+
+    private function prepareAccessFixture(int $id): void
+    {
+        global $wpdb;
+        $this->accessPostIds[] = $id;
+
+        // 前回の実行で同じ投稿IDに残ったPV行の除去
+        $this->assertNotFalse($wpdb->delete(ACCESSES_TABLE_NAME, array('post_id' => $id), array('%d')));
     }
 
     private function countPv(int $id): int
@@ -70,8 +79,8 @@ class AccessRecordingIntegrationTest extends IntegrationTestCase
             $this->assertSame(0, $this->countPv($id));
         }
         $missing = 999999999;
-        $this->accessPostIds[] = $missing;
         $this->assertNull(get_post($missing));
+        $this->prepareAccessFixture($missing);
         $this->assertFalse(logging_page_access($missing, 'post'));
         $this->assertSame(0, $this->countPv($missing));
         $pageId = $this->fixture('publish', 'page');
