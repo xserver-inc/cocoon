@@ -20705,6 +20705,10 @@ msgstr ""
 "이 Cocoon 버전으로 업데이트하려면 WordPress %1$s 이상 및 PHP %2$s 이상이 필요합니다. 현재 WordPress "
 "%3$s 및 PHP %4$s를 사용하고 있으므로 업데이트할 수 없습니다."
 
+#: lib/page-settings/skin-forms.php:164
+msgid "保存後に詳細設定を開けます。"
+msgstr "변경 사항을 저장하면 고급 설정을 열 수 있습니다."
+
 #: lib/plugin-update-checker/Puc/v5p6/Plugin/Ui.php:217
 #, php-format
 msgctxt "the plugin title"
@@ -21019,7 +21023,3 @@ msgstr "에디터에서 라쿠텐 상품을 검색・선택하여 정적 상품 
 msgctxt "アクセス解析グラフ軸の短縮日付書式"
 msgid "n/j"
 msgstr "n.j"
-
-#: lib/page-settings/skin-forms.php:164
-msgid "保存後に詳細設定を開けます。"
-msgstr "변경 사항을 저장하면 고급 설정을 열 수 있습니다."
