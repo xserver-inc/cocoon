@@ -792,7 +792,7 @@
     pointer-events: auto;
   }
 
-  .cocoon-skin-option-details {
+  :where(.cocoon-skin-option-details) {
     position: relative;
     z-index: 2;
     align-self: flex-start;
@@ -808,15 +808,7 @@
       white-space: normal;
     }
 
-    > .button > .dashicons {
-      inline-size: 1em;
-      block-size: 1em;
-      margin-inline-end: 0.3em;
-      font-size: 1.15em;
-      vertical-align: -0.15em;
-    }
-
-    > a.button,
+    > :where(a).button,
     > .cocoon-skin-option-details-hint {
       display: none;
     }
@@ -826,13 +818,22 @@
     }
   }
 
-  // 選択済みカードのリンクと保存案内の切り替え
-  :where(.cocoon-skin-options input[name='skin_url']:checked) ~ .cocoon-skin-option-details {
-    > a.button {
+  // 詳細ボタンの直下にあるアイコンのサイズと配置の調整
+  :where(.cocoon-skin-option-details > .button) > .dashicons {
+    inline-size: 1em;
+    block-size: 1em;
+    margin-inline-end: 0.3em;
+    font-size: 1.15em;
+    vertical-align: -0.15em;
+  }
+
+  // 未選択時と同じ詳細度で後から適用するリンクと保存案内の表示指定
+  :where(.cocoon-skin-options input[name='skin_url']:checked ~ .cocoon-skin-option-details) {
+    > :where(a).button {
       display: inline-block;
     }
 
-    > a + button.button {
+    > :where(a + button).button {
       display: none;
     }
 
@@ -861,7 +862,7 @@
     scroll-margin-block-start: 80px;
   }
 
-  .cocoon-skin-settings-panel[hidden] {
+  :where(.cocoon-skin-settings-panel)[hidden] {
     display: none;
   }
 
@@ -1090,6 +1091,7 @@
   :where(.cocoon-skin-preview-media img) {
     display: block;
     inline-size: 100%;
+
     // 見出しと余白の高さを差し引いた画像の表示上限
     max-block-size: min(80vh, calc(100vh - 112px));
     max-block-size: min(80dvh, calc(100dvh - 112px));

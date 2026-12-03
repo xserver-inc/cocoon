@@ -660,7 +660,7 @@
   z-index: 2;
   pointer-events: auto;
 }
-.toplevel_page_theme-settings .wrap.admin-settings .cocoon-skin-option-details {
+.toplevel_page_theme-settings .wrap.admin-settings :where(.cocoon-skin-option-details) {
   position: relative;
   z-index: 2;
   align-self: flex-start;
@@ -671,31 +671,31 @@
   line-height: 1.4;
   overflow-wrap: anywhere;
 }
-.toplevel_page_theme-settings .wrap.admin-settings .cocoon-skin-option-details > .button {
+.toplevel_page_theme-settings .wrap.admin-settings :where(.cocoon-skin-option-details) > .button {
   max-inline-size: 100%;
   white-space: normal;
 }
-.toplevel_page_theme-settings .wrap.admin-settings .cocoon-skin-option-details > .button > .dashicons {
+.toplevel_page_theme-settings .wrap.admin-settings :where(.cocoon-skin-option-details) > :where(a).button,
+.toplevel_page_theme-settings .wrap.admin-settings :where(.cocoon-skin-option-details) > .cocoon-skin-option-details-hint {
+  display: none;
+}
+.toplevel_page_theme-settings .wrap.admin-settings :where(.cocoon-skin-option-details) > .cocoon-skin-option-details-hint {
+  margin-block-start: 4px;
+}
+.toplevel_page_theme-settings .wrap.admin-settings :where(.cocoon-skin-option-details > .button) > .dashicons {
   inline-size: 1em;
   block-size: 1em;
   margin-inline-end: 0.3em;
   font-size: 1.15em;
   vertical-align: -0.15em;
 }
-.toplevel_page_theme-settings .wrap.admin-settings .cocoon-skin-option-details > a.button,
-.toplevel_page_theme-settings .wrap.admin-settings .cocoon-skin-option-details > .cocoon-skin-option-details-hint {
-  display: none;
-}
-.toplevel_page_theme-settings .wrap.admin-settings .cocoon-skin-option-details > .cocoon-skin-option-details-hint {
-  margin-block-start: 4px;
-}
-.toplevel_page_theme-settings .wrap.admin-settings :where(.cocoon-skin-options input[name=skin_url]:checked) ~ .cocoon-skin-option-details > a.button {
+.toplevel_page_theme-settings .wrap.admin-settings :where(.cocoon-skin-options input[name=skin_url]:checked ~ .cocoon-skin-option-details) > :where(a).button {
   display: inline-block;
 }
-.toplevel_page_theme-settings .wrap.admin-settings :where(.cocoon-skin-options input[name=skin_url]:checked) ~ .cocoon-skin-option-details > a + button.button {
+.toplevel_page_theme-settings .wrap.admin-settings :where(.cocoon-skin-options input[name=skin_url]:checked ~ .cocoon-skin-option-details) > :where(a + button).button {
   display: none;
 }
-.toplevel_page_theme-settings .wrap.admin-settings :where(.cocoon-skin-options input[name=skin_url]:checked) ~ .cocoon-skin-option-details > .cocoon-skin-option-details-hint {
+.toplevel_page_theme-settings .wrap.admin-settings :where(.cocoon-skin-options input[name=skin_url]:checked ~ .cocoon-skin-option-details) > .cocoon-skin-option-details-hint {
   display: block;
 }
 .toplevel_page_theme-settings .wrap.admin-settings :where(.cocoon-skin-options li:has(> .cocoon-skin-option-details) > label > .hvn-custom-link) {
@@ -714,7 +714,7 @@
   margin-block: 16px;
   scroll-margin-block-start: 80px;
 }
-.toplevel_page_theme-settings .wrap.admin-settings .cocoon-skin-settings-panel[hidden] {
+.toplevel_page_theme-settings .wrap.admin-settings :where(.cocoon-skin-settings-panel)[hidden] {
   display: none;
 }
 .toplevel_page_theme-settings .wrap.admin-settings :where(.cocoon-skin-settings-panel) > .hndle {
