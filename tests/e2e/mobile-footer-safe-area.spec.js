@@ -112,6 +112,9 @@ for (const scenario of [
       await setBottomInset(cdp, 34);
       const margin = await page.locator('body').evaluate(element => parseFloat(getComputedStyle(element).marginBottom));
       expect(margin).toBe(scenario.margin);
+      if (scenario.firefoxRules === false && browserName === 'chromium') {
+        await expect(page.locator('.mobile-footer-menu-buttons')).toHaveCSS('padding-bottom', '34px');
+      }
     } finally {
       await cdp?.detach();
     }
