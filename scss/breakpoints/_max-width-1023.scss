@@ -135,26 +135,6 @@ div.sidebar {
   margin-bottom: 50px;
 }
 
-@supports (-moz-appearance: none) and (bottom: env(safe-area-inset-bottom, 0px)) {
-  :is(.mblt-footer-mobile-buttons, .mblt-header-and-footer-mobile-buttons) {
-    // 大画面のタッチ端末を除いたフッター位置と本文余白の共通補正
-    &:not(:where([data-cocoon-mobile-footer-screen="large"] *)) {
-      &:where([data-cocoon-mobile-footer-screen="compact"] *, .scrollable-mobile-buttons) {
-        --cocoon--mobile-footer-bottom-inset: env(safe-area-inset-bottom, 0px);
-      }
-
-      // 画面寸法を使えない場合の小数幅を含む補正
-      @media (width < 600px) {
-        --cocoon--mobile-footer-bottom-inset: env(safe-area-inset-bottom, 0px);
-      }
-    }
-
-    &:not(.scrollable-mobile-buttons) {
-      margin-bottom: calc(50px + var(--cocoon--mobile-footer-bottom-inset, 0px));
-    }
-  }
-}
-
 .scrollable-mobile-buttons {
   margin-bottom: 0;
 }

@@ -74,11 +74,10 @@
   padding-bottom: env(safe-area-inset-bottom);
 }
 
-// Firefoxでの高さの固定と安全領域に合わせたフッターの位置調整
+// Firefoxでは安全領域の値が不安定でフッターの高さや位置がずれるため、下端に固定
 @supports (-moz-appearance: none) {
   .mobile-footer-menu-buttons {
     padding-bottom: 0;
-    bottom: var(--cocoon--mobile-footer-bottom-inset, 0px);
   }
 
   // 固定表示時のツールバー開閉による位置変更のアニメーション除外
