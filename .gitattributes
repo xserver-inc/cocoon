@@ -13,6 +13,8 @@
 /.vscode/              export-ignore
 /.gitattributes        export-ignore
 /.gitignore            export-ignore
+/eslint.config.cjs     export-ignore
+/blocks/jest.config.cjs export-ignore
 
 # Composer（本番テーマには不要）
 /composer.json         export-ignore

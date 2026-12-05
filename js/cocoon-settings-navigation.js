@@ -352,7 +352,7 @@ function cocoonBuildSettingsNavigation( tabs, settings, inputs, tabMarker ) {
 
       event.preventDefault();
 
-      let nextIndex = currentIndex;
+      let nextIndex;
 
       if ( event.key === 'Home' ) {
         nextIndex = 0;
@@ -745,7 +745,7 @@ function cocoonBuildSettingsNavigation( tabs, settings, inputs, tabMarker ) {
     // radioグループの標準操作に合わせ、矢印キーとHome・Endでも1項目だけを選択する。
     button.addEventListener( 'keydown', ( event ) => {
       const currentIndex = viewModeButtons.indexOf( button );
-      let nextIndex = currentIndex;
+      let nextIndex;
 
       if ( [ 'ArrowRight', 'ArrowDown' ].includes( event.key ) ) {
         nextIndex = ( currentIndex + 1 ) % viewModeButtons.length;
