@@ -25,8 +25,8 @@
   "devDependencies": {
     "@playwright/test": "^1.62.1",
     "@prettier/plugin-php": "^0.19.1",
-    "@wordpress/eslint-plugin": "^16.0.0",
-    "eslint": "^8.57.0",
+    "@wordpress/eslint-plugin": "^29.0.0",
+    "eslint": "^10.16.0",
     "gettext-parser": "1.1.0",
     "gulp": "^5.0.0",
     "gulp-plumber": "^1.2.1",
