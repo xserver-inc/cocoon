@@ -37,13 +37,10 @@ function enqueue_block_editor_assets_radar() {
   if ($post_id) {
     $post_content = get_post_field('post_content', $post_id);
 
-    // チャートブロックを利用する公開ページと管理画面だけchart.jsを読み込む
+    // 管理画面での本文判定の省略
     if (
-      // 本文内にレーダーチャートブロックが明確に使われているとき読み込む
-      has_specific_blocks($post_content, array('cocoon-blocks/radar'))
-      // 管理ページ読み込む
-      || is_admin()
-      // 同期パターンにも含まれていないか確認する
+      is_admin()
+      || has_specific_blocks($post_content, array('cocoon-blocks/radar'))
       || has_block_in_patterns($post_content, 'cocoon-blocks/radar')
     ) {
       cocoon_enqueue_radar_chart_script();
@@ -77,7 +74,18 @@ function has_specific_blocks($post_content, $block_type_names) {
     return true; // ショートコードが見つかった場合
   }
 
-  // 投稿内容をブロックごとに解析
+  if (class_exists('WP_Block_Processor')) {
+    // 入れ子を含むブロック名だけの走査
+    $processor = new WP_Block_Processor($post_content);
+    while ($processor->next_block()) {
+      if (has_block_type_name($processor->get_block_type(), $block_type_names)) {
+        return true;
+      }
+    }
+    return false;
+  }
+
+  // WordPress 6.8以前のブロック解析
   $blocks = parse_blocks($post_content);
 
   // 入れ子の深さにかかわらず全ブロックを調べるための走査

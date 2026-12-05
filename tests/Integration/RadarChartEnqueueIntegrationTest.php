@@ -18,17 +18,21 @@ class RadarChartEnqueueIntegrationTest extends IntegrationTestCase
             'グループ1段のレーダー' => [$group($radar), true],
             'グループ2段のレーダー' => [$group($group($radar)), true],
             'グループ3段のレーダー' => [$group($group($group($radar))), true],
+            '自己終了形式のレーダー' => ['<!-- wp:cocoon-blocks/radar /-->', true],
+            'レーダーの閉じ区切りのみ' => ['<!-- /wp:cocoon-blocks/radar -->', false],
+            'レーダーに似た名前のブロック' => ['<!-- wp:cocoon-blocks/radar-other /-->', false],
             'レーダーのショートコード' => ['[radar_chart id="test"]', true],
             'レーダーを含まないグループ' => [$group($group('<!-- wp:paragraph --><p>通常の段落</p><!-- /wp:paragraph -->')), false],
+            'レーダーを含まない投稿の編集画面' => [$group('<!-- wp:paragraph --><p>通常の段落</p><!-- /wp:paragraph -->'), true, true],
         ];
     }
 
     /**
-     * 公開ページのレーダーチャートやショートコードに応じたChart.jsの読み込み
+     * 公開ページと投稿編集画面でのChart.jsの読み込み
      *
      * @dataProvider radarContents
      */
-    public function test_公開ページでレーダーチャートに必要なスクリプトを読み込む(string $content, bool $expected): void
+    public function test_レーダーチャートに必要なスクリプトを読み込む(string $content, bool $expected, bool $isAdmin = false): void
     {
         $postId = $this->createPost([
             'post_title' => 'レーダーチャートの確認用投稿',
@@ -44,17 +48,32 @@ class RadarChartEnqueueIntegrationTest extends IntegrationTestCase
             ];
         }
 
+        // ブロック解析の回数を記録するフィルター
+        $parseCount = 0;
+        $countParses = static function ($parserClass) use (&$parseCount) {
+            ++$parseCount;
+            return $parserClass;
+        };
+
         try {
-            // 既存のスクリプト登録や管理画面の影響を受けない公開ページの状態
+            // 検証対象の投稿と読み込み状態の設定
             $GLOBALS['post'] = get_post($postId);
             $GLOBALS['wp_scripts'] = new \WP_Scripts();
             unset($GLOBALS['current_screen']);
-            $this->assertFalse(is_admin());
+            if ($isAdmin) {
+                $GLOBALS['current_screen'] = \WP_Screen::get('post');
+            }
+            $this->assertSame($isAdmin, is_admin());
 
+            add_filter('block_parser_class', $countParses);
             enqueue_block_editor_assets_radar();
 
             $this->assertSame($expected, wp_script_is('chart-js', 'enqueued'));
+            if (class_exists(\WP_Block_Processor::class) || $isAdmin) {
+                $this->assertSame(0, $parseCount);
+            }
         } finally {
+            remove_filter('block_parser_class', $countParses);
             foreach ($originalGlobals as $name => $original) {
                 if ($original['exists']) {
                     $GLOBALS[$name] = $original['value'];

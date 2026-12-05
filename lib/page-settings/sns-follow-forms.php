@@ -17,19 +17,13 @@ if ( !defined( 'ABSPATH' ) ) exit; ?>
       <tbody>
 
         <?php if (DEBUG_ADMIN_DEMO_ENABLE && apply_filters('cocoon_setting_preview_sns_follow', true)): ?>
-        <!-- プレビュー画面 -->
-        <tr>
-          <th scope="row">
-            <label><?php _e( 'プレビュー', THEME_NAME ) ?></label>
-          </th>
-          <td>
+          <?php cocoon_render_settings_preview_table_row('sns_follow', static function () { ?>
             <div class="demo">
             <?php //テンプレートの読み込み
               if (is_sns_follow_buttons_visible())
                 get_template_part_with_option('/tmp/sns-follow-buttons', SF_BOTTOM); ?>
             </div>
-          </td>
-        </tr>
+          <?php }); ?>
         <?php endif; ?>
 
         <!-- フォローボタンの表示 -->

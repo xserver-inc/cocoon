@@ -19,12 +19,7 @@ if ( !defined( 'ABSPATH' ) ) exit; ?>
       <tbody>
 
         <?php if (DEBUG_ADMIN_DEMO_ENABLE && apply_filters('cocoon_setting_preview_index', false)): ?>
-        <!-- プレビュー画面 -->
-        <tr>
-          <th scope="row">
-            <label><?php _e( 'プレビュー', THEME_NAME ) ?></label>
-          </th>
-          <td>
+          <?php cocoon_render_settings_preview_table_row('index', static function () { ?>
             <div class="demo" style="height: 300px;overflow: auto;">
               <div <?php body_class(); ?>>
               <?php
@@ -41,8 +36,7 @@ if ( !defined( 'ABSPATH' ) ) exit; ?>
               </div>
             </div>
             <!-- <p><?php _e( '※タイル表示はうまくプレビューできないかも。今のところ原因不明。', THEME_NAME ) ?></p> -->
-          </td>
-        </tr>
+          <?php }); ?>
         <?php endif; ?>
 
 

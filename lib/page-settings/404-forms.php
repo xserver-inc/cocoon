@@ -15,17 +15,9 @@ if ( !defined( 'ABSPATH' ) ) exit; ?>
 
     <p><?php _e( 'ページが見つからなかった場合の404ページの表示設定です。', THEME_NAME ) ?></p>
 
-    <?php if (DEBUG_ADMIN_DEMO_ENABLE && apply_filters('cocoon_setting_preview_404', true)): ?>
-      <p class="preview-label"><?php _e( 'プレビュー', THEME_NAME ) ?></p>
-      <div class="demo iframe-standard-demo page-404-demo">
-        <?php
-            //iframeから404ページを呼び出すと以下のPHP警告が出る
-            //unlink(/app/public/wp-content/temp-write-test-1512636307): Text file busy
-            //原因はよくわからないけど警告なので様子見
-        ?>
-        <iframe id="page-404-demo" class="iframe-demo" src="<?php echo get_cocoon_settings_preview_url('404'); ?>" width="1000" height="400" loading="lazy"></iframe>
-      </div>
-    <?php endif; ?>
+    <?php if (DEBUG_ADMIN_DEMO_ENABLE && apply_filters('cocoon_setting_preview_404', true)):
+      cocoon_render_settings_iframe_preview('404');
+    endif; ?>
 
 
     <table class="form-table">

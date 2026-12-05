@@ -41,9 +41,10 @@ function get_toc_heading_matches($content, $depth = 0){
   $depth = intval($depth) ?: 6;
   $headers = array();
 
-  // 本文の再構築に必要なバイト位置を含む見出しの抽出
-  preg_match_all('/(<([hH][1-6])\b[^>]*>)(.*?)(<\/([hH][1-6])\s*>)/s', $content, $matches, PREG_SET_ORDER | PREG_OFFSET_CAPTURE);
-  foreach ($matches as $match) {
+  // 見出しの位置を保持した1件ずつの抽出
+  $offset = 0;
+  while (preg_match('/(<([hH][1-6])\b[^>]*>)(.*?)(<\/([hH][1-6])\s*>)/s', $content, $match, PREG_OFFSET_CAPTURE, $offset) === 1) {
+    $offset = $match[0][1] + strlen($match[0][0]);
     $tag = strtolower($match[2][0]);
     $level = intval(substr($tag, 1));
 
@@ -179,10 +180,11 @@ endif;
  * @param bool   $is_widget ウィジェットからの呼び出し
  * @param int    $depth_option 目次内で表示する深さ
  * @param int    $heading_offset 現在ページより前の対象見出し数
+ * @param array|null $current_headers 現在ページから抽出済みの見出し
  * @return string|null 目次HTMLまたは目次非表示時の値
  */
 if ( !function_exists( 'get_toc_tag' ) ):
-function get_toc_tag($expanded_content, &$harray, $is_widget = false, $depth_option = 0, &$heading_offset = null){
+function get_toc_tag($expanded_content, &$harray, $is_widget = false, $depth_option = 0, &$heading_offset = null, $current_headers = null){
   global $post, $page;
   $heading_offset = 0;
   // 投稿情報がない場合でも、カテゴリ/タグページは処理を続行する
@@ -244,11 +246,10 @@ function get_toc_tag($expanded_content, &$harray, $is_widget = false, $depth_opt
         break;
       }
 
-      // 現在ページの展開済み本文の再利用
-      $page_content = $page_num === $current_page
-        ? $expanded_content
-        : get_toc_expanded_page_content($page_content, $page_num);
-      $page_headers = get_toc_heading_matches($page_content, $set_depth);
+      // 現在ページの見出しの再利用と、別ページの本文の早期解放
+      $page_headers = $page_num === $current_page
+        ? ($current_headers ?? get_toc_heading_matches($expanded_content, $set_depth))
+        : get_toc_heading_matches(get_toc_expanded_page_content($page_content, $page_num), $set_depth);
       if ($page_num < $current_page) {
         $heading_offset += count($page_headers);
       }
@@ -263,7 +264,7 @@ function get_toc_tag($expanded_content, &$harray, $is_widget = false, $depth_opt
     }
   }
   if (!$is_multi_page_toc_visible) {
-    $headers = get_toc_heading_matches($expanded_content, $set_depth);
+    $headers = $current_headers ?? get_toc_heading_matches($expanded_content, $set_depth);
     foreach ($headers as $index => $header) {
       $headers[$index]['id'] = 'toc' . ($heading_offset + $index + 1);
       $headers[$index]['page'] = $current_page;
@@ -461,6 +462,11 @@ if ( !function_exists( 'add_toc_before_1st_h2' ) ):
 function add_toc_before_1st_h2($the_content){
   global $_TOC_WIDGET_OR_SHORTCODE_USED;
 
+  // 自動抜粋中の目次生成と別ページ展開の省略
+  if (cocoon_is_filtering_automatic_excerpt()) {
+    return $the_content;
+  }
+
   //Table of Contents Plusプラグインが有効な際は目次機能は無効
   if (class_exists( 'toc' )) {
     return $the_content;
@@ -485,26 +491,27 @@ function add_toc_before_1st_h2($the_content){
   }
 
   $heading_offset = 0;
-  $html = get_toc_tag($the_content, $harray, false, 0, $heading_offset);
-
-  // 目次と同じ抽出条件による本文見出しの通し番号
+  // 目次と本文の通し番号に共通する見出しの抽出
   $headers = get_toc_heading_matches($the_content, $set_depth);
+  $html = get_toc_tag($the_content, $harray, false, 0, $heading_offset, $headers);
   if ($headers) {
     $count = $heading_offset + 1;
-    $content_parts = array();
+    // 本文の断片を配列に保持しない再構築
+    $content_with_ids = '';
     $content_offset = 0;
     foreach ($headers as $header) {
       // 同一テキストの見出しの誤置換を防ぐための本文位置による再構築
-      $content_parts[] = substr($the_content, $content_offset, $header['offset'] - $content_offset);
+      $content_with_ids .= substr($the_content, $content_offset, $header['offset'] - $content_offset);
       // 目次非表示時の従来の見出し内HTMLの維持
       $heading_content = $html ? get_h_inner_content($header['text']) : $header['text'];
-      $content_parts[] = $header['open'].'<span id="toc'.$count.'">'.
+      $content_with_ids .= $header['open'].'<span id="toc'.$count.'">'.
         $heading_content.'</span>'.$header['close'];
       $content_offset = $header['offset'] + strlen($header['html']);
       $count++;
     }
-    $content_parts[] = substr($the_content, $content_offset);
-    $the_content = implode('', $content_parts);
+    $content_with_ids .= substr($the_content, $content_offset);
+    $the_content = $content_with_ids;
+    unset($content_with_ids);
   }
   // 自動表示が有効な場合の目次HTMLの挿入
   if ($html && is_total_the_page_toc_visible()) {

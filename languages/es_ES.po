@@ -10588,6 +10588,14 @@ msgstr ""
 msgid "スキン設定"
 msgstr "Configuración de la piel"
 
+#: lib/page-settings/skin-forms.php:26
+msgid "動作プレビュー"
+msgstr "Vista previa interactiva"
+
+#: lib/settings-preview.php:116
+msgid "プレビューの開閉状態を保存できませんでした。"
+msgstr "No se pudo guardar el estado de la vista previa."
+
 #: lib/page-settings/skin-forms.php:16
 msgid "スキンを変更することで、サイトのデザインを手軽に変更できます。"
 msgstr "Al cambiar la piel, puede cambiar fácilmente el diseño del sitio."

@@ -983,6 +983,11 @@ endif;
 add_action( 'wp_loaded','wp_loaded_ampfy_html', 1 );
 if ( !function_exists( 'wp_loaded_ampfy_html' ) ):
 function wp_loaded_ampfy_html() {
+  // AMP変換対象外の管理画面における、応答全体のバッファー回避
+  if (is_admin()) {
+    return;
+  }
+
   ob_start('html_ampfy_call_back');
 }
 endif;

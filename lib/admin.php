@@ -145,6 +145,15 @@ function admin_print_styles_custom() {
 
   // Cocoon設定画面だけで、既存radioと同期する表示専用ナビゲーションを読み込む。
   if (is_admin_php_page()) {
+    wp_localize_script(
+      'admin-javascript',
+      'cocoonSettingsPreviewData',
+      array(
+        'ajaxUrl' => admin_url( 'admin-ajax.php' ),
+        'nonce' => wp_create_nonce( 'cocoon_settings_preview_state' ),
+      )
+    );
+
     $settings_navigation_css = '/css/cocoon-settings.css';
     $settings_navigation_css_path = get_cocoon_template_directory() . $settings_navigation_css;
     $settings_navigation_js = '/js/cocoon-settings-navigation.js';
@@ -158,13 +167,22 @@ function admin_print_styles_custom() {
       file_exists( $settings_navigation_css_path ) ? filemtime( $settings_navigation_css_path ) : false
     );
 
+    // 設定フォームのHTMLを待たない非同期JavaScriptの取得
     wp_enqueue_script(
       'cocoon-settings-navigation',
       get_cocoon_template_directory_uri() . $settings_navigation_js,
       array(),
       file_exists( $settings_navigation_js_path ) ? filemtime( $settings_navigation_js_path ) : false,
-      true
+      array( 'strategy' => 'async' )
     );
+
+    // 設定メニュー用スクリプトの取得優先度の指定
+    add_filter( 'wp_script_attributes', static function ( $attributes ) {
+      if ( ( $attributes['id'] ?? '' ) === 'cocoon-settings-navigation-js' ) {
+        $attributes['fetchpriority'] = 'high';
+      }
+      return $attributes;
+    } );
 
     // 表示モード専用の保存情報と翻訳済み文言だけを渡し、Cocoon設定値は渡さない。
     wp_localize_script(
@@ -173,13 +191,6 @@ function admin_print_styles_custom() {
       array(
         'ajaxUrl' => admin_url( 'admin-ajax.php' ),
         'nonce' => wp_create_nonce( 'cocoon_settings_navigation_mode' ),
-        'initialMode' => cocoon_get_settings_navigation_mode(),
-        'viewModeLabel' => __( '設定メニューの表示', THEME_NAME ),
-        'viewModeDescription' => __( 'おすすめ表示では、画面の広さに応じて設定メニューを自動で見やすく切り替えます。設定内容には影響しません。', THEME_NAME ),
-        'responsiveModeLabel' => __( 'おすすめ表示', THEME_NAME ),
-        'responsiveModeDescription' => __( '画面の広さに応じて設定メニューを自動で見やすく切り替えます。', THEME_NAME ),
-        'tabsModeLabel' => __( '従来の表示', THEME_NAME ),
-        'tabsModeDescription' => __( 'これまでと同じ順番でタブを表示します。', THEME_NAME ),
         'modeSaveError' => __( '表示モードを保存できませんでした。この画面の表示は維持されますが、次回以降に引き継がれない可能性があります。通信状態を確認し、選択中の表示ボタンを押して再試行してください。', THEME_NAME ),
         'modeNonceError' => __( '表示モードの保存期限が切れました。この画面の表示は維持されますが、次回以降には引き継がれません。入力中の設定を確認してから、ページを再読み込みしてください。', THEME_NAME ),
         'modeTimeoutError' => __( '表示モードの保存がタイムアウトしました。この画面の表示は維持されますが、次回以降に引き継がれない可能性があります。通信状態を確認し、選択中の表示ボタンを押して再試行してください。', THEME_NAME ),

@@ -37,20 +37,6 @@
     line-height: 1.7;
   }
 
-  // 子要素側のvisibility指定も上書きし、寸法を保ったまま初期タブ全体を確実に隠す。
-  // stylelint-disable selector-max-specificity, selector-max-compound-selectors -- 初期描画中の既存プレビューの高詳細度指定の遮断
-  #tabs.is-navigation-booting,
-  #tabs.is-navigation-booting *,
-  #tabs.is-navigation-booting *::before,
-  #tabs.is-navigation-booting *::after {
-    visibility: hidden !important;
-  }
-
-  #tabs.is-navigation-booting {
-    opacity: 0;
-  }
-  // stylelint-enable selector-max-specificity, selector-max-compound-selectors
-
   > :where(p:not(.submit)) :where(a) {
     font-weight: 500;
     white-space: nowrap;
@@ -77,6 +63,53 @@
     padding-inline: 18px;
     border-radius: var(--cocoon-settings-radius-control);
     font-weight: 600;
+  }
+
+  :where(form.admin-settings > .submit:first-child) {
+    flex-wrap: wrap;
+    gap: 6px 10px;
+  }
+
+  :where(.cocoon-settings-loading:not([hidden])) {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    box-sizing: border-box;
+    min-inline-size: 0;
+    max-inline-size: 100%;
+    padding: 4px 10px;
+    border: 1px solid var(--cocoon-settings-border-subtle);
+    border-radius: 999px;
+    background: var(--cocoon-settings-surface-subtle);
+    color: var(--cocoon-settings-text);
+    font-size: 13px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+  }
+
+  :where(.cocoon-settings-loading-dots) {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    gap: 3px;
+    block-size: 16px;
+    color: var(--cocoon-settings-accent);
+
+    > span {
+      inline-size: 7px;
+      block-size: 9px;
+      border-radius: 50%;
+      background: currentcolor;
+      animation: cocoon-settings-loading-bounce 900ms ease-in-out infinite;
+    }
+
+    > :nth-child(2) {
+      animation-delay: 120ms;
+    }
+
+    > :nth-child(3) {
+      animation-delay: 240ms;
+    }
   }
 
   :where(.cocoon-settings-view-mode) {
@@ -150,7 +183,7 @@
       color 120ms ease;
   }
 
-  :where(.cocoon-settings-view-mode-button:hover:not([aria-disabled='true'], [aria-checked='true'])) {
+  :where(.cocoon-settings-view-mode-button:hover:not(:disabled, [aria-disabled='true'], [aria-checked='true'])) {
     background: rgba(255, 255, 255, 0.72);
     color: var(--cocoon-settings-accent-hover);
   }
@@ -167,6 +200,10 @@
   :where(.cocoon-settings-view-mode-button:focus-visible) {
     outline: 2px solid var(--cocoon-settings-accent);
     outline-offset: 2px;
+  }
+
+  :where(.cocoon-settings-view-mode-button:disabled) {
+    cursor: wait;
   }
 
   :where(.cocoon-settings-view-mode-button[aria-disabled='true']) {
@@ -258,7 +295,7 @@
   }
 
   // 従来表示は新しい色・選択表現を保ち、旧UIに近い寸法と並びへ戻す。
-  #tabs.is-navigation-enhanced.is-navigation-mode-tabs > .tab-label {
+  #tabs.is-navigation-mode-tabs > .tab-label {
     min-block-size: 0;
     margin: 0 3px 4px 0 !important;
     padding: 4px 9px 3px !important;
@@ -1205,6 +1242,36 @@
     background: var(--cocoon-settings-surface-subtle);
   }
 
+  :where(.cocoon-settings-preview > details) > summary {
+    inline-size: fit-content;
+    margin-block-end: 8px;
+    cursor: pointer;
+  }
+
+  :where(.cocoon-settings-preview details[open] > summary > .cocoon-settings-preview-expand, .cocoon-settings-preview details:not([open]) > summary > .cocoon-settings-preview-collapse) {
+    display: none;
+  }
+
+  :where(#tabs.is-navigation-mode-responsive, #tabs[data-navigation-initial-mode='responsive']:not(.is-navigation-mode-tabs)) :where(.cocoon-settings-preview .preview-label) {
+    display: none;
+  }
+
+  :where(.cocoon-settings-preview-thumbnail) {
+    display: block;
+    max-inline-size: 100%;
+    block-size: auto;
+  }
+
+  :where(.cocoon-settings-preview details:has(.iframe-demo)) > :where(.cocoon-settings-preview-link),
+  :where(.cocoon-settings-preview details[open]:has(.iframe-demo)) + :where(.cocoon-settings-preview-thumbnail) {
+    display: none;
+  }
+
+  :where(.cocoon-settings-preview-status) {
+    margin-block: 6px 0;
+    color: #b32d2e;
+  }
+
   :where(#tabs > .metabox-holder) :where(.tooltip .tip-content):not(:where(.demo *, .wp-editor-wrap *)) {
     box-sizing: border-box;
     inline-size: min(680px, calc(100vw - 48px));
@@ -1359,7 +1426,7 @@
     }
 
     // stylelint-disable-next-line selector-max-specificity, selector-max-compound-selectors -- PC用の従来タブ寸法に優先するモバイル操作領域の確保
-    #tabs.is-navigation-enhanced.is-navigation-mode-tabs > .tab-label {
+    #tabs.is-navigation-mode-tabs > .tab-label {
       min-block-size: 44px;
       margin: 0 4px 6px 0 !important;
       padding: 9px 11px !important;
@@ -1510,7 +1577,7 @@
     }
 
     // stylelint-disable-next-line selector-max-specificity, selector-max-compound-selectors -- 従来タブのモバイル余白の統一
-    #tabs.is-navigation-enhanced.is-navigation-mode-tabs > .tab-label {
+    #tabs.is-navigation-mode-tabs > .tab-label {
       padding-inline: 9px !important;
     }
 
@@ -1565,7 +1632,7 @@
     }
 
     // stylelint-disable-next-line selector-max-specificity, selector-max-compound-selectors -- PC用の従来タブ寸法に優先するタッチ操作領域の確保
-    #tabs.is-navigation-enhanced.is-navigation-mode-tabs > .tab-label {
+    #tabs.is-navigation-mode-tabs > .tab-label {
       min-block-size: 44px;
     }
 
@@ -1575,8 +1642,29 @@
   }
 }
 
+// 3つの繭が順番に跳ね、着地で少し横に伸びる動き
+@keyframes cocoon-settings-loading-bounce {
+  0%,
+  65%,
+  100% {
+    transform: none;
+  }
+
+  28% {
+    transform: translateY(-5px) scale(0.94, 1.06);
+  }
+
+  48% {
+    transform: scale(1.16, 0.84);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .toplevel_page_theme-settings .wrap.admin-settings {
+    :where(.cocoon-settings-loading-dots) > span {
+      animation: none;
+    }
+
     // stylelint-disable-next-line selector-max-specificity -- 通常時のタブ詳細度との統一
     #tabs > .tab-label {
       transition: none;
@@ -1665,7 +1753,11 @@
       outline: 2px solid Highlight;
     }
 
-    :where(.cocoon-settings-view-mode-button[aria-disabled='true']) {
+    :where(.cocoon-settings-view-mode-button:disabled) {
+    cursor: wait;
+  }
+
+  :where(.cocoon-settings-view-mode-button[aria-disabled='true']) {
       border-color: GrayText;
       color: GrayText;
       opacity: 1;

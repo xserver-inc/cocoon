@@ -303,41 +303,37 @@ function url_to_external_ogp_blogcard_tag($url){
   $snippet = apply_filters( 'cocoon_blogcard_snippet', $snippet, $url );
   $snippet = apply_filters( 'cocoon_external_blogcard_snippet', $snippet, $url );
 
-  //新しいタブで開く場合
-  $target = is_external_blogcard_target_blank() ? ' target="_blank"' : '';
+  // 元のURLによるサムネイル画像の差し替え
+  $image = apply_filters('get_external_blogcard_thumbnail_url', $image, $url);
+  return cocoon_get_external_blogcard_markup($url, $title, $snippet, $domain, $image, 'https://www.google.com/s2/favicons?domain='.$durl);
+}
+endif;
 
+// 取得済みのデータによる外部ブログカードのHTML生成
+if ( !function_exists( 'cocoon_get_external_blogcard_markup' ) ):
+function cocoon_get_external_blogcard_markup($url, $title, $snippet, $domain, $image, $favicon_url) {
+  global $comment;
+  $open_in_new_tab = is_external_blogcard_target_blank();
+  $target = $open_in_new_tab ? ' target="_blank"' : '';
   $rel = '';
-  if (is_external_blogcard_target_blank()) {
-    $rel = ' rel="noopener"';
-  }
-  //コメント内でブログカード呼び出しが行われた際はnofollowをつける
-  global $comment; //コメント内以外で$commentを呼び出すとnullになる
-  if (is_external_blogcard_target_blank() && $comment) {
-    $rel = ' rel="nofollow noopener"';
+  if ($open_in_new_tab) {
+    // コメント内のリンクへのnofollowの追加
+    $rel = $comment ? ' rel="nofollow noopener"' : ' rel="noopener"';
   }
 
-  //GoogleファビコンAPIを利用する
-  ////www.google.com/s2/favicons?domain=nelog.jp
   $favicon_tag = '<div class="blogcard-favicon external-blogcard-favicon">'.
-    get_original_image_tag('https://www.google.com/s2/favicons?domain='.$durl, 16, 16, 'blogcard-favicon-image external-blogcard-favicon-image').
+    get_original_image_tag($favicon_url, 16, 16, 'blogcard-favicon-image external-blogcard-favicon-image').
   '</div>';
 
-  //サイトロゴ
   $site_logo_tag = '<div class="blogcard-domain external-blogcard-domain">'.esc_html($domain).'</div>';
   $site_logo_tag = '<div class="blogcard-site external-blogcard-site">'.$favicon_tag.$site_logo_tag.'</div>';
 
-  //サムネイルを取得できた場合
   $thumbnail = '';
-  // 第2引数に元の外部URL($url)を渡すことで、フック側でどのブログカードかを判別して画像を出し分け可能に
-  // ※ $url はデコード済み・Cocoon独自パラメータを含む場合がある（上記タイトルフックの注記参照）
-  $image = apply_filters('get_external_blogcard_thumbnail_url', $image, $url);
   if ( $image ) {
     $thumbnail = get_original_image_tag($image, THUMB160WIDTH, THUMB160HEIGHT, 'blogcard-thumb-image external-blogcard-thumb-image');
   }
 
-  //取得した情報からブログカードのHTMLタグを作成
-  $tag =
-  '<a href="'.esc_url($url).'" title="'.esc_attr($title).'" class="blogcard-wrap external-blogcard-wrap a-wrap cf"'.$target.$rel.'>'.
+  return '<a href="'.esc_url($url).'" title="'.esc_attr($title).'" class="blogcard-wrap external-blogcard-wrap a-wrap cf"'.$target.$rel.'>'.
     '<div class="blogcard external-blogcard'.get_additional_external_blogcard_classes().' cf">'.
       '<div class="blogcard-label external-blogcard-label">'.
         '<span class="fa"></span>'.
@@ -350,7 +346,5 @@ function url_to_external_ogp_blogcard_tag($url){
       '<div class="blogcard-footer external-blogcard-footer cf">'.$site_logo_tag.'</div>'.
     '</div>'.
   '</a>';
-
-  return $tag;
 }
 endif;

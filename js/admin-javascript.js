@@ -186,6 +186,24 @@ skinOptions?.querySelectorAll( '.cocoon-radiobox-group' ).forEach( ( details, in
   details.replaceWith( primaryList, variantBar, variants );
 } );
 
+if ( skinOptions && typeof IntersectionObserver === 'function' ) {
+  // 折りたたみ後に画面へ入ったサムネイルの先行読み込み
+  const thumbnailObserver = new IntersectionObserver( ( entries, observer ) => {
+    for ( const { intersectionRatio, target } of entries ) {
+      if ( intersectionRatio <= 0 ) {
+        continue;
+      }
+      target.setAttribute( 'fetchpriority', 'auto' );
+      target.loading = 'eager';
+      observer.unobserve( target );
+    }
+  }, { threshold: 0.01 } );
+
+  skinOptions
+    .querySelectorAll( '.cocoon-skin-option-thumbnail:not(.is-no-image) > img' )
+    .forEach( ( image ) => thumbnailObserver.observe( image ) );
+}
+
 const skinSettings = document.querySelector( '.cocoon-skin-settings' );
 if ( skinOptions && skinSettings ) {
   const radioSelector = 'input[name="skin_url"]';
@@ -294,27 +312,85 @@ if ( skinPreview && typeof skinPreview.showModal === 'function' ) {
 // WordPressの管理バー削除処理
 function deleteWpAdminBar( selector ) {
   document.querySelectorAll( selector ).forEach( ( iframe ) => {
-    iframe.addEventListener( 'load', () => {
+    const hideAdminBar = () => {
       const iframeContent = iframe.contentDocument;
-      if ( iframeContent ) {
+      if ( iframeContent?.documentElement ) {
         const wpAdminBar = iframeContent.getElementById( 'wpadminbar' );
         if ( wpAdminBar ) wpAdminBar.style.display = 'none';
         const adminPanel = iframeContent.querySelector( '.admin-panel' );
         if ( adminPanel ) adminPanel.style.display = 'none';
-        // インラインスタイルを個別に設定し、他のプロパティ（WPコアのCSS変数等）を保持する
+        // 既存のインラインスタイルを保ったままの上余白の解除
         iframeContent.documentElement.style.setProperty(
           'margin-top',
           '0px',
           'important'
         );
-        // プレビュー内でadminbarを非表示にした際、ヘッダーモバイルボタンの位置ずれを防ぐため、CSS変数も0pxに設定
+        // モバイルメニューの位置ずれを防ぐための管理バーの高さの解除
         iframeContent.documentElement.style.setProperty(
           '--wp-admin--admin-bar--height',
           '0px'
         );
       }
-    } );
+    };
+    iframe.addEventListener( 'load', hideAdminBar );
+    hideAdminBar();
   } );
 }
 
 deleteWpAdminBar( '.iframe-demo' );
+
+const settingsPreviewData = window.cocoonSettingsPreviewData;
+document.querySelectorAll( '.cocoon-settings-preview[data-preview-type]' ).forEach( ( preview ) => {
+  const details = preview.querySelector( 'details' );
+  const template = preview.querySelector( '.cocoon-settings-preview-template' );
+  const status = preview.querySelector( '.cocoon-settings-preview-status' );
+  const getState = () => details.open ? 'open' : 'closed';
+  let savedState = preview.dataset.previewState;
+  let saving = false;
+
+  // 同じプレビューへの保存を順番に行い、最後の操作を反映する処理
+  const saveState = async () => {
+    const state = getState();
+    if ( ! settingsPreviewData || saving || state === savedState ) {
+      return;
+    }
+
+    saving = true;
+    status.hidden = true;
+    try {
+      const response = await fetch( settingsPreviewData.ajaxUrl, {
+        method: 'POST',
+        keepalive: true,
+        body: new URLSearchParams( {
+          action: 'cocoon_settings_save_preview_state',
+          nonce: settingsPreviewData.nonce,
+          preview: preview.dataset.previewType,
+          state,
+        } ),
+      } );
+      savedState = response.ok && ( await response.json() ).success ? state : null;
+    } catch {
+      savedState = null;
+    } finally {
+      saving = false;
+    }
+
+    status.hidden = savedState !== null;
+    if ( getState() !== state ) {
+      void saveState();
+    }
+  };
+
+  const handleToggle = () => {
+    // 閉じた状態で表示したプレビューを初めて開いたときだけのフレーム挿入
+    if ( details.open && template?.isConnected ) {
+      const iframe = template.content.querySelector( 'iframe' );
+      iframe.loading = 'eager';
+      template.replaceWith( template.content );
+      deleteWpAdminBar( '#' + iframe.id );
+    }
+    void saveState();
+  };
+  details.addEventListener( 'toggle', handleToggle );
+  handleToggle();
+} );

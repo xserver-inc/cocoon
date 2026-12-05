@@ -20,12 +20,7 @@ if ( !defined( 'ABSPATH' ) ) exit; ?>
       <tbody>
 
       <?php if (DEBUG_ADMIN_DEMO_ENABLE && apply_filters('cocoon_setting_preview_code', true)): ?>
-        <!-- プレビュー画面 -->
-        <tr>
-          <th scope="row">
-            <label><?php _e( 'プレビュー', THEME_NAME ) ?></label>
-          </th>
-          <td>
+          <?php cocoon_render_settings_preview_table_row('code', static function () { ?>
             <?php
             if (is_code_highlight_enable()): ?>
               <link rel="stylesheet" href="<?php echo get_highlight_js_css_url(); ?>">
@@ -38,8 +33,7 @@ if ( !defined( 'ABSPATH' ) ) exit; ?>
   width: 100%;
 }</pre>
             </div>
-          </td>
-        </tr>
+          <?php }); ?>
         <?php endif; ?>
 
         <!-- ソースコードのハイライト表示 -->

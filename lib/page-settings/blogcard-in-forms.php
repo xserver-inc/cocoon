@@ -19,12 +19,7 @@ if ( !defined( 'ABSPATH' ) ) exit; ?>
     <table class="form-table">
       <tbody>
       <?php if (DEBUG_ADMIN_DEMO_ENABLE && apply_filters('cocoon_setting_preview_internal_blogcard', true)): ?>
-        <!-- プレビュー画面 -->
-        <tr>
-          <th scope="row">
-            <label><?php _e( 'プレビュー', THEME_NAME ) ?></label>
-          </th>
-          <td>
+          <?php cocoon_render_settings_preview_table_row('internal_blogcard', static function () { ?>
             <div class="demo">
             <?php
             $rand_post = get_random_posts(1);
@@ -40,8 +35,7 @@ if ( !defined( 'ABSPATH' ) ) exit; ?>
 
             ?>
             </div>
-          </td>
-        </tr>
+          <?php }); ?>
         <?php endif; ?>
 
         <!--  ブログカード表示 -->

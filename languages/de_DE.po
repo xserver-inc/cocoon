@@ -10570,6 +10570,14 @@ msgstr ""
 msgid "スキン設定"
 msgstr "Skin-Einstellungen"
 
+#: lib/page-settings/skin-forms.php:26
+msgid "動作プレビュー"
+msgstr "Interaktive Vorschau"
+
+#: lib/settings-preview.php:116
+msgid "プレビューの開閉状態を保存できませんでした。"
+msgstr "Der Anzeigezustand der Vorschau konnte nicht gespeichert werden."
+
 #: lib/page-settings/skin-forms.php:16
 msgid "スキンを変更することで、サイトのデザインを手軽に変更できます。"
 msgstr "Durch das Ändern des Skins können Sie das Design der Website einfach ändern."

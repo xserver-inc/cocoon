@@ -11435,6 +11435,14 @@ msgstr ""
 msgid "スキン設定"
 msgstr ""
 
+#: lib/page-settings/skin-forms.php:26
+msgid "動作プレビュー"
+msgstr ""
+
+#: lib/settings-preview.php:116
+msgid "プレビューの開閉状態を保存できませんでした。"
+msgstr ""
+
 #: lib/page-settings/skin-forms.php:16
 msgid "スキンを変更することで、サイトのデザインを手軽に変更できます。"
 msgstr ""

@@ -37,15 +37,6 @@
   font-size: 14px;
   line-height: 1.7;
 }
-.toplevel_page_theme-settings .wrap.admin-settings #tabs.is-navigation-booting,
-.toplevel_page_theme-settings .wrap.admin-settings #tabs.is-navigation-booting *,
-.toplevel_page_theme-settings .wrap.admin-settings #tabs.is-navigation-booting *::before,
-.toplevel_page_theme-settings .wrap.admin-settings #tabs.is-navigation-booting *::after {
-  visibility: hidden !important;
-}
-.toplevel_page_theme-settings .wrap.admin-settings #tabs.is-navigation-booting {
-  opacity: 0;
-}
 .toplevel_page_theme-settings .wrap.admin-settings > :where(p:not(.submit)) :where(a) {
   font-weight: 500;
   white-space: nowrap;
@@ -69,6 +60,47 @@
   padding-inline: 18px;
   border-radius: var(--cocoon-settings-radius-control);
   font-weight: 600;
+}
+.toplevel_page_theme-settings .wrap.admin-settings :where(form.admin-settings > .submit:first-child) {
+  flex-wrap: wrap;
+  gap: 6px 10px;
+}
+.toplevel_page_theme-settings .wrap.admin-settings :where(.cocoon-settings-loading:not([hidden])) {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  box-sizing: border-box;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  padding: 4px 10px;
+  border: 1px solid var(--cocoon-settings-border-subtle);
+  border-radius: 999px;
+  background: var(--cocoon-settings-surface-subtle);
+  color: var(--cocoon-settings-text);
+  font-size: 13px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.toplevel_page_theme-settings .wrap.admin-settings :where(.cocoon-settings-loading-dots) {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 3px;
+  block-size: 16px;
+  color: var(--cocoon-settings-accent);
+}
+.toplevel_page_theme-settings .wrap.admin-settings :where(.cocoon-settings-loading-dots) > span {
+  inline-size: 7px;
+  block-size: 9px;
+  border-radius: 50%;
+  background: currentcolor;
+  animation: cocoon-settings-loading-bounce 900ms ease-in-out infinite;
+}
+.toplevel_page_theme-settings .wrap.admin-settings :where(.cocoon-settings-loading-dots) > :nth-child(2) {
+  animation-delay: 120ms;
+}
+.toplevel_page_theme-settings .wrap.admin-settings :where(.cocoon-settings-loading-dots) > :nth-child(3) {
+  animation-delay: 240ms;
 }
 .toplevel_page_theme-settings .wrap.admin-settings :where(.cocoon-settings-view-mode) {
   display: flex;
@@ -131,7 +163,7 @@
   cursor: pointer;
   transition: background-color 120ms ease, border-color 120ms ease, box-shadow 120ms ease, color 120ms ease;
 }
-.toplevel_page_theme-settings .wrap.admin-settings :where(.cocoon-settings-view-mode-button:hover:not([aria-disabled=true], [aria-checked=true])) {
+.toplevel_page_theme-settings .wrap.admin-settings :where(.cocoon-settings-view-mode-button:hover:not(:disabled, [aria-disabled=true], [aria-checked=true])) {
   background: rgba(255, 255, 255, 0.72);
   color: var(--cocoon-settings-accent-hover);
 }
@@ -145,6 +177,9 @@
 .toplevel_page_theme-settings .wrap.admin-settings :where(.cocoon-settings-view-mode-button:focus-visible) {
   outline: 2px solid var(--cocoon-settings-accent);
   outline-offset: 2px;
+}
+.toplevel_page_theme-settings .wrap.admin-settings :where(.cocoon-settings-view-mode-button:disabled) {
+  cursor: wait;
 }
 .toplevel_page_theme-settings .wrap.admin-settings :where(.cocoon-settings-view-mode-button[aria-disabled=true]) {
   cursor: progress;
@@ -217,7 +252,7 @@
   outline: 2px solid var(--cocoon-settings-accent);
   outline-offset: 2px;
 }
-.toplevel_page_theme-settings .wrap.admin-settings #tabs.is-navigation-enhanced.is-navigation-mode-tabs > .tab-label {
+.toplevel_page_theme-settings .wrap.admin-settings #tabs.is-navigation-mode-tabs > .tab-label {
   min-block-size: 0;
   margin: 0 3px 4px 0 !important;
   padding: 4px 9px 3px !important;
@@ -988,6 +1023,30 @@
   border-radius: var(--cocoon-settings-radius-control);
   background: var(--cocoon-settings-surface-subtle);
 }
+.toplevel_page_theme-settings .wrap.admin-settings :where(.cocoon-settings-preview > details) > summary {
+  inline-size: fit-content;
+  margin-block-end: 8px;
+  cursor: pointer;
+}
+.toplevel_page_theme-settings .wrap.admin-settings :where(.cocoon-settings-preview details[open] > summary > .cocoon-settings-preview-expand, .cocoon-settings-preview details:not([open]) > summary > .cocoon-settings-preview-collapse) {
+  display: none;
+}
+.toplevel_page_theme-settings .wrap.admin-settings :where(#tabs.is-navigation-mode-responsive, #tabs[data-navigation-initial-mode=responsive]:not(.is-navigation-mode-tabs)) :where(.cocoon-settings-preview .preview-label) {
+  display: none;
+}
+.toplevel_page_theme-settings .wrap.admin-settings :where(.cocoon-settings-preview-thumbnail) {
+  display: block;
+  max-inline-size: 100%;
+  block-size: auto;
+}
+.toplevel_page_theme-settings .wrap.admin-settings :where(.cocoon-settings-preview details:has(.iframe-demo)) > :where(.cocoon-settings-preview-link),
+.toplevel_page_theme-settings .wrap.admin-settings :where(.cocoon-settings-preview details[open]:has(.iframe-demo)) + :where(.cocoon-settings-preview-thumbnail) {
+  display: none;
+}
+.toplevel_page_theme-settings .wrap.admin-settings :where(.cocoon-settings-preview-status) {
+  margin-block: 6px 0;
+  color: #b32d2e;
+}
 .toplevel_page_theme-settings .wrap.admin-settings :where(#tabs > .metabox-holder) :where(.tooltip .tip-content):not(:where(.demo *, .wp-editor-wrap *)) {
   box-sizing: border-box;
   inline-size: min(680px, 100vw - 48px);
@@ -1108,7 +1167,7 @@
     padding: 9px 11px !important;
     font-size: 13px;
   }
-  .toplevel_page_theme-settings .wrap.admin-settings #tabs.is-navigation-enhanced.is-navigation-mode-tabs > .tab-label {
+  .toplevel_page_theme-settings .wrap.admin-settings #tabs.is-navigation-mode-tabs > .tab-label {
     min-block-size: 44px;
     margin: 0 4px 6px 0 !important;
     padding: 9px 11px !important;
@@ -1219,7 +1278,7 @@
   .toplevel_page_theme-settings .wrap.admin-settings #tabs > .tab-label {
     padding-inline: 9px !important;
   }
-  .toplevel_page_theme-settings .wrap.admin-settings #tabs.is-navigation-enhanced.is-navigation-mode-tabs > .tab-label {
+  .toplevel_page_theme-settings .wrap.admin-settings #tabs.is-navigation-mode-tabs > .tab-label {
     padding-inline: 9px !important;
   }
   .toplevel_page_theme-settings .wrap.admin-settings :where(#tabs > .metabox-holder > .postbox, #tabs > .metabox-holder > .metabox-holder > .postbox) > :where(.hndle) {
@@ -1256,14 +1315,28 @@
   .toplevel_page_theme-settings .wrap.admin-settings #tabs > .tab-label {
     min-block-size: 44px;
   }
-  .toplevel_page_theme-settings .wrap.admin-settings #tabs.is-navigation-enhanced.is-navigation-mode-tabs > .tab-label {
+  .toplevel_page_theme-settings .wrap.admin-settings #tabs.is-navigation-mode-tabs > .tab-label {
     min-block-size: 44px;
   }
   .toplevel_page_theme-settings .wrap.admin-settings :where(.cocoon-settings-navigation-item, .cocoon-settings-navigation-search, .cocoon-settings-view-mode-button) {
     min-block-size: 44px;
   }
 }
+@keyframes cocoon-settings-loading-bounce {
+  0%, 65%, 100% {
+    transform: none;
+  }
+  28% {
+    transform: translateY(-5px) scale(0.94, 1.06);
+  }
+  48% {
+    transform: scale(1.16, 0.84);
+  }
+}
 @media (prefers-reduced-motion: reduce) {
+  .toplevel_page_theme-settings .wrap.admin-settings :where(.cocoon-settings-loading-dots) > span {
+    animation: none;
+  }
   .toplevel_page_theme-settings .wrap.admin-settings #tabs > .tab-label {
     transition: none;
   }
@@ -1330,6 +1403,9 @@
   }
   .toplevel_page_theme-settings .wrap.admin-settings :where(.cocoon-settings-view-mode-button:focus-visible) {
     outline: 2px solid Highlight;
+  }
+  .toplevel_page_theme-settings .wrap.admin-settings :where(.cocoon-settings-view-mode-button:disabled) {
+    cursor: wait;
   }
   .toplevel_page_theme-settings .wrap.admin-settings :where(.cocoon-settings-view-mode-button[aria-disabled=true]) {
     border-color: GrayText;

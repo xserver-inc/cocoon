@@ -25,9 +25,7 @@ if ( !defined( 'ABSPATH' ) ) exit; ?>
             <label><?php _e( 'プレビュー', THEME_NAME ) ?></label>
           </th>
           <td>
-            <div class="demo mobile-demo" style="width: 370px;">
-              <iframe id="mobile-demo" class="iframe-demo" src="<?php echo get_cocoon_settings_preview_url('mobile'); ?>" width="360" height="640" loading="lazy"></iframe>
-            </div>
+            <?php cocoon_render_settings_iframe_preview('mobile', array('show_label' => false)); ?>
           </td>
         </tr>
         <?php endif; ?>

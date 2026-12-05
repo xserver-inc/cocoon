@@ -20,11 +20,11 @@ if ( !defined( 'ABSPATH' ) ) exit; ?>
     </p>
 
     <?php if (DEBUG_ADMIN_DEMO_ENABLE && apply_filters('cocoon_setting_preview_notice', true)): ?>
-    <p class="preview-label"><?php _e( 'プレビュー', THEME_NAME ) ?></p>
-    <div class="demo notice-area-demo">
-      <?php //通知エリア
-      cocoon_template_part('tmp/notice'); ?>
-    </div>
+      <?php cocoon_render_settings_preview_panel('notice', static function () { ?>
+        <div class="demo notice-area-demo">
+          <?php cocoon_template_part('tmp/notice'); ?>
+        </div>
+      <?php }); ?>
     <?php endif; ?>
 
     <table class="form-table">

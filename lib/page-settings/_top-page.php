@@ -127,6 +127,21 @@ if ($is_post_ok) {
 }
 $cocoon_selected_tab = cocoon_get_selected_settings_tab($cocoon_settings_tabs);
 
+// 最初のHTMLに反映する管理者ごとの表示モード
+$cocoon_settings_initial_navigation_mode = function_exists( 'cocoon_get_settings_navigation_mode' )
+  ? cocoon_get_settings_navigation_mode()
+  : 'tabs';
+$cocoon_settings_navigation_modes = array(
+  'responsive' => array(
+    'label' => __( 'おすすめ表示', THEME_NAME ),
+    'description' => __( '画面の広さに応じて設定メニューを自動で見やすく切り替えます。', THEME_NAME ),
+  ),
+  'tabs' => array(
+    'label' => __( '従来の表示', THEME_NAME ),
+    'description' => __( 'これまでと同じ順番でタブを表示します。', THEME_NAME ),
+  ),
+);
+
 ///////////////////////////////////////
 // 入力フォーム
 ///////////////////////////////////////
@@ -166,43 +181,60 @@ endif;
 <?php //var_dump($_POST) ?>
 <form name="form1" method="post" action="<?php echo add_query_arg(array('reset' => null)); ?>" class="admin-settings">
 
-<?php submit_button(__( '変更をまとめて保存', THEME_NAME )); ?>
+<p class="submit">
+  <?php submit_button(__( '変更をまとめて保存', THEME_NAME ), 'primary', 'submit', false); ?>
+  <span id="cocoon-settings-loading" class="cocoon-settings-loading" role="status" hidden>
+    <span class="cocoon-settings-loading-dots" aria-hidden="true"><span></span><span></span><span></span></span>
+    <span><?php echo esc_html( __( '読み込み中...', THEME_NAME ) ); ?></span>
+  </span>
+</p>
+
+<div id="cocoon-settings-view-mode" class="cocoon-settings-view-mode">
+  <div class="cocoon-settings-view-mode-copy">
+    <span id="cocoon-settings-view-mode-label" class="cocoon-settings-view-mode-label"><?php echo esc_html( __( '設定メニューの表示', THEME_NAME ) ); ?></span>
+    <span id="cocoon-settings-view-mode-description" class="cocoon-settings-view-mode-description"><?php echo esc_html( __( 'おすすめ表示では、画面の広さに応じて設定メニューを自動で見やすく切り替えます。設定内容には影響しません。', THEME_NAME ) ); ?></span>
+  </div>
+  <div class="cocoon-settings-view-mode-control" role="radiogroup" aria-labelledby="cocoon-settings-view-mode-label" aria-describedby="cocoon-settings-view-mode-description">
+    <?php foreach ( $cocoon_settings_navigation_modes as $cocoon_mode => $cocoon_mode_text ):
+      $cocoon_mode_active = ( $cocoon_mode === $cocoon_settings_initial_navigation_mode ); ?>
+      <button type="button" class="cocoon-settings-view-mode-button"
+        data-navigation-mode="<?php echo esc_attr( $cocoon_mode ); ?>" role="radio" aria-checked="<?php echo $cocoon_mode_active ? 'true' : 'false'; ?>" tabindex="<?php echo $cocoon_mode_active ? '0' : '-1'; ?>"
+        title="<?php echo esc_attr( $cocoon_mode_text['description'] ); ?>" disabled><?php echo esc_html( $cocoon_mode_text['label'] ); ?></button>
+    <?php endforeach; ?>
+  </div>
+  <span class="cocoon-settings-view-mode-status" role="status" hidden></span>
+</div>
 
 <!-- タブ機能の実装 -->
 <style id="cocoon-settings-tabs-css">
   <?php echo cocoon_get_settings_tabs_css($cocoon_settings_tabs); ?>
 </style>
-<?php
-// 保存済みの表示モードによる初期描画のちらつき防止
-$cocoon_settings_initial_navigation_mode = function_exists( 'cocoon_get_settings_navigation_mode' )
-  ? cocoon_get_settings_navigation_mode()
-  : 'tabs';
-?>
-<div id="tabs" class="tabs" data-navigation-initial-mode="<?php echo esc_attr( $cocoon_settings_initial_navigation_mode ); ?>">
-  <?php if ( 'responsive' === $cocoon_settings_initial_navigation_mode ): ?>
-  <script>
-    // JavaScript有効時の初期タブ非表示と初期化失敗時の従来表示への復帰
-    ( function() {
-      var tabs = document.currentScript.parentElement;
-
-      if ( ! tabs ) {
-        return;
-      }
-
-      var revealFallbackTabs = function() {
-        tabs.classList.remove( 'is-navigation-booting' );
-      };
-
-      tabs.classList.add( 'is-navigation-booting' );
-      document.addEventListener( 'DOMContentLoaded', revealFallbackTabs, { once: true } );
-      window.setTimeout( revealFallbackTabs, 10000 );
-    }() );
-  </script>
-  <?php endif; ?>
+<div id="tabs" class="tabs is-navigation-mode-<?php echo esc_attr( $cocoon_settings_initial_navigation_mode ); ?>" data-navigation-initial-mode="<?php echo esc_attr( $cocoon_settings_initial_navigation_mode ); ?>">
   <?php foreach ($cocoon_settings_tabs as $cocoon_tab_id => $cocoon_tab): ?>
     <input id="tab-<?php echo esc_attr($cocoon_tab_id); ?>-input" value="tab-<?php echo esc_attr($cocoon_tab_id); ?>-input" class="tab-input" type="radio" name="tab-input"<?php echo $cocoon_tab_id === $cocoon_selected_tab ? ' checked="checked"' : ''; ?>>
     <label for="tab-<?php echo esc_attr($cocoon_tab_id); ?>-input" id="tab-<?php echo esc_attr($cocoon_tab_id); ?>-label" class="tab-<?php echo esc_attr($cocoon_tab_id); ?>-label tab-label"><?php echo esc_html($cocoon_tab['label']); ?></label>
   <?php endforeach; ?>
+
+  <script id="cocoon-settings-tabs-ready">
+    // タブ名がそろった時点の初期化と、スクリプトを待つ間の読み込み表示
+    ( function() {
+      document.currentScript.setAttribute( 'data-ready', '' );
+      if ( typeof window.cocoonInitializeSettingsNavigation === 'function' &&
+        window.cocoonInitializeSettingsNavigation() ) {
+        return;
+      }
+
+      var loading = document.getElementById( 'cocoon-settings-loading' );
+      if ( loading ) {
+        loading.hidden = false;
+        var hideLoading = function() {
+          loading.hidden = true;
+        };
+        document.addEventListener( 'DOMContentLoaded', hideLoading, { once: true } );
+        window.setTimeout( hideLoading, 10000 );
+      }
+    }() );
+  </script>
 
   <?php // スキン制御変数を一時的に外し、保存されている設定値で入力欄を描画する。
   clear_global_skin_theme_options(); ?>

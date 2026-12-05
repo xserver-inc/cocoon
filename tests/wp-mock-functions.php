@@ -134,7 +134,7 @@ if (!function_exists('is_ssl')) {
 
 if (!function_exists('is_admin')) {
     function is_admin() {
-        return false;
+        return defined('WP_ADMIN') && WP_ADMIN;
     }
 }
 

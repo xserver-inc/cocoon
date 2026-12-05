@@ -80,12 +80,19 @@ PHP;
     {
         foreach (['tabs', 'responsive'] as $mode) {
             $html = $this->renderSettingsPage(true, $mode);
+            $this->assertStringContainsString('class="tabs is-navigation-mode-' . $mode . '"', $html);
             $this->assertStringContainsString('data-navigation-initial-mode="' . $mode . '"', $html);
+            $this->assertStringContainsString('data-navigation-mode="' . $mode . '" role="radio" aria-checked="true" tabindex="0"', $html);
+            $this->assertSame(1, substr_count($html, 'aria-checked="true"'));
+            $this->assertLessThan(strpos($html, '<div id="tabs"'), strpos($html, '<div id="cocoon-settings-view-mode"'));
+            $this->assertLessThan(strpos($html, 'id="tab-custom-content"'), strpos($html, 'id="cocoon-settings-tabs-ready"'));
             $this->assertStringContainsString('id="tab-custom-input" value="tab-custom-input" class="tab-input" type="radio" name="tab-input" checked="checked"', $html);
             $this->assertStringContainsString('id="tab-custom-content"', $html);
             $this->assertStringContainsString('#tab-custom-input:checked ~ #tab-custom-content', $html);
             $this->assertSame(1, substr_count($html, 'checked="checked"'));
-            $this->assertSame($mode === 'responsive', str_contains($html, "tabs.classList.add( 'is-navigation-booting' );"));
+            $loading = 'id="cocoon-settings-loading" class="cocoon-settings-loading" role="status" hidden';
+            $this->assertStringContainsString($loading, $html);
+            $this->assertLessThan(strpos($html, '<div id="tabs"'), strpos($html, $loading));
         }
     }
 
@@ -235,7 +242,7 @@ REGEX;
     {
         $source = $this->renderSettingsPage();
         $adminScss = $this->readThemeFile('scss/admin.scss');
-        $tabsStart = strpos($source, '<div id="tabs" class="tabs" data-navigation-initial-mode=');
+        $tabsStart = strpos($source, '<div id="tabs"');
         $firstContentStart = strpos($source, '<div id="tab-skin-content"', $tabsStart);
 
         $this->assertIsInt($tabsStart);
@@ -277,55 +284,24 @@ REGEX;
     }
 
     /**
-     * 初期描画では誤った横型タブを隠し、失敗時に従来UIへ戻れることを検証する。
+     * フォームの読み込みを待たず、タブ名がそろった時点でメニューを初期化することの検証
      */
-    public function test_レスポンシブナビゲーションの初期描画ちらつきを防止する(): void
+    public function test_タブ名が取得できた時点でナビゲーションを初期化する(): void
     {
         $topPage = $this->readThemeFile('lib/page-settings/_top-page.php');
         $navigationScript = $this->readThemeFile('js/cocoon-settings-navigation.js');
         $partial = $this->readThemeFile('scss/_cocoon-settings-modern.scss');
+        $admin = $this->readThemeFile('lib/admin.php');
 
-        // 許可済み表示モードだけを受動的なdata属性へ出し、フォーム値を追加しない。
-        $this->assertStringContainsString('cocoon_get_settings_navigation_mode()', $topPage);
-        $this->assertStringContainsString(
-            'data-navigation-initial-mode="<?php echo esc_attr( $cocoon_settings_initial_navigation_mode ); ?>"',
-            $topPage
-        );
-        $this->assertStringContainsString("if ( 'responsive' === \$cocoon_settings_initial_navigation_mode )", $topPage);
-        $this->assertStringContainsString("tabs.classList.add( 'is-navigation-booting' );", $topPage);
-        $this->assertStringContainsString(
-            "document.addEventListener( 'DOMContentLoaded', revealFallbackTabs, { once: true } );",
-            $topPage
-        );
-        $this->assertStringContainsString('window.setTimeout( revealFallbackTabs, 10000 );', $topPage);
-
-        // visibilityで幅を保ち、可視性判定より前に同期解除してスキン制御を維持する。
-        $this->assertStringContainsString('#tabs.is-navigation-booting *::before,', $partial);
-        $this->assertStringContainsString('#tabs.is-navigation-booting *::after {', $partial);
-        $this->assertMatchesRegularExpression(
-            '/#tabs\.is-navigation-booting[^}]*visibility:\s*hidden !important;/s',
-            $partial
-        );
-        $this->assertMatchesRegularExpression(
-            '/#tabs\.is-navigation-booting\s*\{\s*opacity:\s*0;\s*\}/s',
-            $partial
-        );
-        $this->assertLessThan(
-            strpos($navigationScript, 'if ( ! cocoonBuildSettingsNavigation( tabs, settings, inputs, panels ) )'),
-            strpos($navigationScript, "tabs.classList.remove( 'is-navigation-booting' );")
-        );
-        $this->assertStringContainsString(
-            '! cocoonInitializeSettingsNavigation()',
-            $navigationScript
-        );
-        $this->assertStringContainsString(
-            "tabs.setAttribute( stateAttribute, 'ready' );",
-            $navigationScript
-        );
-        $this->assertStringContainsString(
-            'cocoonRestoreSettingsNavigation( tabs, snapshot );',
-            $navigationScript
-        );
+        $this->assertStringContainsString("array( 'strategy' => 'async' )", $admin);
+        $this->assertStringContainsString('window.cocoonInitializeSettingsNavigation()', $topPage);
+        $this->assertStringContainsString("document.addEventListener( 'DOMContentLoaded', hideLoading, { once: true } );", $topPage);
+        $this->assertStringContainsString('window.setTimeout( hideLoading, 10000 );', $topPage);
+        $this->assertStringNotContainsString('is-navigation-booting', $topPage);
+        $this->assertStringNotContainsString('is-navigation-booting', $partial);
+        $this->assertStringContainsString('tabMarker.before( navigation );', $navigationScript);
+        $this->assertStringContainsString("tabs.setAttribute( stateAttribute, 'ready' );", $navigationScript);
+        $this->assertStringContainsString('cocoonRestoreSettingsNavigation( tabs, snapshot );', $navigationScript);
     }
 
     /**
@@ -362,21 +338,21 @@ REGEX;
         $this->assertStringContainsString('update_user_option( $user_id, COCOON_SETTINGS_NAVIGATION_MODE_OPTION, $mode, false )', $adminSource);
         $this->assertStringContainsString(
             'おすすめ表示では、画面の広さに応じて設定メニューを自動で見やすく切り替えます。設定内容には影響しません。',
-            $adminSource
+            $topPage
         );
-        $this->assertStringContainsString("'responsiveModeLabel' => __( 'おすすめ表示'", $adminSource);
-        $this->assertStringContainsString("'tabsModeLabel' => __( '従来の表示'", $adminSource);
+        $this->assertStringContainsString('>おすすめ表示</button>', $topPage);
+        $this->assertStringContainsString('>従来の表示</button>', $topPage);
         $this->assertStringNotContainsString("'recommendedLabel'", $adminSource);
         $this->assertStringNotContainsString('set_theme_mod(', substr($adminSource, 0, strpos($adminSource, '//管理画面に読み込むリソースの設定')));
 
         // 新UIの操作要素がフォーム送信コントロールにならないことを確認する。
         $this->assertStringContainsString("navigationItem.type = 'button';", $navigationScript);
-        $this->assertStringContainsString("button.type = 'button';", $navigationScript);
+        $this->assertStringContainsString('<button type="button" class="cocoon-settings-view-mode-button"', $topPage);
         $this->assertStringContainsString("mobileSelect.setAttribute( 'aria-label'", $navigationScript);
         $this->assertStringContainsString("navigationItem.setAttribute( 'aria-current', String( isActive ) );", $navigationScript);
-        $this->assertStringContainsString("viewModeControl.setAttribute( 'role', 'radiogroup' );", $navigationScript);
-        $this->assertStringContainsString("button.setAttribute( 'role', 'radio' );", $navigationScript);
-        $this->assertStringContainsString("button.setAttribute( 'aria-checked', 'false' );", $navigationScript);
+        $this->assertStringContainsString('class="cocoon-settings-view-mode-control" role="radiogroup"', $topPage);
+        $this->assertStringContainsString('data-navigation-mode="responsive" role="radio"', $topPage);
+        $this->assertStringContainsString('data-navigation-mode="tabs" role="radio"', $topPage);
         $this->assertStringContainsString('button.tabIndex = isSelected ? 0 : -1;', $navigationScript);
         $this->assertStringContainsString("[ 'ArrowRight', 'ArrowDown' ]", $navigationScript);
         $this->assertStringContainsString("[ 'ArrowLeft', 'ArrowUp' ]", $navigationScript);
@@ -393,7 +369,7 @@ REGEX;
         $this->assertStringContainsString('const activeElement = document.activeElement;', $navigationScript);
         $this->assertStringContainsString('focusTarget.focus();', $navigationScript);
         $this->assertStringContainsString('const navigationInputs = inputs.filter(', $navigationScript);
-        $this->assertStringContainsString('isElementVisible( labelElementsByInputId.get( input.id ) )', $navigationScript);
+        $this->assertStringContainsString('hasVisibleStyle( labelElementsByInputId.get( input.id ), true )', $navigationScript);
         $this->assertLessThan(
             strpos($navigationScript, "tabs.classList.add( 'is-navigation-enhanced' )"),
             strpos($navigationScript, 'const navigationInputs = inputs.filter(')
@@ -406,7 +382,8 @@ REGEX;
         $this->assertStringContainsString('let isSavingNavigationMode = false;', $navigationScript);
         $this->assertStringContainsString("button.setAttribute( 'aria-disabled', 'true' );", $navigationScript);
         $this->assertStringContainsString("button.removeAttribute( 'aria-disabled' );", $navigationScript);
-        $this->assertStringNotContainsString('button.disabled', $navigationScript);
+        $this->assertStringContainsString('button.disabled = false;', $navigationScript);
+        $this->assertStringNotContainsString('button.disabled = true;', $navigationScript);
         $this->assertStringNotContainsString('tabs.append( input', $navigationScript);
         $this->assertStringNotContainsString('tabs.prepend( input', $navigationScript);
 
@@ -466,7 +443,7 @@ REGEX;
             $partial
         );
         $this->assertMatchesRegularExpression(
-            '/#tabs\.is-navigation-enhanced\.is-navigation-mode-tabs > \.tab-label\s*\{'
+            '/#tabs\.is-navigation-mode-tabs > \.tab-label\s*\{'
                 . '[^}]*min-block-size:\s*0;'
                 . '[^}]*margin:\s*0 3px 4px 0 !important;'
                 . '[^}]*padding:\s*4px 9px 3px !important;/s',
@@ -474,7 +451,7 @@ REGEX;
         );
         $this->assertMatchesRegularExpression(
             '/@media screen and \(width <= 782px\).*?'
-                . '#tabs\.is-navigation-enhanced\.is-navigation-mode-tabs > \.tab-label\s*\{'
+                . '#tabs\.is-navigation-mode-tabs > \.tab-label\s*\{'
                 . '[^}]*min-block-size:\s*44px;'
                 . '[^}]*margin:\s*0 4px 6px 0 !important;'
                 . '[^}]*padding:\s*9px 11px !important;/s',
@@ -483,7 +460,7 @@ REGEX;
         $this->assertStringNotContainsString('grid-template-columns: minmax(0, 1fr);', $partial);
         $this->assertMatchesRegularExpression(
             '/@media \(pointer: coarse\).*?'
-                . '#tabs\.is-navigation-enhanced\.is-navigation-mode-tabs > \.tab-label\s*\{'
+                . '#tabs\.is-navigation-mode-tabs > \.tab-label\s*\{'
                 . '[^}]*min-block-size:\s*44px;/s',
             $partial
         );
@@ -717,6 +694,11 @@ REGEX;
         bool $isScss,
         bool $isContainerQuery = false
     ): void {
+        // 設定画面で使う名前付きアニメーション定義の許可
+        if ($block['header'] === '@keyframes cocoon-settings-loading-bounce') {
+            return;
+        }
+
         $isCurrentContainer = str_starts_with($block['header'], '@container');
         if (
             $isCurrentContainer

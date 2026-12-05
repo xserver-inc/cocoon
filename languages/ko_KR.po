@@ -9891,6 +9891,14 @@ msgstr ""
 msgid "スキン設定"
 msgstr "스킨 설정"
 
+#: lib/page-settings/skin-forms.php:26
+msgid "動作プレビュー"
+msgstr "동작 미리보기"
+
+#: lib/settings-preview.php:116
+msgid "プレビューの開閉状態を保存できませんでした。"
+msgstr "미리보기의 열기/닫기 상태를 저장하지 못했습니다."
+
 #: lib/page-settings/skin-forms.php:16
 msgid "スキンを変更することで、サイトのデザインを手軽に変更できます。"
 msgstr "스킨을 변경하여 사이트의 디자인을  쉽게 변경할 수 있습니다."
