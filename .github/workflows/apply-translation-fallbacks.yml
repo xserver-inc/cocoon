@@ -48,6 +48,9 @@ jobs:
       - name: Recompile .mo / .l10n.php / blocks JSON
         run: npm run compile-all
 
+      - name: Verify compiled translations
+        run: npm run test:i18n
+
       - name: Commit if changed
         shell: bash
         run: |

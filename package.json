@@ -55,7 +55,7 @@
     "compile-mo": "node scripts/compile-po.js",
     "compile-blocks-json": "node scripts/compile-blocks-json.js",
     "add-blocks-translations": "node scripts/add-blocks-translations.js",
-    "compile-l10n-php": "php vendor/bin/wp-cli.phar i18n make-php languages/",
+    "compile-l10n-php": "node scripts/compile-l10n-php.js",
     "compile-all": "npm run compile-mo && npm run compile-l10n-php && npm run compile-blocks-json && npm run add-blocks-translations",
     "make-pot": "node scripts/setup-wpcli.js",
     "update-po": "node scripts/update-po.js",
