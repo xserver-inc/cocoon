@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"Project-Id-Version: Cocoon 2.9.6.3\n"
+"Project-Id-Version: Cocoon 2.9.7.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/theme/cocoon\n"
 "X-Generator: WP-CLI 3.0.1\n"
 
@@ -10460,35 +10460,35 @@ msgstr ""
 msgid "ランダム投稿転送"
 msgstr ""
 
-#: lib/page-settings/others-forms.php:55
+#: lib/page-settings/others-forms.php:57
 msgid "WordPressのランダム投稿転送を無効にする"
 msgstr ""
 
-#: lib/page-settings/others-forms.php:56
+#: lib/page-settings/others-forms.php:58
 msgid "WordPress 7.2以降の機能です。未チェックの場合はWordPressの標準動作と他のプラグインの設定に従います。Cocoonの関連記事などのランダム表示には影響しません。"
 msgstr ""
 
-#: lib/page-settings/others-forms.php:65
+#: lib/page-settings/others-forms.php:67
 msgid "Simplicity設定"
 msgstr ""
 
-#: lib/page-settings/others-forms.php:69
+#: lib/page-settings/others-forms.php:71
 msgid "Simplicityから投稿設定を引き継ぐ"
 msgstr ""
 
-#: lib/page-settings/others-forms.php:70
+#: lib/page-settings/others-forms.php:72
 msgid "Simplicityから利用可能なPost meta情報を利用します。例えば投稿画面の「SEO設定」「広告除外」項目とか。※テーマカスタマイザーとかの設定は移行できません。"
 msgstr ""
 
-#: lib/page-settings/others-forms.php:78
+#: lib/page-settings/others-forms.php:80
 msgid "日本語スラッグ"
 msgstr ""
 
-#: lib/page-settings/others-forms.php:82
+#: lib/page-settings/others-forms.php:84
 msgid "日本語スラッグを半角英数字にする"
 msgstr ""
 
-#: lib/page-settings/others-forms.php:83
+#: lib/page-settings/others-forms.php:85
 msgid "日本語スラッグを投稿の場合は「post-XXXX」、固定ページの場合は「page-XXXX」のような短縮文字列に変更します。"
 msgstr ""
 
