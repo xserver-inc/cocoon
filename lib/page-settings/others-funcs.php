@@ -27,7 +27,7 @@ endif;
 define('OP_RANDOM_CONTENT_REDIRECT_DISABLE', 'random_content_redirect_disable');
 if ( !function_exists( 'is_random_content_redirect_disabled' ) ):
 function is_random_content_redirect_disabled(){
-  return (bool) get_theme_option(OP_RANDOM_CONTENT_REDIRECT_DISABLE, false);
+  return (bool) get_theme_option(OP_RANDOM_CONTENT_REDIRECT_DISABLE, true);
 }
 endif;
 
