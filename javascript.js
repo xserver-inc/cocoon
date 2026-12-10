@@ -14,7 +14,7 @@
   /////////////////////////////////
   let prevScrollTop = -1;
   const $window = $( window );
-  $window.scroll( () => {
+  $window.on( 'scroll', () => {
     //最上部から現在位置までの距離を取得して、変数[scrollTop]に格納
     const scrollTop = $window.scrollTop();
     const threashold = 600;
@@ -44,7 +44,7 @@
   } );
 
   //ボタン(.go-to-top-common)のクリックイベント
-  $( '.go-to-top-common' ).click( function () {
+  $( '.go-to-top-common' ).on( 'click', function () {
     //トップへ戻る間だけクラスを追加
     $( this ).addClass( 'go-to-top-up' );
     //ページトップへ移動する
@@ -59,6 +59,9 @@
   const tocScrollGap = 8;
   let tocScrollFrame = 0;
   let tocScrollTimer;
+  let tocScrollIdleTimer;
+  let tocScrollPadding = 0;
+  let tocScrollSmooth = false;
   let tocScrollTarget = null;
 
   function getTocScrollTarget( hash ) {
@@ -81,7 +84,25 @@
     return heading && ( target === heading || /^toc\d+$/.test( id ) ) ? heading : null;
   }
 
-  function getTocScrollOffset() {
+  function getTocScrollPadding( padding ) {
+    if ( ! padding || padding === 'auto' ) {
+      return 0;
+    }
+    if ( padding.endsWith( 'px' ) ) {
+      return parseFloat( padding );
+    }
+
+    // 固定配置を使った、画面の高さに対する割合や calc() のピクセル換算
+    const measurement = document.createElement( 'div' );
+    measurement.style.cssText = 'position:fixed;left:0;width:0;height:0;visibility:hidden;';
+    measurement.style.top = padding;
+    document.documentElement.append( measurement );
+    const top = parseFloat( getComputedStyle( measurement ).top ) || 0;
+    measurement.remove();
+    return top;
+  }
+
+  function getTocScrollOffset( scrollPadding ) {
     const adminBar = document.getElementById( 'wpadminbar' );
     const adminOffset = adminBar && getComputedStyle( adminBar ).position === 'fixed'
       ? Math.max( 0, adminBar.getBoundingClientRect().bottom ) : 0;
@@ -96,12 +117,14 @@
       // 上向きの移動で再表示されるモバイルメニューの高さの先取り
       offset = Math.max( offset, adminOffset + mobileHeader.offsetHeight );
     }
-    return offset;
+    // CSSの余白と固定要素を避けるための余白のうち大きい方
+    return Math.max( scrollPadding, offset + tocScrollGap );
   }
 
   function stopTocScrollCorrection() {
     tocScrollTarget = null;
     window.clearTimeout( tocScrollTimer );
+    window.clearTimeout( tocScrollIdleTimer );
     window.cancelAnimationFrame( tocScrollFrame );
     tocScrollFrame = 0;
   }
@@ -116,13 +139,13 @@
       if ( ! target || ! target.isConnected || ! target.getClientRects().length ) {
         return;
       }
-      // 固定要素の下に見出し全体を表示するために不足する距離の算出
+      // CSSと固定要素の余白に対して不足する距離の算出
       const targetTop = target.getBoundingClientRect().top;
-      const hiddenHeight = getTocScrollOffset() + tocScrollGap - targetTop;
+      const missingSpace = getTocScrollOffset( tocScrollPadding ) - targetTop;
       // 履歴の位置復元で移動先が画面下へ外れた場合を含む、表示位置の補正
-      if ( hiddenHeight > 1 || targetTop >= window.innerHeight ) {
+      if ( missingSpace > 1 || targetTop >= window.innerHeight ) {
         window.scrollTo( {
-          top: Math.max( 0, window.scrollY - hiddenHeight ),
+          top: Math.max( 0, window.scrollY - missingSpace ),
           left: window.scrollX,
           behavior: 'instant',
         } );
@@ -130,15 +153,31 @@
     } );
   }
 
-  function correctTocScroll( target ) {
-    stopTocScrollCorrection();
-    tocScrollTarget = target;
-    // 初回の固定化と再読み込み後の位置復元を対象とする、短時間の再補正
-    tocScrollTimer = window.setTimeout( stopTocScrollCorrection, 1500 );
+  function scheduleTocScrollCorrection() {
+    if ( ! tocScrollTarget ) {
+      return;
+    }
+    if ( tocScrollSmooth ) {
+      // ブラウザーのスムーズスクロールが止まってからの位置補正
+      window.clearTimeout( tocScrollIdleTimer );
+      tocScrollIdleTimer = window.setTimeout( queueTocScrollCorrection, 120 );
+      return;
+    }
     queueTocScrollCorrection();
   }
 
-  $window.on( 'scroll', queueTocScrollCorrection );
+  function correctTocScroll( target ) {
+    stopTocScrollCorrection();
+    tocScrollTarget = target;
+    const style = getComputedStyle( document.scrollingElement );
+    tocScrollPadding = getTocScrollPadding( style.scrollPaddingTop );
+    tocScrollSmooth = style.scrollBehavior === 'smooth';
+    // 初回の固定化と再読み込み後の位置復元を対象とする、短時間の再補正
+    tocScrollTimer = window.setTimeout( stopTocScrollCorrection, 1500 );
+    scheduleTocScrollCorrection();
+  }
+
+  $window.on( 'scroll', scheduleTocScrollCorrection );
   // 手動操作を妨げない、ホイール・タッチ・キー操作開始時の再補正の中止
   [ 'wheel', 'touchstart', 'pointerdown', 'keydown' ].forEach( ( type ) => {
     window.addEventListener( type, stopTocScrollCorrection, { passive: true } );
@@ -151,11 +190,19 @@
       return;
     }
     event.preventDefault();
-    const top = window.scrollY + target.getBoundingClientRect().top - getTocScrollOffset() - tocScrollGap;
-    const duration = window.matchMedia( '(prefers-reduced-motion: reduce)' ).matches ? 0 : 800;
-    $( document.scrollingElement ).stop( true ).animate(
-      { scrollTop: Math.max( 0, top ) }, duration, () => correctTocScroll( target )
-    );
+    const root = document.scrollingElement;
+    const style = getComputedStyle( root );
+    const offset = getTocScrollOffset( getTocScrollPadding( style.scrollPaddingTop ) );
+    const top = Math.max( 0, window.scrollY + target.getBoundingClientRect().top - offset );
+    const reducedMotion = window.matchMedia( '(prefers-reduced-motion: reduce)' ).matches;
+    const $root = $( root ).stop( true );
+    if ( style.scrollBehavior === 'smooth' ) {
+      // CSSのスムーズスクロールと競合しない、ブラウザー標準の位置指定
+      window.scrollTo( { top, left: window.scrollX, behavior: reducedMotion ? 'instant' : 'smooth' } );
+      correctTocScroll( target );
+      return;
+    }
+    $root.animate( { scrollTop: top }, reducedMotion ? 0 : 800, () => correctTocScroll( target ) );
   } );
 
   function correctTocHash() {
@@ -201,7 +248,7 @@
   } );
 
   // 検索メニューの開閉に応じた入力欄へのフォーカス移動
-  $( '#search-menu-input' ).change( ( e ) => {
+  $( '#search-menu-input' ).on( 'change', ( e ) => {
     const searchEdit = document.querySelector( '#search-menu-content .search-edit' );
     if ( ! searchEdit ) {
       return;
@@ -232,7 +279,7 @@
   const adminMenu = $( '#admin-panel' );
   const adminHeight = adminMenu.outerHeight();
   let adminStartPos = 0;
-  $( window ).scroll( function () {
+  $window.on( 'scroll', function () {
     const adminCurrentPos = $( this ).scrollTop();
     if ( adminCurrentPos > adminStartPos ) {
       if ( adminCurrentPos >= 200 ) {
@@ -244,12 +291,12 @@
     adminStartPos = adminCurrentPos;
   } );
 
-  //モバイルボタンが固定じゃない場合
-  if ( cocoon_localize_script_options.is_fixed_mobile_buttons_enable != 1 ) {
+  // WordPressから受け取るモバイルボタン固定設定の数値比較
+  if ( Number( cocoon_localize_script_options.is_fixed_mobile_buttons_enable ) !== 1 ) {
     //ヘッダーモバイルメニュー
     const headerMenu = $( '.mobile-header-menu-buttons' );
     let headerStartPos = 0;
-    $( window ).scroll( function () {
+    $window.on( 'scroll', function () {
       const headerCurrentPos = $( this ).scrollTop();
       // メニュー名の折り返しで高さが変わるため、隠す直前に都度高さを取得する。
       // box-shadowはouterHeightに含まれないため、影の残り対策として余裕を加える。
@@ -288,7 +335,7 @@
     //フッターモバイルメニュー
     const footerMenu = $( '.mobile-footer-menu-buttons' );
     let footerStartPos = 0;
-    $( window ).scroll( function () {
+    $window.on( 'scroll', function () {
       const footerCurrentPos = $( this ).scrollTop();
       // メニュー名の折り返しで高さが変わるため、隠す直前に都度高さを取得する。
       // box-shadowはouterHeightに含まれないため、影の残り対策として余裕を加える。
@@ -313,12 +360,12 @@
 
     const headerButtons = $( '.mobile-header-menu-buttons' );
     const footerButtons = $( '.mobile-footer-menu-buttons' );
-    headerButtons.click( () => {
+    headerButtons.on( 'click', () => {
       headerButtons.css( 'z-index', '3' );
       footerButtons.css( 'z-index', '2' );
     } );
 
-    footerButtons.click( () => {
+    footerButtons.on( 'click', () => {
       headerButtons.css( 'z-index', '2' );
       footerButtons.css( 'z-index', '3' );
     } );
@@ -345,7 +392,7 @@
   );
 
   //Google検索ボタン
-  $( '.sbtn' ).click( function () {
+  $( '.sbtn' ).on( 'click', function () {
     const w = $( this ).prev( '.sform' ).text();
     if ( w ) {
       window.open(
@@ -356,19 +403,19 @@
   } );
 
   //スライドインサイドバーのアーカイブセレクトボックス選択処理
-  $( '.sidebar-menu-content .widget_archive select' ).change( function () {
+  $( '.sidebar-menu-content .widget_archive select' ).on( 'change', function () {
     document.location.href = this.options[ this.selectedIndex ].value;
   } );
 
   //スライドインサイドバーのカテゴリーセレクトボックス選択処理
-  $( '.sidebar-menu-content .widget_categories select' ).change( function () {
+  $( '.sidebar-menu-content .widget_categories select' ).on( 'change', function () {
     if ( this.options[ this.selectedIndex ].value > 0 ) {
       this.parentNode.submit();
     }
   } );
 
   function drawerCloser( selecter, checkbox ) {
-    $( selecter ).click( () => {
+    $( selecter ).on( 'click', () => {
       $( checkbox ).prop( 'checked', false );
       // const href = $(this).attr('href');
       // if (href.match(/#/)) {
@@ -396,7 +443,7 @@
 
   //FAQボックスのアコーディオン化用
   $( '.is-style-accordion > .faq > .faq-answer' ).hide();
-  $( '.is-style-accordion > .faq > .faq-question' ).click( function () {
+  $( '.is-style-accordion > .faq > .faq-question' ).on( 'click', function () {
     $( this ).next( '.is-style-accordion .faq-answer' ).slideToggle();
     $( this ).toggleClass( 'active' );
   } );
@@ -418,9 +465,9 @@
 
   //リサイズした時はサイドバーを元に戻す
   let vw = window.innerWidth;
-  $( window ).resize( () => {
-    if ( vw != window.innerWidth ) {
-      $( '#sidebar-menu-input' ).prop( 'checked', false ).change();
+  $window.on( 'resize', () => {
+    if ( vw !== window.innerWidth ) {
+      $( '#sidebar-menu-input' ).prop( 'checked', false ).trigger( 'change' );
     }
     vw = window.innerWidth;
   } );

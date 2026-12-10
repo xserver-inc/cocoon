@@ -159,7 +159,7 @@ if (!is_amp()): ?>
     var $window = $(window);
     var mobileWidth = 1023;
 
-    $window.scroll(function() {
+    $window.on('scroll', function() {
       var scrollTop = $window.scrollTop();
 
       var s1 = (prevScrollTop > threashold);
@@ -221,7 +221,7 @@ if (!is_amp()): ?>
     });
 
     /*ウインドウがリサイズされたら発動*/
-    $window.resize(function () {
+    $window.on('resize', function () {
       /*ウインドウの幅を変数に格納*/
       var w = $window.width();
       if (w <= mobileWidth) { /*モバイル端末の場合*/

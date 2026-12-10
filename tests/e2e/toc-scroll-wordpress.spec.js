@@ -28,6 +28,11 @@ test.beforeEach(async ({page}) => {
   const errors = [];
   pageErrors.set(page, errors);
   page.on('pageerror', error => errors.push(error.message));
+  const {port} = new URL(baseUrl);
+  const localOrigins = [`http://localhost:${port}`, `http://127.0.0.1:${port}`];
+  // 目次検証と無関係な外部の画像やスクリプトの読み込み除外
+  await page.route(url => ['http:', 'https:'].includes(url.protocol) && !localOrigins.includes(url.origin),
+    route => route.abort('blockedbyclient'));
   await page.route('**/__cocoon-toc-test__/**', route => {
     const url = new URL(route.request().url());
     return route.fulfill({contentType: 'text/html; charset=utf-8', body: fixtureHtml(url.searchParams.get('mode') || 'fixed')});
@@ -45,7 +50,7 @@ async function openFixture(page, {mode = 'fixed', width = 1280, hash = ''} = {})
 }
 
 // 固定化・表示アニメーション完了後の、実際の重なりと見出し全体の位置の照合
-async function expectTargetVisible(page, id, delay = 650) {
+async function expectTargetVisible(page, id, {delay = 650, paddingTop = 0, maxTop = 300} = {}) {
   await page.waitForTimeout(delay);
   let measurement;
   await expect(async () => {
@@ -63,8 +68,9 @@ async function expectTargetVisible(page, id, delay = 650) {
       }));
       return {top, visibleBottom, hash: location.hash, scrollY};
     }, id);
-    expect(measurement.top, '移動先の上端と実際に表示された固定要素の下端').toBeGreaterThanOrEqual(measurement.visibleBottom + 6.5);
-    expect(measurement.top, '移動先が画面内に表示').toBeLessThan(300);
+    const minimumTop = Math.max(measurement.visibleBottom + 6.5, paddingTop - 1);
+    expect(measurement.top, 'CSSの上余白と実際に表示された固定要素の下端').toBeGreaterThanOrEqual(minimumTop);
+    expect(measurement.top, '移動先が画面内の指定位置に表示').toBeLessThanOrEqual(maxTop);
   }).toPass({timeout: 3000});
   test.info().annotations.push({type: 'toc-position', description: JSON.stringify(measurement)});
   if (process.env.COCOON_TOC_SCREENSHOTS) {
@@ -84,6 +90,35 @@ test('PCの初回目次クリックと同じハッシュへの再クリック', 
   await expectTargetVisible(page, 'toc2');
   await link.click();
   await expectTargetVisible(page, 'toc2');
+});
+
+test('スムーズな目次移動と同じリンクの再クリックでCSSの100pxを維持', async ({page}) => {
+  await openFixture(page, {mode: 'static'});
+  await page.addStyleTag({content: 'html { scroll-behavior: smooth; scroll-padding-top: 100px; }'});
+  for (const id of ['toc1', 'toc3', 'toc3']) {
+    await page.locator(`.entry-content .toc a[href="#${id}"]`).first().click();
+    await expectTargetVisible(page, id, {paddingTop: 100, maxTop: 101});
+  }
+});
+
+test('CSSの余白が小さい場合も固定ヘッダーの下に見出しを表示', async ({page}) => {
+  await openFixture(page);
+  await page.addStyleTag({content: 'html { scroll-behavior: smooth; scroll-padding-top: 1px; }'});
+  await page.locator('.entry-content .toc a[href="#toc3"]').first().click();
+  await expect(page.locator('#header-container')).toHaveClass(/fixed-header/);
+  await expectTargetVisible(page, 'toc3');
+});
+
+test('モバイルの目次リンクと目次ボタンで高さの割合を使ったCSSの余白を適用', async ({page}) => {
+  await openFixture(page, {width: 390});
+  await page.addStyleTag({content: 'html { scroll-behavior: smooth; scroll-padding-top: calc(8% + 12px); }'});
+  const paddingTop = await page.evaluate(() => document.documentElement.clientHeight * 0.08 + 12);
+  await page.locator('.entry-content .toc a[href="#toc3"]').first().click();
+  await expectTargetVisible(page, 'toc3', {paddingTop});
+  await page.evaluate(() => scrollBy({top: -80, behavior: 'instant'}));
+  await page.waitForTimeout(350);
+  await page.locator('.mobile-footer-menu-buttons .go-to-toc-common').click();
+  await expectTargetVisible(page, 'toc', {paddingTop, maxTop: paddingTop + 1});
 });
 
 for (const mode of ['fixed', 'static', 'logged']) {
@@ -133,7 +168,7 @@ for (const [width, mode] of [[390, 'fixed'], [700, 'logged']]) {
     await page.evaluate(() => scrollBy(0, -80));
     await page.waitForTimeout(350);
     await page.locator('.mobile-footer-menu-buttons .go-to-toc-common').click();
-    await expectTargetVisible(page, 'toc', 1100);
+    await expectTargetVisible(page, 'toc', {delay: 1100});
     await page.locator('.entry-content .toc a[href="#toc3"]').first().click();
     await expectTargetVisible(page, 'toc3');
     await page.evaluate(() => { location.hash = 'toc'; });
