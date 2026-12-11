@@ -1,6 +1,7 @@
 const fs = require('fs');
 const path = require('path');
 const {test, expect} = require('@playwright/test');
+const {fixtureModes, skinFixtures} = require('./toc-scroll-wordpress-setup');
 
 const baseUrl = process.env.COCOON_TOC_BASE_URL;
 test.skip(!baseUrl, 'COCOON_TOC_BASE_URLでDockerローカル環境を指定した場合だけ実行');
@@ -18,7 +19,7 @@ const pageErrors = new WeakMap();
 
 // ブラウザー起動前にDockerで生成済みの検証HTMLの読み込み
 function fixtureHtml(mode) {
-  if (!process.env.COCOON_TOC_FIXTURES || !['fixed', 'static', 'logged'].includes(mode)) {
+  if (!process.env.COCOON_TOC_FIXTURES || !fixtureModes.includes(mode)) {
     throw new Error('目次の検証はnpm run test:toc-wordpressから実行してください。');
   }
   return fs.readFileSync(path.join(process.env.COCOON_TOC_FIXTURES, mode + '.html'), 'utf8');
@@ -52,9 +53,10 @@ async function openFixture(page, {mode = 'fixed', width = 1280, hash = ''} = {})
 // 固定化・表示アニメーション完了後の、実際の重なりと見出し全体の位置の照合
 async function expectTargetVisible(page, id, {delay = 650, paddingTop = 0, maxTop = 300} = {}) {
   await page.waitForTimeout(delay);
-  let measurement;
+  const position = {type: 'toc-position'};
+  test.info().annotations.push(position);
   await expect(async () => {
-    measurement = await page.evaluate(targetId => {
+    const measurement = await page.evaluate(targetId => {
       const anchor = document.getElementById(targetId);
       const target = anchor.closest('h1,h2,h3,h4,h5,h6') || anchor;
       const top = target.getBoundingClientRect().top;
@@ -68,11 +70,11 @@ async function expectTargetVisible(page, id, {delay = 650, paddingTop = 0, maxTo
       }));
       return {top, visibleBottom, hash: location.hash, scrollY};
     }, id);
+    position.description = JSON.stringify(measurement);
     const minimumTop = Math.max(measurement.visibleBottom + 6.5, paddingTop - 1);
     expect(measurement.top, 'CSSの上余白と実際に表示された固定要素の下端').toBeGreaterThanOrEqual(minimumTop);
     expect(measurement.top, '移動先が画面内の指定位置に表示').toBeLessThanOrEqual(maxTop);
   }).toPass({timeout: 3000});
-  test.info().annotations.push({type: 'toc-position', description: JSON.stringify(measurement)});
   if (process.env.COCOON_TOC_SCREENSHOTS) {
     fs.mkdirSync(process.env.COCOON_TOC_SCREENSHOTS, {recursive: true});
     await page.screenshot({path: path.join(process.env.COCOON_TOC_SCREENSHOTS,
@@ -91,6 +93,34 @@ test('PCの初回目次クリックと同じハッシュへの再クリック', 
   await link.click();
   await expectTargetVisible(page, 'toc2');
 });
+
+for (const mode of skinFixtures) {
+  for (const width of [1280, 390]) {
+    test(`同梱スキンの目次移動 ${mode} ${width}px`, async ({page}) => {
+      await openFixture(page, {mode, width});
+      const link = page.locator('.entry-content .toc a[href="#toc3"]').first();
+      await link.click();
+      await expect(page).toHaveURL(/#toc3$/);
+      if (width === 1280) {
+        await expect(page.locator('#header-container')).toHaveClass(/fixed-header/);
+      }
+      await expectTargetVisible(page, 'toc3');
+      await link.click();
+      await expectTargetVisible(page, 'toc3');
+
+      const ordinaryLink = page.locator('#jump-native');
+      // 目次以外のリンクに対するスキン独自のクリック制御の確認
+      await ordinaryLink.evaluate(element => {
+        element.addEventListener('click', event => {
+          element.dataset.skinHandlesClick = String(event.defaultPrevented);
+        }, {once: true});
+      });
+      await ordinaryLink.click();
+      await expect(ordinaryLink).toHaveAttribute('data-skin-handles-click', 'true');
+      await expect(page).toHaveURL(/#toc3$/);
+    });
+  }
+}
 
 test('スムーズな目次移動と同じリンクの再クリックでCSSの100pxを維持', async ({page}) => {
   await openFixture(page, {mode: 'static'});

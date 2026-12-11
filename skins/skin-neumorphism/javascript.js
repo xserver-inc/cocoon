@@ -16,11 +16,10 @@
   });
 })();
 
-//目次へスクロールで移動
+// Cocoon標準の目次を除いたページ内リンクのスクロール
 (function ($) {
   $(function(){
-    // #で始まるアンカーをクリックした場合に処理
-    $('a[href^=#]').click(function() {
+    $('a[href^="#"]').not('.entry-content .toc a').on('click', function() {
       // スクロールの速度
       var speed = 800; // ミリ秒
       // アンカーの値取得

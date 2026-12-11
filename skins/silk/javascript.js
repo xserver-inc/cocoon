@@ -1,8 +1,8 @@
 (function ($) {
-  //記事本文内スクロール
+  // Cocoon標準の目次を除いた記事本文内のスクロール
   $('.entry-content a[href^="#"]')
-    .not(".smooth-scroll-off a")
-    .click(function () {
+    .not('.smooth-scroll-off a, .entry-content .toc a')
+    .on('click', function () {
       let link = $(this).attr("href");
       let id = $(link);
       if (link !== "#" && id[0]) {
