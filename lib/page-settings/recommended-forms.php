@@ -16,13 +16,12 @@ if ( !defined( 'ABSPATH' ) ) exit; ?>
     <p><?php _e( 'おすすめしたい記事やカテゴリーの画像リンクをヘッダー下の目立つ部分に表示させます。', THEME_NAME );
     echo get_help_page_tag('https://wp-cocoon.com/recommended-cards/'); ?></p>
     <?php if (DEBUG_ADMIN_DEMO_ENABLE && apply_filters('cocoon_setting_preview_recommended_cards', true)): ?>
-      <p class="preview-label"><?php _e( 'プレビュー', THEME_NAME ) ?></p>
-      <div class="demo recommended-cards-demo" style="">
-        <?php cocoon_template_part('tmp/recommended-cards') ?>
-      </div>
-      <?php
-      generate_tips_tag(__( 'デモの表示は実際の表示と多少変わる可能性があります。', THEME_NAME ));
-      ?>
+      <?php cocoon_render_settings_preview_panel('recommended', static function () { ?>
+        <div class="demo recommended-cards-demo" style="">
+          <?php cocoon_template_part('tmp/recommended-cards'); ?>
+        </div>
+        <?php generate_tips_tag(__( 'デモの表示は実際の表示と多少変わる可能性があります。', THEME_NAME )); ?>
+      <?php }); ?>
     <?php endif; ?>
 
     <table class="form-table">

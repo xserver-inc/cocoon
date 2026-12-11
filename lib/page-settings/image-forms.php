@@ -19,12 +19,7 @@ if ( !defined( 'ABSPATH' ) ) exit; ?>
       <tbody>
 
         <?php if (DEBUG_ADMIN_DEMO_ENABLE && apply_filters('cocoon_setting_preview_images', true)): ?>
-        <!-- プレビュー画面 -->
-        <tr>
-          <th scope="row">
-            <label><?php _e( 'プレビュー', THEME_NAME ) ?></label>
-          </th>
-          <td>
+          <?php cocoon_render_settings_preview_table_row('images', static function () { ?>
             <div class="demo">
               <?php $class = is_baguettebox_effect_enable() ? 'entry-demo' : null; ?>
               <div class="<?php echo $class; ?><?php echo get_additional_entry_content_classes(); ?>">
@@ -52,8 +47,7 @@ if ( !defined( 'ABSPATH' ) ) exit; ?>
               } ?>
               </div>
             </div>
-          </td>
-        </tr>
+          <?php }); ?>
         <?php endif; ?>
 
         <!-- アイキャッチの自動設定  -->

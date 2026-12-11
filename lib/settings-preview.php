@@ -70,6 +70,117 @@ function get_cocoon_settings_preview_url($type = 'all'){
 }
 endif;
 
+// 別ページと設定内の両方を含む、開閉状態を保存できるプレビューの種別
+if ( !function_exists( 'cocoon_get_settings_preview_panel_types' ) ):
+function cocoon_get_settings_preview_panel_types() {
+  return array_merge( get_cocoon_settings_preview_types(), array(
+    'appeal', 'carousel', 'footer', 'notice', 'recommended',
+    'internal_blogcard', 'external_blogcard', 'buttons', 'code', 'images', 'index',
+    'singular_categories_tags', 'singular_related_entries', 'singular_pager_post_navi',
+    'sns_follow', 'sns_share_top', 'sns_share_bottom',
+    'title_front', 'title_singular', 'title_category', 'toc',
+  ) );
+}
+endif;
+
+// 他のプレビューの設定と独立したユーザーオプション名
+if ( !function_exists( 'cocoon_get_settings_preview_state_option' ) ):
+function cocoon_get_settings_preview_state_option( $type ) {
+  return 'cocoon_settings_preview_state_' . $type;
+}
+endif;
+
+// 保存済みの開閉状態を使った、設定画面内のプレビューパネルの表示
+if ( !function_exists( 'cocoon_render_settings_preview_panel' ) ):
+function cocoon_render_settings_preview_panel( $type, $render_content, $args = array() ) {
+  $state = 'closed' === get_user_option( cocoon_get_settings_preview_state_option( $type ) ) ? 'closed' : 'open';
+  $open = 'open' === $state;
+  $preview_url = $args['preview_url'] ?? '';
+  $thumbnail = $args['thumbnail'] ?? '';
+  // 閉じた状態での別ページの読み込みを防ぐHTMLのひな形
+  $defer_frame = $preview_url && !$open;
+  ?>
+  <div class="cocoon-settings-preview" data-preview-type="<?php echo esc_attr( $type ); ?>" data-preview-state="<?php echo esc_attr( $state ); ?>">
+    <details<?php if ( $open ) echo ' open'; ?>>
+      <summary>
+        <span class="cocoon-settings-preview-expand"><?php esc_html_e( '動作プレビュー', THEME_NAME ); ?></span>
+        <span class="cocoon-settings-preview-collapse"><?php esc_html_e( '閉じる', THEME_NAME ); ?></span>
+      </summary>
+      <?php if ( $args['show_label'] ?? true ): ?>
+        <p class="preview-label"><?php esc_html_e( 'プレビュー', THEME_NAME ); ?></p>
+      <?php endif; ?>
+      <?php if ( $defer_frame ): ?><template class="cocoon-settings-preview-template"><?php endif; ?>
+      <?php $render_content(); ?>
+      <?php if ( $defer_frame ): ?></template><?php endif; ?>
+      <?php if ( $preview_url ): ?>
+        <a class="cocoon-settings-preview-link" href="<?php echo esc_url( $preview_url ); ?>" target="_blank" rel="noopener"><?php esc_html_e( '新しいタブで開く', THEME_NAME ); ?></a>
+      <?php endif; ?>
+    </details>
+    <?php if ( $thumbnail ): ?>
+      <img class="cocoon-settings-preview-thumbnail" src="<?php echo esc_url( $thumbnail ); ?>" alt="<?php echo esc_attr( $args['thumbnail_alt'] ?? '' ); ?>" width="360" height="225" loading="lazy" decoding="async">
+    <?php endif; ?>
+    <p class="cocoon-settings-preview-status" role="status" hidden><?php esc_html_e( 'プレビューの開閉状態を保存できませんでした。', THEME_NAME ); ?></p>
+  </div>
+  <?php
+}
+endif;
+
+// 既存のプレビュー見出し付きテーブル行の共通出力
+if ( !function_exists( 'cocoon_render_settings_preview_table_row' ) ):
+function cocoon_render_settings_preview_table_row( $type, $render_content ) {
+  ?>
+  <tr>
+    <th scope="row"><label><?php esc_html_e( 'プレビュー', THEME_NAME ); ?></label></th>
+    <td><?php cocoon_render_settings_preview_panel( $type, $render_content, array( 'show_label' => false ) ); ?></td>
+  </tr>
+  <?php
+}
+endif;
+
+// プレビュー種別に対応するフレームと表示寸法の共通出力
+if ( !function_exists( 'cocoon_render_settings_iframe_preview' ) ):
+function cocoon_render_settings_iframe_preview( $type, $args = array() ) {
+  $preview_url = get_cocoon_settings_preview_url( $type );
+  $args['preview_url'] = $preview_url;
+  $mobile = 'mobile' === $type;
+  $frame_id = ( '404' === $type ? 'page-404' : $type ) . '-demo';
+  cocoon_render_settings_preview_panel( $type, static function () use ( $preview_url, $mobile, $frame_id ) {
+    ?>
+    <div class="demo<?php if ( !$mobile ) echo ' iframe-standard-demo'; ?> <?php echo esc_attr( $frame_id ); ?>"<?php if ( $mobile ) echo ' style="width: 370px;"'; ?>>
+      <iframe id="<?php echo esc_attr( $frame_id ); ?>" class="iframe-demo" src="<?php echo esc_url( $preview_url ); ?>" title="<?php esc_attr_e( '動作プレビュー', THEME_NAME ); ?>" width="<?php echo $mobile ? '360' : '1000'; ?>" height="<?php echo $mobile ? '640' : '400'; ?>" loading="lazy"></iframe>
+    </div>
+    <?php
+  }, $args );
+}
+endif;
+
+// 表示中のサイトにおける、管理者個人のプレビュー状態の保存
+if ( !function_exists( 'cocoon_ajax_save_settings_preview_state' ) ):
+function cocoon_ajax_save_settings_preview_state() {
+  if ( false === check_ajax_referer( 'cocoon_settings_preview_state', 'nonce', false ) || !current_user_can( 'manage_options' ) ) {
+    wp_send_json_error( null, 403 );
+    return;
+  }
+
+  $type = isset( $_POST['preview'] ) && is_string( $_POST['preview'] ) ? wp_unslash( $_POST['preview'] ) : '';
+  $state = isset( $_POST['state'] ) && is_string( $_POST['state'] ) ? wp_unslash( $_POST['state'] ) : '';
+  if ( !in_array( $type, cocoon_get_settings_preview_panel_types(), true ) || !in_array( $state, array( 'open', 'closed' ), true ) ) {
+    wp_send_json_error( null, 400 );
+    return;
+  }
+
+  $user_id = get_current_user_id();
+  $option = cocoon_get_settings_preview_state_option( $type );
+  if ( !update_user_option( $user_id, $option, $state, false ) && get_user_option( $option, $user_id ) !== $state ) {
+    wp_send_json_error( null, 500 );
+    return;
+  }
+
+  wp_send_json_success();
+}
+endif;
+add_action( 'wp_ajax_cocoon_settings_save_preview_state', 'cocoon_ajax_save_settings_preview_state' );
+
 //プレビュー種別ごとのキャッシュキーを返す（404以外は本文が同一なので共通キーにまとめる）
 if ( !function_exists( 'get_cocoon_settings_preview_cache_key' ) ):
 function get_cocoon_settings_preview_cache_key($type){

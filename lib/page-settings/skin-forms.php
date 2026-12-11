@@ -4,7 +4,17 @@
  * @link: https://wp-cocoon.com/
  * @license: http://www.gnu.org/licenses/gpl-2.0.html GPL v2 or later
  */
-if ( !defined( 'ABSPATH' ) ) exit; ?>
+if ( !defined( 'ABSPATH' ) ) exit;
+
+$skin_options = get_cocoon_skin_picker_options();
+$selected_skin_url = get_skin_url();
+if (!is_string($selected_skin_url)) {
+  $selected_skin_url = '';
+}
+$skin_images_uri = get_cocoon_template_directory_uri().'/images';
+$skin_none_image_uri = $skin_images_uri.'/skin-none.svg';
+$skin_no_image_uri = $skin_images_uri.'/skin-no-image.svg';
+?>
 
 <div class="metabox-holder">
 
@@ -14,12 +24,20 @@ if ( !defined( 'ABSPATH' ) ) exit; ?>
   <div class="inside">
 
     <p><?php _e( 'スキンを変更することで、サイトのデザインを手軽に変更できます。', THEME_NAME ) ?></p>
-    <?php if (DEBUG_ADMIN_DEMO_ENABLE && apply_filters('cocoon_setting_preview_skins', true)): ?>
-        <p class="preview-label"><?php _e( 'プレビュー', THEME_NAME ) ?></p>
-      <div class="demo iframe-standard-demo skin-demo">
-        <iframe id="skin-demo" class="iframe-demo" src="<?php echo get_cocoon_settings_preview_url('skin'); ?>" width="1000" height="400" loading="lazy"></iframe>
-      </div>
-    <?php endif; ?>
+    <?php if (DEBUG_ADMIN_DEMO_ENABLE && apply_filters('cocoon_setting_preview_skins', true)):
+      $skin_demo_thumbnail = $skin_options[$selected_skin_url]['thumbnail_uri'] ?? '';
+      $skin_demo_image = $selected_skin_url ? $skin_no_image_uri : $skin_none_image_uri;
+      $skin_demo_image_alt = '';
+      // 初期表示で使用する同梱サムネイルと代替画像の選択
+      if (str_starts_with($skin_demo_thumbnail, $skin_images_uri.'/skin-thumbs/')) {
+        $skin_demo_image = $skin_demo_thumbnail;
+        $skin_demo_image_alt = $skin_options[$selected_skin_url]['skin_name'];
+      }
+      cocoon_render_settings_iframe_preview('skin', array(
+        'thumbnail' => $skin_demo_image,
+        'thumbnail_alt' => $skin_demo_image_alt,
+      ));
+    endif; ?>
 
 
     <!-- スキン一覧 -->
@@ -29,8 +47,6 @@ if ( !defined( 'ABSPATH' ) ) exit; ?>
       </div>
       <?php
       $skin_directory = get_cocoon_template_directory().'/skins';
-      $skin_options = get_cocoon_skin_picker_options();
-      $selected_skin_url = get_skin_url();
       $fadein_skin_url = local_to_url($skin_directory.'/raku-add-fadein/style.css');
       $settings_titles = array(
         'raku-add-fadein' => __( 'ふわっと追加', THEME_NAME ),
@@ -85,9 +101,6 @@ if ( !defined( 'ABSPATH' ) ) exit; ?>
 
       $options = array();
       $has_preview = false;
-      // スキン未適用と画像未設定用のアイコン画像URL
-      $skin_none_image_uri = get_cocoon_template_directory_uri().'/images/skin-none.svg';
-      $skin_no_image_uri = get_cocoon_template_directory_uri().'/images/skin-no-image.svg';
       $selected_status = '<span class="cocoon-skin-selection-status" aria-hidden="true">✓ '.esc_html__( '選択中', THEME_NAME ).'</span>';
       foreach ($skin_options as $file_url => $info) {
         $group = $option_groups[$file_url] ?? '';

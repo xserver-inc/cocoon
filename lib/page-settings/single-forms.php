@@ -19,18 +19,12 @@ if ( !defined( 'ABSPATH' ) ) exit; ?>
       <tbody>
 
         <?php if (DEBUG_ADMIN_DEMO_ENABLE && apply_filters('cocoon_setting_preview_singular_categories_tags', true)): ?>
-        <!-- プレビュー画面 -->
-        <tr>
-          <th scope="row">
-            <label><?php _e( 'プレビュー', THEME_NAME ) ?></label>
-          </th>
-          <td>
+          <?php cocoon_render_settings_preview_table_row('singular_categories_tags', static function () { ?>
             <div class="demo" style="overflow: auto;">
               <?php get_sanitize_preview_template_part('tmp/categories-tags'); ?>
             </div>
             <?php generate_tips_tag(__( 'デモはランダムです。', THEME_NAME )); ?>
-          </td>
-        </tr>
+          <?php }); ?>
         <?php endif; ?>
 
         <!-- カテゴリー・タグ表示 -->
@@ -89,20 +83,14 @@ if ( !defined( 'ABSPATH' ) ) exit; ?>
       <tbody>
 
         <?php if (DEBUG_ADMIN_DEMO_ENABLE && apply_filters('cocoon_setting_preview_singular_related_entries', true)): ?>
-        <!-- プレビュー画面 -->
-        <tr>
-          <th scope="row">
-            <label><?php _e( 'プレビュー', THEME_NAME ) ?></label>
-          </th>
-          <td>
+          <?php cocoon_render_settings_preview_table_row('singular_related_entries', static function () { ?>
             <div class="demo" style="height: 300px;overflow: auto;">
               <div <?php body_class(); ?>>
               <?php get_sanitize_preview_template_part('tmp/related-entries') ?>
               </div>
             </div>
             <?php generate_tips_tag(__( 'デモの関連記事はランダムです。', THEME_NAME )); ?>
-          </td>
-        </tr>
+          <?php }); ?>
         <?php endif; ?>
 
         <!-- 表示 -->
@@ -279,20 +267,14 @@ if ( !defined( 'ABSPATH' ) ) exit; ?>
 
 
         <?php if (DEBUG_ADMIN_DEMO_ENABLE && apply_filters('cocoon_setting_preview_singular_pager_post_navi', true)): ?>
-        <!-- プレビュー画面 -->
-        <tr>
-          <th scope="row">
-            <label><?php _e( 'プレビュー', THEME_NAME ) ?></label>
-          </th>
-          <td>
+          <?php cocoon_render_settings_preview_table_row('singular_pager_post_navi', static function () { ?>
             <div class="demo">
               <div <?php body_class(); ?>>
               <?php get_sanitize_preview_template_part('tmp/pager-post-navi') ?>
               </div>
             </div>
             <?php generate_tips_tag(__( 'デモはランダム表示です。', THEME_NAME )); ?>
-          </td>
-        </tr>
+          <?php }); ?>
         <?php endif; ?>
 
         <!-- 表示 -->

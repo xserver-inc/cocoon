@@ -19,12 +19,7 @@ if ( !defined( 'ABSPATH' ) ) exit; ?>
       <tbody>
 
         <?php if (DEBUG_ADMIN_DEMO_ENABLE && apply_filters('cocoon_setting_preview_title_front', true)): ?>
-        <!-- プレビュー画面 -->
-        <tr>
-          <th scope="row">
-            <label><?php _e( 'プレビュー', THEME_NAME ) ?></label>
-          </th>
-          <td>
+          <?php cocoon_render_settings_preview_table_row('title_front', static function () { ?>
             <div class="demo">
               <div class="search-result">
                 <a href="<?php echo home_url(); ?>" class="title" target="_blank" rel="noopener"><?php echo get_front_page_title_caption(); ?></a>
@@ -33,8 +28,7 @@ if ( !defined( 'ABSPATH' ) ) exit; ?>
               </div>
             </div>
             <?php generate_tips_tag(__( 'プレビューはあくまで目安です。表示は検索エンジンによって変更される可能性があります。', THEME_NAME )) ?>
-          </td>
-        </tr>
+          <?php }); ?>
         <?php endif; ?>
 
         <!-- フロントページタイトル  -->
@@ -110,12 +104,7 @@ if ( !defined( 'ABSPATH' ) ) exit; ?>
       <tbody>
 
         <?php if (DEBUG_ADMIN_DEMO_ENABLE && apply_filters('cocoon_setting_preview_title_singular', true)): ?>
-        <!-- プレビュー画面 -->
-        <tr>
-          <th scope="row">
-            <label><?php _e( 'プレビュー', THEME_NAME ) ?></label>
-          </th>
-          <td>
+          <?php cocoon_render_settings_preview_table_row('title_singular', static function () { ?>
             <?php
             $rand_post = get_random_posts(1);
             //var_dump($rand_post)
@@ -141,8 +130,7 @@ if ( !defined( 'ABSPATH' ) ) exit; ?>
             <?php
             generate_tips_tag(__( 'ランダムで投稿を取得しています。', THEME_NAME ));
             generate_tips_tag(__( 'プレビューはあくまで目安です。表示は検索エンジンによって変更される可能性があります。', THEME_NAME )); ?>
-          </td>
-        </tr>
+          <?php }); ?>
         <?php endif; ?>
 
         <!-- 投稿・固定ページタイトル  -->
@@ -208,12 +196,7 @@ if ( !defined( 'ABSPATH' ) ) exit; ?>
       <tbody>
 
         <?php if (DEBUG_ADMIN_DEMO_ENABLE && apply_filters('cocoon_setting_preview_title_category', true)): ?>
-        <!-- プレビュー画面 -->
-        <tr>
-          <th scope="row">
-            <label><?php _e( 'プレビュー', THEME_NAME ) ?></label>
-          </th>
-          <td>
+          <?php cocoon_render_settings_preview_table_row('title_category', static function () { ?>
             <?php
             //全カテゴリデータを取得
             $cat_all = get_terms( 'category', 'fields=all&get=all' );
@@ -243,8 +226,7 @@ if ( !defined( 'ABSPATH' ) ) exit; ?>
             <?php
             generate_tips_tag(__( 'カテゴリーページのランダム表示です。', THEME_NAME ));
             generate_tips_tag(__( 'プレビューはあくまで目安です。表示は検索エンジンによって変更される可能性があります。', THEME_NAME )); ?>
-          </td>
-        </tr>
+          <?php }); ?>
         <?php endif; ?>
 
         <!-- カテゴリーページタイトル  -->

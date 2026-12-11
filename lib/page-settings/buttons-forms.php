@@ -19,18 +19,12 @@ if ( !defined( 'ABSPATH' ) ) exit; ?>
       <tbody>
 
       <?php if (DEBUG_ADMIN_DEMO_ENABLE && apply_filters('cocoon_setting_preview_buttons', true)): ?>
-        <!-- プレビュー画面 -->
-        <tr>
-          <th scope="row">
-            <label><?php _e( 'プレビュー', THEME_NAME ) ?></label>
-          </th>
-          <td>
+          <?php cocoon_render_settings_preview_table_row('buttons', static function () { ?>
             <div class="demo go-to-top" style="">
               <?php get_sanitize_preview_template_part('tmp/button-go-to-top') ?>
             </div>
             <?php generate_tips_tag(__( 'デモは動作しません。', THEME_NAME )); ?>
-          </td>
-        </tr>
+          <?php }); ?>
         <?php endif; ?>
 
         <!-- トップへ戻るボタンの表示 -->

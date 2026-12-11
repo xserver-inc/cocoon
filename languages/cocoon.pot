@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"Project-Id-Version: Cocoon 2.9.6.3\n"
+"Project-Id-Version: Cocoon 2.9.7.2\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/theme/cocoon\n"
 "X-Generator: WP-CLI 3.0.1\n"
 
@@ -124,19 +124,19 @@ msgstr ""
 msgid "コメントを書き込む"
 msgstr ""
 
-#: functions.php:178
+#: functions.php:229
 msgid "キーワード指定なし"
 msgstr ""
 
-#: functions.php:202
-#: functions.php:206
-#: functions.php:208
+#: functions.php:253
+#: functions.php:257
+#: functions.php:259
 msgid "Archives"
 msgstr ""
 
-#: functions.php:565
-#: functions.php:566
-#: lib/admin.php:629
+#: functions.php:616
+#: functions.php:617
+#: lib/admin.php:640
 msgid "パターン一覧"
 msgstr ""
 
@@ -310,7 +310,7 @@ msgstr ""
 
 #: lib/admin-tinymce-qtag.php:221
 #: lib/admin-tinymce-qtag.php:548
-#: lib/admin.php:349
+#: lib/admin.php:360
 #: lib/block-editor-styles-group.php:42
 #: lib/block-editor-styles-paragraph.php:77
 #: lib/custom-fields/memo-field.php:17
@@ -823,8 +823,8 @@ msgstr ""
 #: lib/admin-tinymce-qtag.php:933
 #: lib/admin-tinymce-qtag.php:953
 #: lib/admin-tinymce-qtag.php:974
-#: lib/page-settings/blogcard-in-forms.php:91
-#: lib/page-settings/blogcard-out-forms.php:88
+#: lib/page-settings/blogcard-in-forms.php:85
+#: lib/page-settings/blogcard-out-forms.php:94
 #: blocks/src/block/comparison-box/items/block.js:28
 msgid "左側"
 msgstr ""
@@ -840,8 +840,8 @@ msgstr ""
 #: lib/admin-tinymce-qtag.php:943
 #: lib/admin-tinymce-qtag.php:963
 #: lib/admin-tinymce-qtag.php:984
-#: lib/page-settings/blogcard-in-forms.php:92
-#: lib/page-settings/blogcard-out-forms.php:89
+#: lib/page-settings/blogcard-in-forms.php:86
+#: lib/page-settings/blogcard-out-forms.php:95
 #: blocks/src/block/comparison-box/items/block.js:54
 msgid "右側"
 msgstr ""
@@ -1169,7 +1169,7 @@ msgstr ""
 
 #: lib/admin-tinymce-qtag.php:1657
 #: lib/page-access/click-analytics/render-func.php:50
-#: lib/page-settings/image-forms.php:214
+#: lib/page-settings/image-forms.php:208
 #: lib/page-settings/single-funcs.php:76
 #: lib/utils.php:1063
 #: lib/widgets/related-entries.php:19
@@ -1197,8 +1197,8 @@ msgid "参考リンク"
 msgstr ""
 
 #: lib/admin-tinymce-qtag.php:1675
-#: lib/page-settings/carousel-forms.php:64
-#: lib/page-settings/image-forms.php:213
+#: lib/page-settings/carousel-forms.php:65
+#: lib/page-settings/image-forms.php:207
 #: lib/utils.php:1066
 #: lib/widgets/popular-entries.php:21
 #: lib/widgets/popular-entries.php:137
@@ -1255,105 +1255,81 @@ msgstr ""
 msgid "商品リンクの追加"
 msgstr ""
 
-#: lib/admin.php:177
-msgid "設定メニューの表示"
-msgstr ""
-
-#: lib/admin.php:178
-msgid "おすすめ表示では、画面の広さに応じて設定メニューを自動で見やすく切り替えます。設定内容には影響しません。"
-msgstr ""
-
-#: lib/admin.php:179
-msgid "おすすめ表示"
-msgstr ""
-
-#: lib/admin.php:180
-msgid "画面の広さに応じて設定メニューを自動で見やすく切り替えます。"
-msgstr ""
-
-#: lib/admin.php:181
-msgid "従来の表示"
-msgstr ""
-
-#: lib/admin.php:182
-msgid "これまでと同じ順番でタブを表示します。"
-msgstr ""
-
-#: lib/admin.php:183
+#: lib/admin.php:194
 msgid "表示モードを保存できませんでした。この画面の表示は維持されますが、次回以降に引き継がれない可能性があります。通信状態を確認し、選択中の表示ボタンを押して再試行してください。"
 msgstr ""
 
-#: lib/admin.php:184
+#: lib/admin.php:195
 msgid "表示モードの保存期限が切れました。この画面の表示は維持されますが、次回以降には引き継がれません。入力中の設定を確認してから、ページを再読み込みしてください。"
 msgstr ""
 
-#: lib/admin.php:185
+#: lib/admin.php:196
 msgid "表示モードの保存がタイムアウトしました。この画面の表示は維持されますが、次回以降に引き継がれない可能性があります。通信状態を確認し、選択中の表示ボタンを押して再試行してください。"
 msgstr ""
 
-#: lib/admin.php:186
+#: lib/admin.php:197
 msgid "表示モードを保存する権限がありません。この画面の表示は維持されますが、次回以降には引き継がれません。サイト管理者に権限を確認してください。"
 msgstr ""
 
-#: lib/admin.php:187
+#: lib/admin.php:198
 msgid "Cocoon設定項目"
 msgstr ""
 
-#: lib/admin.php:188
+#: lib/admin.php:199
 msgid "設定メニュー"
 msgstr ""
 
-#: lib/admin.php:189
+#: lib/admin.php:200
 msgid "設定項目"
 msgstr ""
 
-#: lib/admin.php:190
-#: lib/admin.php:191
+#: lib/admin.php:201
+#: lib/admin.php:202
 msgid "設定項目を検索"
 msgstr ""
 
-#: lib/admin.php:192
+#: lib/admin.php:203
 msgid "該当する設定項目がありません。"
 msgstr ""
 
-#: lib/admin.php:193
+#: lib/admin.php:204
 #, php-format
 msgid "%d件の設定項目が見つかりました。"
 msgstr ""
 
-#: lib/admin.php:194
+#: lib/admin.php:205
 msgid "追加の設定"
 msgstr ""
 
-#: lib/admin.php:197
+#: lib/admin.php:208
 msgid "外観・レイアウト"
 msgstr ""
 
-#: lib/admin.php:208
+#: lib/admin.php:219
 msgid "コンテンツ"
 msgstr ""
 
-#: lib/admin.php:223
+#: lib/admin.php:234
 msgid "集客・計測"
 msgstr ""
 
-#: lib/admin.php:234
+#: lib/admin.php:245
 msgid "パーツ・導線"
 msgstr ""
 
-#: lib/admin.php:247
+#: lib/admin.php:258
 msgid "管理・拡張"
 msgstr ""
 
-#: lib/admin.php:258
+#: lib/admin.php:269
 msgid "システム・情報"
 msgstr ""
 
-#: lib/admin.php:345
+#: lib/admin.php:356
 msgid "ID"
 msgstr ""
 
-#: lib/admin.php:346
+#: lib/admin.php:357
 #: lib/custom-fields/seo-field.php:62
 #: lib/custom-fields/seo-field.php:88
 #: lib/custom-fields/seo-field.php:132
@@ -1362,7 +1338,7 @@ msgstr ""
 msgid "文字数"
 msgstr ""
 
-#: lib/admin.php:347
+#: lib/admin.php:358
 #: lib/page-access/access-func.php:754
 #: lib/page-access/analytics/enqueue-func.php:137
 #: lib/page-access/analytics/render-func.php:455
@@ -1370,7 +1346,7 @@ msgstr ""
 msgid "PV"
 msgstr ""
 
-#: lib/admin.php:348
+#: lib/admin.php:359
 #: lib/content-category.php:266
 #: lib/content-tag.php:242
 #: lib/page-settings/editor-forms.php:97
@@ -1378,75 +1354,75 @@ msgstr ""
 msgid "アイキャッチ"
 msgstr ""
 
-#: lib/admin.php:383
+#: lib/admin.php:394
 msgid "　題："
 msgstr ""
 
-#: lib/admin.php:391
+#: lib/admin.php:402
 msgid "本文："
 msgstr ""
 
-#: lib/admin.php:417
+#: lib/admin.php:428
 msgid "日："
 msgstr ""
 
-#: lib/admin.php:425
+#: lib/admin.php:436
 msgid "週："
 msgstr ""
 
-#: lib/admin.php:433
+#: lib/admin.php:444
 msgid "月："
 msgstr ""
 
-#: lib/admin.php:441
+#: lib/admin.php:452
 msgid "全："
 msgstr ""
 
-#: lib/admin.php:526
+#: lib/admin.php:537
 #: lib/tinymce/shortcodes.php:48
 #: blocks/src/toolbutton/dropdown-shortcodes.js:312
 msgid "ショートコード"
 msgstr ""
 
-#: lib/admin.php:614
+#: lib/admin.php:625
 #: lib/page-settings/admin-forms.php:24
 msgid "管理メニュー"
 msgstr ""
 
-#: lib/admin.php:620
+#: lib/admin.php:631
 #: lib/page-access/analytics/render-func.php:228
 #: tmp/admin-panel.php:31
 msgid "ダッシュボード"
 msgstr ""
 
-#: lib/admin.php:621
+#: lib/admin.php:632
 #: lib/shortcodes.php:528
 msgid "投稿一覧"
 msgstr ""
 
-#: lib/admin.php:622
+#: lib/admin.php:633
 msgid "固定ページ一覧"
 msgstr ""
 
-#: lib/admin.php:623
+#: lib/admin.php:634
 msgid "メディア一覧"
 msgstr ""
 
-#: lib/admin.php:624
+#: lib/admin.php:635
 msgid "テーマ"
 msgstr ""
 
-#: lib/admin.php:634
+#: lib/admin.php:645
 msgid "カスタマイズ"
 msgstr ""
 
-#: lib/admin.php:635
+#: lib/admin.php:646
 #: lib/page-settings/settings-tabs.php:44
 #: skins/skin-made-in-heaven/lib/panel-color.php:68
 msgid "ウィジェット"
 msgstr ""
 
-#: lib/admin.php:636
+#: lib/admin.php:647
 #: skins/skin-made-in-heaven/lib/hook-wp.php:712
 #: skins/skin-made-in-heaven/lib/panel-color.php:75
 #: tmp/mobile-navi-button.php:21
@@ -1454,25 +1430,25 @@ msgstr ""
 msgid "メニュー"
 msgstr ""
 
-#: lib/admin.php:637
+#: lib/admin.php:648
 msgid "テーマの編集"
 msgstr ""
 
-#: lib/admin.php:638
+#: lib/admin.php:649
 msgid "プラグイン一覧"
 msgstr ""
 
-#: lib/admin.php:682
+#: lib/admin.php:693
 msgid "すべてのユーザー"
 msgstr ""
 
-#: lib/admin.php:738
+#: lib/admin.php:749
 #: blocks/src/block/info-list/edit.js:75
 msgid "カテゴリー検索"
 msgstr ""
 
-#: lib/admin.php:798
-#: lib/admin.php:812
+#: lib/admin.php:809
+#: lib/admin.php:823
 msgid "Excerpt"
 msgstr ""
 
@@ -1666,9 +1642,9 @@ msgstr ""
 #: lib/block-editor-styles-paragraph.php:26
 #: lib/content-category.php:229
 #: lib/content-tag.php:202
-#: lib/page-settings/all-forms.php:169
-#: lib/page-settings/appeal-forms.php:90
-#: lib/page-settings/buttons-forms.php:83
+#: lib/page-settings/all-forms.php:166
+#: lib/page-settings/appeal-forms.php:89
+#: lib/page-settings/buttons-forms.php:77
 #: lib/page-settings/editor-forms.php:70
 #: lib/page-settings/pwa-forms.php:131
 #: blocks/src/block-universal/caption-box/edit.js:146
@@ -1784,8 +1760,8 @@ msgstr ""
 
 #: lib/content-category.php:238
 #: lib/content-tag.php:211
-#: lib/page-settings/all-forms.php:103
-#: lib/page-settings/buttons-forms.php:86
+#: lib/page-settings/all-forms.php:100
+#: lib/page-settings/buttons-forms.php:80
 #: lib/page-settings/editor-forms.php:74
 #: blocks/src/block-universal/caption-box/edit.js:151
 #: blocks/src/block-universal/label-box/edit.js:152
@@ -1846,8 +1822,8 @@ msgstr ""
 #: lib/content-category.php:275
 #: lib/content-tag.php:251
 #: lib/custom-fields/seo-field.php:144
-#: lib/page-settings/title-forms.php:170
-#: lib/page-settings/title-forms.php:271
+#: lib/page-settings/title-forms.php:158
+#: lib/page-settings/title-forms.php:253
 #: skins/skin-made-in-heaven/lib/hook-wp.php:76
 #: skins/skin-made-in-heaven/lib/hook-wp.php:173
 msgid "メタディスクリプション"
@@ -1864,9 +1840,9 @@ msgstr ""
 #: lib/content-category.php:285
 #: lib/content-tag.php:261
 #: lib/custom-fields/seo-field.php:150
-#: lib/page-settings/title-forms.php:81
-#: lib/page-settings/title-forms.php:183
-#: lib/page-settings/title-forms.php:284
+#: lib/page-settings/title-forms.php:75
+#: lib/page-settings/title-forms.php:171
+#: lib/page-settings/title-forms.php:266
 msgid "メタキーワード"
 msgstr ""
 
@@ -2083,7 +2059,7 @@ msgstr ""
 #: lib/page-settings/about-forms.php:214
 #: lib/page-settings/about-forms.php:217
 #: lib/page-settings/comment-forms.php:43
-#: lib/page-settings/single-forms.php:319
+#: lib/page-settings/single-forms.php:301
 #: lib/page-speech-balloon/form.php:90
 #: lib/settings.php:678
 #: blocks/src/block-extension/style-extension/border01.js:42
@@ -2328,7 +2304,7 @@ msgstr ""
 #: lib/custom-fields/seo-field.php:166
 #: lib/html-forms.php:555
 #: lib/html-forms.php:621
-#: lib/page-settings/skin-forms.php:51
+#: lib/page-settings/skin-forms.php:67
 msgid "詳細設定"
 msgstr ""
 
@@ -2423,7 +2399,7 @@ msgid "タイトルからアイキャッチを生成する"
 msgstr ""
 
 #: lib/gutenberg.php:18
-#: lib/page-settings/all-forms.php:31
+#: lib/page-settings/all-forms.php:28
 #: skins/nagi/functions.php:94
 #: skins/silk/functions.php:233
 msgid "キーカラー"
@@ -2784,9 +2760,9 @@ msgstr ""
 
 #: lib/html-forms.php:840
 #: lib/page-settings/settings-tabs.php:23
-#: lib/page-settings/sns-follow-forms.php:97
-#: lib/page-settings/sns-share-forms-bottom.php:101
-#: lib/page-settings/sns-share-forms-top.php:88
+#: lib/page-settings/sns-follow-forms.php:91
+#: lib/page-settings/sns-share-forms-bottom.php:95
+#: lib/page-settings/sns-share-forms-top.php:82
 #: lib/widgets/display-widgets.php:167
 msgid "投稿"
 msgstr ""
@@ -2794,10 +2770,10 @@ msgstr ""
 #: lib/html-forms.php:841
 #: lib/page-settings/about-forms.php:82
 #: lib/page-settings/settings-tabs.php:24
-#: lib/page-settings/sns-follow-forms.php:100
-#: lib/page-settings/sns-share-forms-bottom.php:104
-#: lib/page-settings/sns-share-forms-top.php:91
-#: lib/page-settings/toc-forms.php:94
+#: lib/page-settings/sns-follow-forms.php:94
+#: lib/page-settings/sns-share-forms-bottom.php:98
+#: lib/page-settings/sns-share-forms-top.php:85
+#: lib/page-settings/toc-forms.php:88
 #: lib/shortcodes.php:517
 #: lib/widgets/display-widgets.php:170
 msgid "固定ページ"
@@ -2940,62 +2916,62 @@ msgstr ""
 msgid "新着情報"
 msgstr ""
 
-#: lib/html-tooltips.php:82
+#: lib/html-tooltips.php:83
 msgid "カラーサンプルサイト"
 msgstr ""
 
-#: lib/html-tooltips.php:83
+#: lib/html-tooltips.php:84
 msgid "良い色を選択するにはカラーサンプルサイトの利用をおすすめします。サイトから好みの色を見つけ出し、カラーコードをカラーピッカーにコピペすると設定できます。"
 msgstr ""
 
-#: lib/html-tooltips.php:84
+#: lib/html-tooltips.php:85
 msgid "配色の見本帳"
 msgstr ""
 
-#: lib/html-tooltips.php:85
+#: lib/html-tooltips.php:86
 msgid "日本の伝統色"
 msgstr ""
 
-#: lib/html-tooltips.php:86
+#: lib/html-tooltips.php:87
 msgid "NIPPON COLORS"
 msgstr ""
 
-#: lib/html-tooltips.php:87
+#: lib/html-tooltips.php:88
 msgid "Color Hunt"
 msgstr ""
 
-#: lib/html-tooltips.php:108
-msgid "メインカラムトップの広告に注意"
-msgstr ""
-
 #: lib/html-tooltips.php:109
-#: lib/html-tooltips.php:123
-msgid "広告にグローバルナビメニューが覆いかぶさっていませんか？"
+msgid "メインカラムトップの広告に注意"
 msgstr ""
 
 #: lib/html-tooltips.php:110
 #: lib/html-tooltips.php:124
-msgid "広告設定の前にAdSenseポリシーをご確認ください。"
+msgid "広告にグローバルナビメニューが覆いかぶさっていませんか？"
 msgstr ""
 
 #: lib/html-tooltips.php:111
 #: lib/html-tooltips.php:125
+msgid "広告設定の前にAdSenseポリシーをご確認ください。"
+msgstr ""
+
+#: lib/html-tooltips.php:112
+#: lib/html-tooltips.php:126
 #: tmp/admin-panel.php:71
 #: tmp/admin-panel.php:77
 msgid "ja"
 msgstr ""
 
-#: lib/html-tooltips.php:111
-#: lib/html-tooltips.php:125
+#: lib/html-tooltips.php:112
+#: lib/html-tooltips.php:126
 msgid "AdSense プログラム ポリシー"
 msgstr ""
 
-#: lib/html-tooltips.php:122
+#: lib/html-tooltips.php:123
 msgid "サイドバートップの広告に注意"
 msgstr ""
 
 #: lib/original-menu.php:14
-#: lib/page-settings/_top-page.php:135
+#: lib/page-settings/_top-page.php:150
 msgid "Cocoon 設定"
 msgstr ""
 
@@ -3098,14 +3074,14 @@ msgid "有効にすることで「人気記事」ウィジェット等が利用�
 msgstr ""
 
 #: lib/page-access/access-forms.php:39
-#: lib/page-settings/sns-follow-forms.php:215
+#: lib/page-settings/sns-follow-forms.php:209
 #: lib/page-settings/sns-share-forms.php:154
 #: lib/page-speed-up/speed-up-forms.php:25
 msgid "キャッシュの有効化"
 msgstr ""
 
 #: lib/page-access/access-forms.php:43
-#: lib/page-settings/sns-follow-forms.php:219
+#: lib/page-settings/sns-follow-forms.php:213
 #: lib/page-settings/sns-share-forms.php:158
 #: lib/page-speed-up/speed-up-forms.php:29
 msgid "キャッシュを有効にする"
@@ -3116,7 +3092,7 @@ msgid "アクセス統計情報の取得は多少なりともサーバーに負�
 msgstr ""
 
 #: lib/page-access/access-forms.php:52
-#: lib/page-settings/sns-follow-forms.php:228
+#: lib/page-settings/sns-follow-forms.php:222
 #: lib/page-settings/sns-share-forms.php:167
 msgid "キャッシュ間隔"
 msgstr ""
@@ -3161,7 +3137,7 @@ msgstr ""
 
 #: lib/page-access/access-forms.php:65
 #: lib/page-access/analytics/settings-forms.php:42
-#: lib/page-settings/sns-follow-forms.php:233
+#: lib/page-settings/sns-follow-forms.php:227
 #: lib/page-settings/sns-share-forms.php:177
 msgid "6時間"
 msgstr ""
@@ -3171,19 +3147,19 @@ msgid "9時間"
 msgstr ""
 
 #: lib/page-access/access-forms.php:67
-#: lib/page-settings/sns-follow-forms.php:234
+#: lib/page-settings/sns-follow-forms.php:228
 #: lib/page-settings/sns-share-forms.php:180
 msgid "12時間"
 msgstr ""
 
 #: lib/page-access/access-forms.php:68
-#: lib/page-settings/sns-follow-forms.php:235
+#: lib/page-settings/sns-follow-forms.php:229
 msgid "18時間"
 msgstr ""
 
 #: lib/page-access/access-forms.php:69
 #: lib/page-access/analytics/settings-forms.php:43
-#: lib/page-settings/sns-follow-forms.php:236
+#: lib/page-settings/sns-follow-forms.php:230
 #: lib/page-settings/sns-share-forms.php:183
 msgid "24時間"
 msgstr ""
@@ -3198,7 +3174,7 @@ msgid "3日"
 msgstr ""
 
 #: lib/page-access/access-forms.php:72
-#: lib/page-settings/single-forms.php:194
+#: lib/page-settings/single-forms.php:182
 #: blocks/src/block/popular-list/edit.js:162
 msgid "1週間"
 msgstr ""
@@ -3247,6 +3223,7 @@ msgstr ""
 
 #: lib/page-access/access-func.php:789
 #: lib/page-access/analytics/enqueue-func.php:158
+#: lib/page-settings/_top-page.php:188
 msgid "読み込み中..."
 msgstr ""
 
@@ -3367,8 +3344,8 @@ msgstr ""
 #: lib/page-access/analytics/render-func.php:268
 #: lib/page-access/analytics/settings-forms.php:60
 #: lib/page-access/click-analytics/filter-func.php:73
-#: lib/page-settings/carousel-forms.php:72
-#: lib/page-settings/single-forms.php:193
+#: lib/page-settings/carousel-forms.php:73
+#: lib/page-settings/single-forms.php:181
 #: lib/widgets/popular-entries.php:205
 #: skins/skin-made-in-heaven/lib/hook-wp.php:1004
 #: blocks/src/block/popular-list/edit.js:150
@@ -3492,7 +3469,7 @@ msgstr ""
 #: lib/page-affiliate-tag/form.php:30
 #: lib/page-func-text/form.php:30
 #: lib/page-item-ranking/form.php:80
-#: lib/page-settings/appeal-forms.php:112
+#: lib/page-settings/appeal-forms.php:111
 #: lib/page-settings/settings-tabs.php:17
 #: lib/page-speech-balloon/form.php:49
 #: lib/widgets/author-box.php:68
@@ -3857,9 +3834,10 @@ msgstr ""
 
 #: lib/page-access/analytics/map-post-picker.php:144
 #: lib/page-access/click-analytics/render-func.php:125
-#: lib/page-settings/skin-forms.php:272
-#: lib/page-settings/toc-forms.php:135
+#: lib/page-settings/skin-forms.php:285
+#: lib/page-settings/toc-forms.php:129
 #: lib/page-settings/toc-funcs.php:86
+#: lib/settings-preview.php:107
 #: skins/skin-grayish-topfull/tmp-grayish/cstm-mobile-search-button.php:23
 msgid "閉じる"
 msgstr ""
@@ -3944,9 +3922,9 @@ msgstr ""
 #: lib/page-access/analytics/render-func.php:574
 #: lib/page-access/click-analytics/filter-func.php:90
 #: lib/page-settings/page-forms.php:23
-#: lib/page-settings/single-forms.php:111
-#: lib/page-settings/single-forms.php:301
-#: lib/page-settings/single-forms.php:396
+#: lib/page-settings/single-forms.php:99
+#: lib/page-settings/single-forms.php:283
+#: lib/page-settings/single-forms.php:378
 msgid "表示"
 msgstr ""
 
@@ -4396,9 +4374,9 @@ msgstr ""
 
 #: lib/page-access/click-analytics/render-func.php:49
 #: lib/page-settings/settings-tabs.php:26
-#: lib/page-settings/toc-forms.php:112
+#: lib/page-settings/toc-forms.php:106
 #: lib/page-settings/toc-funcs.php:62
-#: lib/toc.php:217
+#: lib/toc.php:219
 #: lib/widgets/toc.php:19
 #: skins/skin-made-in-heaven/lib/hook-wp.php:502
 #: skins/skin-made-in-heaven/lib/panel-main.php:68
@@ -4407,7 +4385,7 @@ msgstr ""
 
 #: lib/page-access/click-analytics/render-func.php:49
 #: lib/page-cache/cache-forms.php:64
-#: lib/page-settings/image-forms.php:217
+#: lib/page-settings/image-forms.php:211
 #: lib/page-settings/settings-tabs.php:30
 #: blocks/src/block/blogcard/index.js:54
 #: blocks/src/old/blogcard-class/block.js:34
@@ -4442,7 +4420,7 @@ msgid "フッター"
 msgstr ""
 
 #: lib/page-access/click-analytics/render-func.php:52
-#: lib/page-settings/mobile-buttons-forms.php:38
+#: lib/page-settings/mobile-buttons-forms.php:36
 msgid "モバイルメニュー"
 msgstr ""
 
@@ -4492,8 +4470,8 @@ msgid "画像"
 msgstr ""
 
 #: lib/page-access/click-analytics/render-func.php:121
-#: lib/page-settings/skin-forms.php:149
-#: lib/page-settings/skin-forms.php:278
+#: lib/page-settings/skin-forms.php:162
+#: lib/page-settings/skin-forms.php:291
 msgid "詳細"
 msgstr ""
 
@@ -4616,7 +4594,7 @@ msgid "読み込み先: %s"
 msgstr ""
 
 #: lib/page-access/click-analytics/render-func.php:230
-#: lib/page-settings/skin-forms.php:276
+#: lib/page-settings/skin-forms.php:289
 msgid "画像を読み込めませんでした。"
 msgstr ""
 
@@ -4626,7 +4604,7 @@ msgstr ""
 
 #: lib/page-access/click-analytics/render-func.php:256
 #: lib/page-settings/about-forms.php:90
-#: lib/page-settings/carousel-forms.php:157
+#: lib/page-settings/carousel-forms.php:158
 msgid "秒"
 msgstr ""
 
@@ -4915,10 +4893,10 @@ msgstr ""
 #: lib/page-access/click-analytics/settings-form.php:55
 #: lib/page-item-ranking/form.php:134
 #: lib/page-settings/amp-forms.php:54
-#: lib/page-settings/blogcard-in-forms.php:108
-#: lib/page-settings/image-forms.php:109
-#: lib/page-settings/image-forms.php:129
-#: lib/page-settings/skin-funcs.php:316
+#: lib/page-settings/blogcard-in-forms.php:102
+#: lib/page-settings/image-forms.php:103
+#: lib/page-settings/image-forms.php:123
+#: lib/page-settings/skin-funcs.php:366
 #: skins/skin-made-in-heaven/lib/panel-main.php:81
 #: skins/skin-made-in-heaven/lib/panel-visual.php:41
 #: skins/skin-made-in-heaven/lib/panel-visual.php:88
@@ -5308,36 +5286,12 @@ msgid "ランキングを作成します。次のランキングを入力する�
 msgstr ""
 
 #: lib/page-item-ranking/form.php:32
-#: lib/page-settings/404-forms.php:19
-#: lib/page-settings/all-forms.php:19
-#: lib/page-settings/appeal-forms.php:18
-#: lib/page-settings/blogcard-in-forms.php:25
-#: lib/page-settings/blogcard-out-forms.php:25
-#: lib/page-settings/buttons-forms.php:25
-#: lib/page-settings/carousel-forms.php:20
-#: lib/page-settings/code-forms.php:26
-#: lib/page-settings/column-forms.php:19
 #: lib/page-settings/comment-forms.php:24
-#: lib/page-settings/footer-forms.php:19
-#: lib/page-settings/header-forms.php:19
-#: lib/page-settings/image-forms.php:25
-#: lib/page-settings/index-forms.php:25
 #: lib/page-settings/mobile-buttons-forms.php:25
-#: lib/page-settings/notice-forms.php:23
-#: lib/page-settings/recommended-forms.php:19
-#: lib/page-settings/single-forms.php:25
-#: lib/page-settings/single-forms.php:95
-#: lib/page-settings/single-forms.php:285
-#: lib/page-settings/skin-forms.php:18
-#: lib/page-settings/skin-forms.php:129
-#: lib/page-settings/skin-forms.php:132
-#: lib/page-settings/sns-follow-forms.php:23
-#: lib/page-settings/sns-share-forms-bottom.php:21
-#: lib/page-settings/sns-share-forms-top.php:21
-#: lib/page-settings/title-forms.php:25
-#: lib/page-settings/title-forms.php:116
-#: lib/page-settings/title-forms.php:214
-#: lib/page-settings/toc-forms.php:25
+#: lib/page-settings/skin-forms.php:142
+#: lib/page-settings/skin-forms.php:145
+#: lib/settings-preview.php:110
+#: lib/settings-preview.php:133
 msgid "プレビュー"
 msgstr ""
 
@@ -5565,32 +5519,32 @@ msgstr ""
 msgid "ページが見つからなかった場合の404ページの表示設定です。"
 msgstr ""
 
-#: lib/page-settings/404-forms.php:37
+#: lib/page-settings/404-forms.php:29
 msgid "404ページ画像"
 msgstr ""
 
-#: lib/page-settings/404-forms.php:42
+#: lib/page-settings/404-forms.php:34
 msgid "404ページで表示する画像を選択してください。"
 msgstr ""
 
-#: lib/page-settings/404-forms.php:50
+#: lib/page-settings/404-forms.php:42
 msgid "404ページタイトル"
 msgstr ""
 
-#: lib/page-settings/404-forms.php:55
-#: lib/page-settings/404-forms.php:69
+#: lib/page-settings/404-forms.php:47
+#: lib/page-settings/404-forms.php:61
 msgid "例："
 msgstr ""
 
-#: lib/page-settings/404-forms.php:56
+#: lib/page-settings/404-forms.php:48
 msgid "404ページに表示するタイトルを入力します。"
 msgstr ""
 
-#: lib/page-settings/404-forms.php:64
+#: lib/page-settings/404-forms.php:56
 msgid "404ページメッセージ"
 msgstr ""
 
-#: lib/page-settings/404-forms.php:70
+#: lib/page-settings/404-forms.php:62
 msgid "404ページに表示するメッセージを入力します。タグ入力可能です。入力されたテキストには自動的に段落が付加されます。"
 msgstr ""
 
@@ -5998,7 +5952,7 @@ msgstr ""
 
 #: lib/page-settings/admin-forms.php:108
 #: lib/page-settings/page-forms.php:27
-#: lib/page-settings/single-forms.php:400
+#: lib/page-settings/single-forms.php:382
 msgid "コメントを表示する"
 msgstr ""
 
@@ -6063,13 +6017,13 @@ msgid "モバイルのみ表示する"
 msgstr ""
 
 #: lib/page-settings/admin-forms.php:166
-#: lib/page-settings/appeal-forms.php:38
-#: lib/page-settings/carousel-forms.php:38
-#: lib/page-settings/header-forms.php:145
+#: lib/page-settings/appeal-forms.php:37
+#: lib/page-settings/carousel-forms.php:39
+#: lib/page-settings/header-forms.php:137
 #: lib/page-settings/page-forms.php:56
-#: lib/page-settings/recommended-forms.php:39
-#: lib/page-settings/single-forms.php:429
-#: lib/page-settings/toc-forms.php:192
+#: lib/page-settings/recommended-forms.php:38
+#: lib/page-settings/single-forms.php:411
+#: lib/page-settings/toc-forms.php:186
 msgid "表示しない"
 msgstr ""
 
@@ -6426,7 +6380,7 @@ msgid "投稿・固定ページの表示位置"
 msgstr ""
 
 #: lib/page-settings/ads-forms.php:174
-#: lib/page-settings/single-forms.php:64
+#: lib/page-settings/single-forms.php:58
 msgid "タイトル上"
 msgstr ""
 
@@ -6435,7 +6389,7 @@ msgid "タイトル下"
 msgstr ""
 
 #: lib/page-settings/ads-forms.php:188
-#: lib/page-settings/single-forms.php:65
+#: lib/page-settings/single-forms.php:59
 msgid "本文上"
 msgstr ""
 
@@ -6444,7 +6398,7 @@ msgid "本文中"
 msgstr ""
 
 #: lib/page-settings/ads-forms.php:200
-#: lib/page-settings/single-forms.php:336
+#: lib/page-settings/single-forms.php:318
 msgid "本文下"
 msgstr ""
 
@@ -6603,7 +6557,7 @@ msgstr ""
 
 #: lib/page-settings/ads-forms.php:357
 #: lib/page-settings/ads-forms.php:384
-#: lib/page-settings/ads-forms.php:447
+#: lib/page-settings/ads-forms.php:453
 msgid "例：111,222,3333"
 msgstr ""
 
@@ -6612,8 +6566,8 @@ msgid "「PR表記」を非表示にする投稿・固定ページのIDを,（�
 msgstr ""
 
 #: lib/page-settings/ads-forms.php:366
-#: lib/page-settings/index-forms.php:242
-#: lib/page-settings/single-forms.php:358
+#: lib/page-settings/index-forms.php:236
+#: lib/page-settings/single-forms.php:340
 msgid "除外カテゴリー"
 msgstr ""
 
@@ -6622,7 +6576,7 @@ msgid "「PR表記」を非表示にするカテゴリーを選択してくだ�
 msgstr ""
 
 #: lib/page-settings/ads-forms.php:371
-#: lib/page-settings/ads-forms.php:462
+#: lib/page-settings/ads-forms.php:468
 msgid "除外したカテゴリーに属する投稿ページもまとめて非表示になります。"
 msgstr ""
 
@@ -6666,35 +6620,35 @@ msgstr ""
 msgid "LinkSwitch IDの入力"
 msgstr ""
 
-#: lib/page-settings/ads-forms.php:418
-msgid "バリューコマースの「便利ツール」メニューの「LinkSwitch」からIDを取得してください。"
-msgstr ""
-
 #: lib/page-settings/ads-forms.php:419
 msgid "LinkSwitchタグから取得できるIDを入力してください。"
 msgstr ""
 
-#: lib/page-settings/ads-forms.php:433
+#: lib/page-settings/ads-forms.php:422
+msgid "バリューコマースの「便利ツール」メニューの「LinkSwitch」からIDを取得してください。"
+msgstr ""
+
+#: lib/page-settings/ads-forms.php:439
 msgid "広告除外設定"
 msgstr ""
 
-#: lib/page-settings/ads-forms.php:436
+#: lib/page-settings/ads-forms.php:442
 msgid "広告を表示したくないページやカテゴリーの設定です。"
 msgstr ""
 
-#: lib/page-settings/ads-forms.php:443
+#: lib/page-settings/ads-forms.php:449
 msgid "広告除外記事ID"
 msgstr ""
 
-#: lib/page-settings/ads-forms.php:448
+#: lib/page-settings/ads-forms.php:454
 msgid "広告を非表示にする投稿・固定ページのIDを,（カンマ）区切りで指定してください。"
 msgstr ""
 
-#: lib/page-settings/ads-forms.php:456
+#: lib/page-settings/ads-forms.php:462
 msgid "広告除外カテゴリー"
 msgstr ""
 
-#: lib/page-settings/ads-forms.php:462
+#: lib/page-settings/ads-forms.php:468
 msgid "広告を非表示にするカテゴリーを選択してください。"
 msgstr ""
 
@@ -6711,33 +6665,33 @@ msgstr ""
 msgid "ページ全体の表示に関する設定です。"
 msgstr ""
 
-#: lib/page-settings/all-forms.php:36
+#: lib/page-settings/all-forms.php:33
 msgid "サイトキーカラー"
 msgstr ""
 
-#: lib/page-settings/all-forms.php:38
+#: lib/page-settings/all-forms.php:35
 msgid "サイト全体のポイントとなる部分に適用される背景色を指定します。"
 msgstr ""
 
-#: lib/page-settings/all-forms.php:40
+#: lib/page-settings/all-forms.php:37
 msgid "サイトキーテキストカラー"
 msgstr ""
 
-#: lib/page-settings/all-forms.php:41
+#: lib/page-settings/all-forms.php:38
 msgid "サイト全体のポイントとなる部分に適用されるテキスト色を指定します。"
 msgstr ""
 
-#: lib/page-settings/all-forms.php:49
+#: lib/page-settings/all-forms.php:46
 msgid "サイトフォント"
 msgstr ""
 
-#: lib/page-settings/all-forms.php:57
+#: lib/page-settings/all-forms.php:54
 msgid "ヒラギノ角ゴ, メイリオ"
 msgstr ""
 
-#: lib/page-settings/all-forms.php:57
-#: lib/page-settings/index-forms.php:58
-#: lib/page-settings/index-forms.php:90
+#: lib/page-settings/all-forms.php:54
+#: lib/page-settings/index-forms.php:52
+#: lib/page-settings/index-forms.php:84
 #: skins/skin-grayish-topfull/functions.php:245
 #: skins/skin-grayish-topfull/functions.php:273
 #: skins/skin-grayish-topfull/functions.php:741
@@ -6755,345 +6709,345 @@ msgstr ""
 msgid "（デフォルト）"
 msgstr ""
 
-#: lib/page-settings/all-forms.php:58
+#: lib/page-settings/all-forms.php:55
 msgid "メイリオ, ヒラギノ角ゴ"
 msgstr ""
 
-#: lib/page-settings/all-forms.php:59
+#: lib/page-settings/all-forms.php:56
 msgid "游ゴシック体, ヒラギノ角ゴ"
 msgstr ""
 
-#: lib/page-settings/all-forms.php:60
+#: lib/page-settings/all-forms.php:57
 msgid "ＭＳ Ｐゴシック, ヒラギノ角ゴ"
 msgstr ""
 
-#: lib/page-settings/all-forms.php:61
+#: lib/page-settings/all-forms.php:58
 msgid "Noto Sans JP（WEBフォント）"
 msgstr ""
 
-#: lib/page-settings/all-forms.php:62
+#: lib/page-settings/all-forms.php:59
 msgid "Noto Serif JP（WEBフォント）"
 msgstr ""
 
-#: lib/page-settings/all-forms.php:63
+#: lib/page-settings/all-forms.php:60
 msgid "Mplus 1p（WEBフォント）"
 msgstr ""
 
-#: lib/page-settings/all-forms.php:64
+#: lib/page-settings/all-forms.php:61
 msgid "Rounded Mplus 1c（WEBフォント）"
 msgstr ""
 
-#: lib/page-settings/all-forms.php:65
+#: lib/page-settings/all-forms.php:62
 msgid "小杉ゴシック（WEBフォント）"
 msgstr ""
 
-#: lib/page-settings/all-forms.php:66
+#: lib/page-settings/all-forms.php:63
 msgid "小杉丸ゴシック（WEBフォント）"
 msgstr ""
 
-#: lib/page-settings/all-forms.php:69
+#: lib/page-settings/all-forms.php:66
 msgid "さわらびゴシック（WEBフォント）"
 msgstr ""
 
-#: lib/page-settings/all-forms.php:70
+#: lib/page-settings/all-forms.php:67
 msgid "さわらび明朝（WEBフォント）"
 msgstr ""
 
-#: lib/page-settings/all-forms.php:74
+#: lib/page-settings/all-forms.php:71
 msgid "Noto Sans Korean"
 msgstr ""
 
-#: lib/page-settings/all-forms.php:74
-#: lib/page-settings/all-forms.php:75
+#: lib/page-settings/all-forms.php:71
+#: lib/page-settings/all-forms.php:72
 msgid "（韓国語WEBフォント）"
 msgstr ""
 
-#: lib/page-settings/all-forms.php:75
+#: lib/page-settings/all-forms.php:72
 msgid "Pretendard"
 msgstr ""
 
-#: lib/page-settings/all-forms.php:78
+#: lib/page-settings/all-forms.php:75
 msgid "Microsoft JhengHei"
 msgstr ""
 
-#: lib/page-settings/all-forms.php:78
+#: lib/page-settings/all-forms.php:75
 msgid "（繁體中文）"
 msgstr ""
 
-#: lib/page-settings/all-forms.php:79
+#: lib/page-settings/all-forms.php:76
 msgid "Noto Sans TC"
 msgstr ""
 
-#: lib/page-settings/all-forms.php:79
+#: lib/page-settings/all-forms.php:76
 msgid "（繁體中文WEBフォント）"
 msgstr ""
 
-#: lib/page-settings/all-forms.php:81
+#: lib/page-settings/all-forms.php:78
 #: skins/nagi/nagi-customizer.php:440
 msgid "指定なし"
 msgstr ""
 
-#: lib/page-settings/all-forms.php:82
+#: lib/page-settings/all-forms.php:79
 #: skins/nagi/nagi-customizer.php:412
 #: skins/skin-made-in-heaven/lib/panel-visual.php:31
 msgid "フォント"
 msgstr ""
 
-#: lib/page-settings/all-forms.php:83
+#: lib/page-settings/all-forms.php:80
 msgid "サイト全体適用されるフォントを選択します。"
 msgstr ""
 
-#: lib/page-settings/all-forms.php:87
+#: lib/page-settings/all-forms.php:84
 msgid "12px"
 msgstr ""
 
-#: lib/page-settings/all-forms.php:88
+#: lib/page-settings/all-forms.php:85
 msgid "13px"
 msgstr ""
 
-#: lib/page-settings/all-forms.php:89
+#: lib/page-settings/all-forms.php:86
 msgid "14px"
 msgstr ""
 
-#: lib/page-settings/all-forms.php:90
+#: lib/page-settings/all-forms.php:87
 msgid "15px"
 msgstr ""
 
-#: lib/page-settings/all-forms.php:91
+#: lib/page-settings/all-forms.php:88
 msgid "16px"
 msgstr ""
 
-#: lib/page-settings/all-forms.php:92
+#: lib/page-settings/all-forms.php:89
 msgid "17px"
 msgstr ""
 
-#: lib/page-settings/all-forms.php:93
+#: lib/page-settings/all-forms.php:90
 msgid "18px"
 msgstr ""
 
-#: lib/page-settings/all-forms.php:94
+#: lib/page-settings/all-forms.php:91
 msgid "19px"
 msgstr ""
 
-#: lib/page-settings/all-forms.php:95
+#: lib/page-settings/all-forms.php:92
 msgid "20px"
 msgstr ""
 
-#: lib/page-settings/all-forms.php:96
+#: lib/page-settings/all-forms.php:93
 msgid "21px"
 msgstr ""
 
-#: lib/page-settings/all-forms.php:97
+#: lib/page-settings/all-forms.php:94
 msgid "22px"
 msgstr ""
 
-#: lib/page-settings/all-forms.php:99
+#: lib/page-settings/all-forms.php:96
 #: blocks/src/block/button-wrap/edit.js:156
 #: blocks/src/block/button/edit.js:165
 msgid "文字サイズ"
 msgstr ""
 
-#: lib/page-settings/all-forms.php:100
+#: lib/page-settings/all-forms.php:97
 msgid "サイト全体のフォントサイズを変更します。"
 msgstr ""
 
-#: lib/page-settings/all-forms.php:105
+#: lib/page-settings/all-forms.php:102
 msgid "サイト全体の文字色を変更します。"
 msgstr ""
 
-#: lib/page-settings/all-forms.php:105
-#: lib/page-settings/all-forms.php:170
-#: lib/page-settings/all-forms.php:211
-#: lib/page-settings/all-forms.php:225
-#: lib/page-settings/all-forms.php:239
+#: lib/page-settings/all-forms.php:102
+#: lib/page-settings/all-forms.php:167
+#: lib/page-settings/all-forms.php:208
+#: lib/page-settings/all-forms.php:222
+#: lib/page-settings/all-forms.php:236
 msgid "※エディター上の色は変更されません。"
 msgstr ""
 
-#: lib/page-settings/all-forms.php:119
+#: lib/page-settings/all-forms.php:116
 msgid "モバイルサイトフォント"
 msgstr ""
 
-#: lib/page-settings/all-forms.php:124
+#: lib/page-settings/all-forms.php:121
 msgid "モバイル端末でのフォントサイズを変更します（横幅が480px以下の端末）。"
 msgstr ""
 
-#: lib/page-settings/all-forms.php:132
+#: lib/page-settings/all-forms.php:129
 msgid "文字の太さ"
 msgstr ""
 
-#: lib/page-settings/all-forms.php:137
+#: lib/page-settings/all-forms.php:134
 msgid "font-weightで、フォントの太さを指定します。フォントの太さは「100（細い）～900（太い）」で指定できます。ただし、細かく太さを設定できないフォントもありますので実際の太さを確認しながら設定してください。"
 msgstr ""
 
-#: lib/page-settings/all-forms.php:146
+#: lib/page-settings/all-forms.php:143
 msgid "サイトアイコンフォント"
 msgstr ""
 
-#: lib/page-settings/all-forms.php:151
+#: lib/page-settings/all-forms.php:148
 msgid "Font Awesome 4"
 msgstr ""
 
-#: lib/page-settings/all-forms.php:152
+#: lib/page-settings/all-forms.php:149
 msgid "Font Awesome 5"
 msgstr ""
 
-#: lib/page-settings/all-forms.php:155
+#: lib/page-settings/all-forms.php:152
 msgid "サイト全体で使用するアイコンフォントを選択します。"
 msgstr ""
 
-#: lib/page-settings/all-forms.php:164
+#: lib/page-settings/all-forms.php:161
 msgid "サイト背景色"
 msgstr ""
 
-#: lib/page-settings/all-forms.php:170
+#: lib/page-settings/all-forms.php:167
 msgid "サイト全体の背景色を選択します。"
 msgstr ""
 
-#: lib/page-settings/all-forms.php:178
+#: lib/page-settings/all-forms.php:175
 msgid "サイト背景画像"
 msgstr ""
 
-#: lib/page-settings/all-forms.php:183
+#: lib/page-settings/all-forms.php:180
 msgid "サイト全体の背景画像を選択します。より詳細に背景画像を設定するには、当設定を無効にして、「外観→カスタマイズ」の「背景画像」設定から行ってください。"
 msgstr ""
 
-#: lib/page-settings/all-forms.php:191
+#: lib/page-settings/all-forms.php:188
 msgid "サイト幅の均一化"
 msgstr ""
 
-#: lib/page-settings/all-forms.php:195
+#: lib/page-settings/all-forms.php:192
 msgid "サイト幅を揃える"
 msgstr ""
 
-#: lib/page-settings/all-forms.php:196
+#: lib/page-settings/all-forms.php:193
 msgid "サイト全体の幅をコンテンツ幅で統一します。"
 msgstr ""
 
-#: lib/page-settings/all-forms.php:205
+#: lib/page-settings/all-forms.php:202
 msgid "サイトリンク色"
 msgstr ""
 
-#: lib/page-settings/all-forms.php:210
+#: lib/page-settings/all-forms.php:207
 msgid "リンク色"
 msgstr ""
 
-#: lib/page-settings/all-forms.php:211
+#: lib/page-settings/all-forms.php:208
 msgid "サイトで利用されるリンク色を選択します。"
 msgstr ""
 
-#: lib/page-settings/all-forms.php:219
+#: lib/page-settings/all-forms.php:216
 msgid "サイト選択文字色"
 msgstr ""
 
-#: lib/page-settings/all-forms.php:224
+#: lib/page-settings/all-forms.php:221
 msgid "選択文字色"
 msgstr ""
 
-#: lib/page-settings/all-forms.php:225
+#: lib/page-settings/all-forms.php:222
 msgid "サイト内のテキストを選択した際の文字色です。"
 msgstr ""
 
-#: lib/page-settings/all-forms.php:233
+#: lib/page-settings/all-forms.php:230
 msgid "サイト選択背景色"
 msgstr ""
 
-#: lib/page-settings/all-forms.php:238
+#: lib/page-settings/all-forms.php:235
 msgid "選択文字背景色"
 msgstr ""
 
-#: lib/page-settings/all-forms.php:239
+#: lib/page-settings/all-forms.php:236
 msgid "サイト内のテキストを選択した際の背景色です。"
 msgstr ""
 
-#: lib/page-settings/all-forms.php:247
+#: lib/page-settings/all-forms.php:244
 msgid "サイドバーの位置"
 msgstr ""
 
-#: lib/page-settings/all-forms.php:252
+#: lib/page-settings/all-forms.php:249
 msgid "サイドバー右"
 msgstr ""
 
-#: lib/page-settings/all-forms.php:253
+#: lib/page-settings/all-forms.php:250
 msgid "サイドバー左"
 msgstr ""
 
-#: lib/page-settings/all-forms.php:257
+#: lib/page-settings/all-forms.php:254
 msgid "サイドバーの表示位置の設定です。"
 msgstr ""
 
-#: lib/page-settings/all-forms.php:265
+#: lib/page-settings/all-forms.php:262
 msgid "サイドバーの表示状態"
 msgstr ""
 
-#: lib/page-settings/all-forms.php:270
+#: lib/page-settings/all-forms.php:267
 msgid "全てのページで表示する"
 msgstr ""
 
-#: lib/page-settings/all-forms.php:271
+#: lib/page-settings/all-forms.php:268
 msgid "全てのページで非表示にする"
 msgstr ""
 
-#: lib/page-settings/all-forms.php:272
+#: lib/page-settings/all-forms.php:269
 msgid "フロントページで非表示にする"
 msgstr ""
 
-#: lib/page-settings/all-forms.php:273
+#: lib/page-settings/all-forms.php:270
 msgid "インデックスページで非表示にする"
 msgstr ""
 
-#: lib/page-settings/all-forms.php:274
+#: lib/page-settings/all-forms.php:271
 msgid "固定ページで非表示にする"
 msgstr ""
 
-#: lib/page-settings/all-forms.php:275
+#: lib/page-settings/all-forms.php:272
 msgid "投稿ページで非表示にする"
 msgstr ""
 
-#: lib/page-settings/all-forms.php:276
+#: lib/page-settings/all-forms.php:273
 msgid "404ページで非表示にする"
 msgstr ""
 
-#: lib/page-settings/all-forms.php:280
+#: lib/page-settings/all-forms.php:277
 msgid "サイドバーを表示するページの設定です。"
 msgstr ""
 
-#: lib/page-settings/all-forms.php:288
+#: lib/page-settings/all-forms.php:285
 msgid "ファビコン"
 msgstr ""
 
-#: lib/page-settings/all-forms.php:291
+#: lib/page-settings/all-forms.php:288
 msgid "ファビコン（サイトアイコン）設定は、管理画面から「外観 → カスタマイズ → サイト基本情報」にある「サイトアイコン」設定から行ってください。設定する画像は512×512 pxのPNG画像を推奨します。"
 msgstr ""
 
-#: lib/page-settings/all-forms.php:299
+#: lib/page-settings/all-forms.php:296
 msgid "サイトアイコン"
 msgstr ""
 
-#: lib/page-settings/all-forms.php:305
+#: lib/page-settings/all-forms.php:302
 msgid "サイトアイコンはサイトのアプリとブラウザーのアイコンとして使用されます。アイコンは正方形で、幅・高さともに 512 ピクセル以上である必要があります。"
 msgstr ""
 
-#: lib/page-settings/all-forms.php:313
+#: lib/page-settings/all-forms.php:310
 msgid "サムネイル表示"
 msgstr ""
 
-#: lib/page-settings/all-forms.php:317
+#: lib/page-settings/all-forms.php:314
 msgid "サイト全体のサムネイルを表示する"
 msgstr ""
 
-#: lib/page-settings/all-forms.php:318
+#: lib/page-settings/all-forms.php:315
 msgid "サイト内のサムネイル画像の表示を切り替えます。文章メインのサイト用設定です。※ブログカードは何かしら画像が取得できるので表示します。"
 msgstr ""
 
-#: lib/page-settings/all-forms.php:327
+#: lib/page-settings/all-forms.php:324
 msgid "日付フォーマット"
 msgstr ""
 
-#: lib/page-settings/all-forms.php:332
+#: lib/page-settings/all-forms.php:329
 msgid "テーマが使用する日付のフォーマット形式を入力してください（初期値：Y.m.d）。"
 msgstr ""
 
-#: lib/page-settings/all-forms.php:334
+#: lib/page-settings/all-forms.php:331
 msgid "<a href=\"https://ja.wordpress.org/support/article/formatting-date-and-time/\">日付と時刻の書式の解説</a>"
 msgstr ""
 
@@ -7131,7 +7085,7 @@ msgid "Google検索結果に表示されるAMP用のロゴ画像を設定しま�
 msgstr ""
 
 #: lib/page-settings/amp-forms.php:49
-#: lib/page-settings/image-forms.php:124
+#: lib/page-settings/image-forms.php:118
 msgid "画像の拡大効果"
 msgstr ""
 
@@ -7144,7 +7098,7 @@ msgid "AMPギャラリー（複数画像ギャラリー表示対応）"
 msgstr ""
 
 #: lib/page-settings/amp-forms.php:59
-#: lib/page-settings/image-forms.php:136
+#: lib/page-settings/image-forms.php:130
 msgid "本文内のリンク画像をクリックしたときの拡大効果の設定です。"
 msgstr ""
 
@@ -7886,109 +7840,109 @@ msgstr ""
 msgid "ヘッダー下でアピールしたい内容を入力します。"
 msgstr ""
 
-#: lib/page-settings/appeal-forms.php:23
-#: lib/page-settings/recommended-forms.php:24
+#: lib/page-settings/appeal-forms.php:22
+#: lib/page-settings/recommended-forms.php:23
 msgid "デモの表示は実際の表示と多少変わる可能性があります。"
 msgstr ""
 
-#: lib/page-settings/appeal-forms.php:33
+#: lib/page-settings/appeal-forms.php:32
 msgid "アピールエリアの表示"
 msgstr ""
 
-#: lib/page-settings/appeal-forms.php:39
-#: lib/page-settings/carousel-forms.php:39
-#: lib/page-settings/recommended-forms.php:40
+#: lib/page-settings/appeal-forms.php:38
+#: lib/page-settings/carousel-forms.php:40
+#: lib/page-settings/recommended-forms.php:39
 msgid "全ページで表示する"
 msgstr ""
 
-#: lib/page-settings/appeal-forms.php:40
-#: lib/page-settings/carousel-forms.php:40
-#: lib/page-settings/recommended-forms.php:41
+#: lib/page-settings/appeal-forms.php:39
+#: lib/page-settings/carousel-forms.php:41
+#: lib/page-settings/recommended-forms.php:40
 msgid "フロントページのみで表示する"
 msgstr ""
 
-#: lib/page-settings/appeal-forms.php:41
-#: lib/page-settings/carousel-forms.php:41
-#: lib/page-settings/recommended-forms.php:42
+#: lib/page-settings/appeal-forms.php:40
+#: lib/page-settings/carousel-forms.php:42
+#: lib/page-settings/recommended-forms.php:41
 msgid "投稿・固定ページ以外で表示する"
 msgstr ""
 
-#: lib/page-settings/appeal-forms.php:42
-#: lib/page-settings/carousel-forms.php:42
-#: lib/page-settings/recommended-forms.php:43
+#: lib/page-settings/appeal-forms.php:41
+#: lib/page-settings/carousel-forms.php:43
+#: lib/page-settings/recommended-forms.php:42
 msgid "投稿・固定ページのみで表示する"
 msgstr ""
 
-#: lib/page-settings/appeal-forms.php:43
-#: lib/page-settings/carousel-forms.php:43
-#: lib/page-settings/recommended-forms.php:44
+#: lib/page-settings/appeal-forms.php:42
+#: lib/page-settings/carousel-forms.php:44
+#: lib/page-settings/recommended-forms.php:43
 msgid "投稿ページのみで表示する"
 msgstr ""
 
-#: lib/page-settings/appeal-forms.php:44
-#: lib/page-settings/carousel-forms.php:44
-#: lib/page-settings/recommended-forms.php:45
+#: lib/page-settings/appeal-forms.php:43
+#: lib/page-settings/carousel-forms.php:45
+#: lib/page-settings/recommended-forms.php:44
 msgid "固定ページのみで表示する"
 msgstr ""
 
-#: lib/page-settings/appeal-forms.php:47
+#: lib/page-settings/appeal-forms.php:46
 msgid "アピールエリアを表示するページを設定します。"
 msgstr ""
 
-#: lib/page-settings/appeal-forms.php:55
-#: lib/page-settings/header-forms.php:86
+#: lib/page-settings/appeal-forms.php:54
+#: lib/page-settings/header-forms.php:78
 msgid "高さ"
 msgstr ""
 
-#: lib/page-settings/appeal-forms.php:60
+#: lib/page-settings/appeal-forms.php:59
 msgid "アピールエリアの最低限の高さをpx数で指定します。モバイル環境では高さは無効になります。（最小：200px、最大：800px）"
 msgstr ""
 
-#: lib/page-settings/appeal-forms.php:68
+#: lib/page-settings/appeal-forms.php:67
 msgid "エリア画像"
 msgstr ""
 
-#: lib/page-settings/appeal-forms.php:73
+#: lib/page-settings/appeal-forms.php:72
 msgid "アピールエリアの背景に表示する画像を設定します。"
 msgstr ""
 
-#: lib/page-settings/appeal-forms.php:76
+#: lib/page-settings/appeal-forms.php:75
 msgid "アピールエリアの背景画像を固定する"
 msgstr ""
 
-#: lib/page-settings/appeal-forms.php:77
+#: lib/page-settings/appeal-forms.php:76
 msgid "アピールエリアに設定した背景画像を固定します。上下にスクロールしたときに背景画像が移動しなくなります。"
 msgstr ""
 
-#: lib/page-settings/appeal-forms.php:85
+#: lib/page-settings/appeal-forms.php:84
 msgid "エリア背景色"
 msgstr ""
 
-#: lib/page-settings/appeal-forms.php:91
+#: lib/page-settings/appeal-forms.php:90
 msgid "アピールエリアの背景色を設定してください。背景画像を設定すると隠れるエリアとなります。ただ、画像読み込み中に表示される部分でもあります。"
 msgstr ""
 
-#: lib/page-settings/appeal-forms.php:99
+#: lib/page-settings/appeal-forms.php:98
 msgid "テキストエリア表示"
 msgstr ""
 
-#: lib/page-settings/appeal-forms.php:103
+#: lib/page-settings/appeal-forms.php:102
 msgid "テキストメッセージエリアを表示する"
 msgstr ""
 
-#: lib/page-settings/appeal-forms.php:104
+#: lib/page-settings/appeal-forms.php:103
 msgid "この設定を無効にすると「タイトル」や「メッセージ」、「ボタン」は表示されず背景画像のみが表示されます。"
 msgstr ""
 
-#: lib/page-settings/appeal-forms.php:116
+#: lib/page-settings/appeal-forms.php:115
 msgid "アピールエリアタイトル"
 msgstr ""
 
-#: lib/page-settings/appeal-forms.php:117
+#: lib/page-settings/appeal-forms.php:116
 msgid "アピールエリアのタイトルを入力してください。入力しない場合は表示されません。"
 msgstr ""
 
-#: lib/page-settings/appeal-forms.php:125
+#: lib/page-settings/appeal-forms.php:124
 #: lib/widgets/cta-box.php:149
 #: lib/widgets/fb-like-balloon.php:76
 #: lib/widgets/fb-like-box.php:106
@@ -7996,67 +7950,67 @@ msgstr ""
 msgid "メッセージ"
 msgstr ""
 
-#: lib/page-settings/appeal-forms.php:129
+#: lib/page-settings/appeal-forms.php:128
 msgid "訪問者にアピールしたい内容を入力してください。"
 msgstr ""
 
-#: lib/page-settings/appeal-forms.php:130
+#: lib/page-settings/appeal-forms.php:129
 msgid "アピールエリアに表示するメッセージを入力してください。HTMLの入力も可能です。"
 msgstr ""
 
-#: lib/page-settings/appeal-forms.php:138
+#: lib/page-settings/appeal-forms.php:137
 msgid "ボタンメッセージ"
 msgstr ""
 
-#: lib/page-settings/appeal-forms.php:142
+#: lib/page-settings/appeal-forms.php:141
 msgid "例：詳細はこちら"
 msgstr ""
 
-#: lib/page-settings/appeal-forms.php:143
+#: lib/page-settings/appeal-forms.php:142
 msgid "ボタンに表示する文字を入力してください。"
 msgstr ""
 
-#: lib/page-settings/appeal-forms.php:151
+#: lib/page-settings/appeal-forms.php:150
 msgid "ボタンリンク先"
 msgstr ""
 
-#: lib/page-settings/appeal-forms.php:155
+#: lib/page-settings/appeal-forms.php:154
 msgid "https://xxxxxxxx.com/xxxxx/"
 msgstr ""
 
-#: lib/page-settings/appeal-forms.php:156
+#: lib/page-settings/appeal-forms.php:155
 msgid "ボタンのリンク先となるURLを入力してください。"
 msgstr ""
 
-#: lib/page-settings/appeal-forms.php:164
+#: lib/page-settings/appeal-forms.php:163
 msgid "ボタンリンクの開き方"
 msgstr ""
 
-#: lib/page-settings/appeal-forms.php:169
+#: lib/page-settings/appeal-forms.php:168
 #: lib/page-settings/content-forms.php:76
 #: lib/page-settings/content-forms.php:199
 msgid "同じタブで開く（_self）"
 msgstr ""
 
-#: lib/page-settings/appeal-forms.php:170
+#: lib/page-settings/appeal-forms.php:169
 #: lib/page-settings/content-forms.php:75
 #: lib/page-settings/content-forms.php:198
 msgid "新しいタブで開く（_blank）"
 msgstr ""
 
-#: lib/page-settings/appeal-forms.php:173
+#: lib/page-settings/appeal-forms.php:172
 msgid "アピールエリアボタンのリンクの開き方を設定します。"
 msgstr ""
 
-#: lib/page-settings/appeal-forms.php:181
-#: lib/page-settings/appeal-forms.php:186
-#: lib/page-settings/buttons-forms.php:78
+#: lib/page-settings/appeal-forms.php:180
+#: lib/page-settings/appeal-forms.php:185
+#: lib/page-settings/buttons-forms.php:72
 #: lib/widgets/cta-box.php:171
 #: blocks/src/block/cta/edit.js:185
 msgid "ボタン色"
 msgstr ""
 
-#: lib/page-settings/appeal-forms.php:187
+#: lib/page-settings/appeal-forms.php:186
 msgid "ボタン全体の色を選択してください。文字は白色となるので濃いめの色を設定することをおすすめします。"
 msgstr ""
 
@@ -8092,92 +8046,92 @@ msgstr ""
 msgid "URLやURLリンクをブログカード形式で表示するための設定です。内部ブログカードは、投稿・固定ページを表示するためのものです。"
 msgstr ""
 
-#: lib/page-settings/blogcard-in-forms.php:39
-#: lib/page-settings/title-forms.php:142
+#: lib/page-settings/blogcard-in-forms.php:34
+#: lib/page-settings/title-forms.php:131
 msgid "ランダムで投稿を取得しています。"
 msgstr ""
 
-#: lib/page-settings/blogcard-in-forms.php:50
-#: lib/page-settings/blogcard-out-forms.php:47
+#: lib/page-settings/blogcard-in-forms.php:44
+#: lib/page-settings/blogcard-out-forms.php:53
 msgid "ブログカード表示"
 msgstr ""
 
-#: lib/page-settings/blogcard-in-forms.php:54
-#: lib/page-settings/blogcard-out-forms.php:51
+#: lib/page-settings/blogcard-in-forms.php:48
+#: lib/page-settings/blogcard-out-forms.php:57
 msgid "ブログカード表示を有効にする"
 msgstr ""
 
-#: lib/page-settings/blogcard-in-forms.php:55
+#: lib/page-settings/blogcard-in-forms.php:49
 msgid "本文中のURLやURLリンクをブログカード表示します。"
 msgstr ""
 
-#: lib/page-settings/blogcard-in-forms.php:59
-#: lib/page-settings/blogcard-out-forms.php:56
+#: lib/page-settings/blogcard-in-forms.php:53
+#: lib/page-settings/blogcard-out-forms.php:62
 msgid "コメント欄のブログカード表示を有効にする"
 msgstr ""
 
-#: lib/page-settings/blogcard-in-forms.php:60
-#: lib/page-settings/blogcard-out-forms.php:57
+#: lib/page-settings/blogcard-in-forms.php:54
+#: lib/page-settings/blogcard-out-forms.php:63
 msgid "コメント内に書き込まれた独立したURLをブログカード化します。"
 msgstr ""
 
-#: lib/page-settings/blogcard-in-forms.php:69
-#: lib/page-settings/blogcard-out-forms.php:66
+#: lib/page-settings/blogcard-in-forms.php:63
+#: lib/page-settings/blogcard-out-forms.php:72
 msgid "サイト情報"
 msgstr ""
 
-#: lib/page-settings/blogcard-in-forms.php:74
-#: lib/page-settings/blogcard-out-forms.php:71
+#: lib/page-settings/blogcard-in-forms.php:68
+#: lib/page-settings/blogcard-out-forms.php:77
 msgid "ドメイン"
 msgstr ""
 
-#: lib/page-settings/blogcard-in-forms.php:75
-#: lib/page-settings/blogcard-out-forms.php:72
-#: lib/page-settings/title-forms.php:48
-#: lib/page-settings/title-forms.php:49
-#: lib/page-settings/title-forms.php:157
-#: lib/page-settings/title-forms.php:158
-#: lib/page-settings/title-forms.php:259
-#: lib/page-settings/title-forms.php:260
+#: lib/page-settings/blogcard-in-forms.php:69
+#: lib/page-settings/blogcard-out-forms.php:78
+#: lib/page-settings/title-forms.php:42
+#: lib/page-settings/title-forms.php:43
+#: lib/page-settings/title-forms.php:145
+#: lib/page-settings/title-forms.php:146
+#: lib/page-settings/title-forms.php:241
+#: lib/page-settings/title-forms.php:242
 msgid "サイト名"
 msgstr ""
 
-#: lib/page-settings/blogcard-in-forms.php:78
-#: lib/page-settings/blogcard-out-forms.php:75
+#: lib/page-settings/blogcard-in-forms.php:72
+#: lib/page-settings/blogcard-out-forms.php:81
 msgid "サイト情報の表記方法を選択してください。"
 msgstr ""
 
-#: lib/page-settings/blogcard-in-forms.php:86
-#: lib/page-settings/blogcard-out-forms.php:83
+#: lib/page-settings/blogcard-in-forms.php:80
+#: lib/page-settings/blogcard-out-forms.php:89
 msgid "サムネイルスタイル"
 msgstr ""
 
-#: lib/page-settings/blogcard-in-forms.php:95
-#: lib/page-settings/blogcard-out-forms.php:92
+#: lib/page-settings/blogcard-in-forms.php:89
+#: lib/page-settings/blogcard-out-forms.php:98
 msgid "サムネイルの表示位置を選択してください。"
 msgstr ""
 
-#: lib/page-settings/blogcard-in-forms.php:103
+#: lib/page-settings/blogcard-in-forms.php:97
 msgid "日付表示"
 msgstr ""
 
-#: lib/page-settings/blogcard-in-forms.php:109
+#: lib/page-settings/blogcard-in-forms.php:103
 #: skins/silk/functions.php:932
 msgid "投稿日"
 msgstr ""
 
-#: lib/page-settings/blogcard-in-forms.php:110
+#: lib/page-settings/blogcard-in-forms.php:104
 #: skins/silk/functions.php:928
 #: skins/skin-made-in-heaven/lib/hook-wp.php:75
 msgid "更新日"
 msgstr ""
 
-#: lib/page-settings/blogcard-in-forms.php:113
+#: lib/page-settings/blogcard-in-forms.php:107
 msgid "ブログカードに表示する日付を設定します。更新日設定時、更新日がない場合は投稿日が表示されます。"
 msgstr ""
 
-#: lib/page-settings/blogcard-in-forms.php:122
-#: lib/page-settings/blogcard-out-forms.php:101
+#: lib/page-settings/blogcard-in-forms.php:116
+#: lib/page-settings/blogcard-out-forms.php:107
 #: lib/page-settings/notice-forms.php:75
 #: blocks/src/block/button/edit.js:108
 #: blocks/src/old/button-1/block.js:100
@@ -8185,8 +8139,9 @@ msgstr ""
 msgid "リンクの開き方"
 msgstr ""
 
-#: lib/page-settings/blogcard-in-forms.php:127
-#: lib/page-settings/blogcard-out-forms.php:106
+#: lib/page-settings/blogcard-in-forms.php:121
+#: lib/page-settings/blogcard-out-forms.php:112
+#: lib/settings-preview.php:116
 #: blocks/src/block-extension/group-link.js:101
 #: blocks/src/block/button/edit.js:118
 #: blocks/src/old/button-1/block.js:110
@@ -8194,7 +8149,7 @@ msgstr ""
 msgid "新しいタブで開く"
 msgstr ""
 
-#: lib/page-settings/blogcard-in-forms.php:128
+#: lib/page-settings/blogcard-in-forms.php:122
 msgid "ブログカードクリック時に新規タブを開きます。「内部リンク」が設定されている場合は、そちらが優先されます。"
 msgstr ""
 
@@ -8206,39 +8161,39 @@ msgstr ""
 msgid "外部のURLやURLリンクをブログカード形式で表示するための設定です。"
 msgstr ""
 
-#: lib/page-settings/blogcard-out-forms.php:36
+#: lib/page-settings/blogcard-out-forms.php:26
 msgid "外部リンクのブログカードです。"
 msgstr ""
 
-#: lib/page-settings/blogcard-out-forms.php:52
+#: lib/page-settings/blogcard-out-forms.php:58
 msgid "本文中にある外部サイトのURLやURLリンクをブログカード表示します。"
 msgstr ""
 
-#: lib/page-settings/blogcard-out-forms.php:57
+#: lib/page-settings/blogcard-out-forms.php:63
 msgid "コメント内の外部リンクブログカードの場合rel=\"nofollow\"が入ります。"
 msgstr ""
 
-#: lib/page-settings/blogcard-out-forms.php:107
+#: lib/page-settings/blogcard-out-forms.php:113
 msgid "ブログカードクリック時に新規タブを開きます。「外部リンク」が設定されている場合は、そちらが優先されます。"
 msgstr ""
 
-#: lib/page-settings/blogcard-out-forms.php:116
+#: lib/page-settings/blogcard-out-forms.php:122
 msgid "キャッシュの保存期間"
 msgstr ""
 
-#: lib/page-settings/blogcard-out-forms.php:121
+#: lib/page-settings/blogcard-out-forms.php:127
 msgid "ブログカードキャッシュのリフレッシュ間隔を設定します。1～3650日の間隔を選べます。"
 msgstr ""
 
-#: lib/page-settings/blogcard-out-forms.php:129
+#: lib/page-settings/blogcard-out-forms.php:135
 msgid "キャッシュの更新"
 msgstr ""
 
-#: lib/page-settings/blogcard-out-forms.php:133
+#: lib/page-settings/blogcard-out-forms.php:139
 msgid "キャッシュ更新モードを有効にする"
 msgstr ""
 
-#: lib/page-settings/blogcard-out-forms.php:134
+#: lib/page-settings/blogcard-out-forms.php:140
 msgid "キャッシュ更新モードを有効にした状態でページを開くと、ページ上の外部ブログカードキャッシュを新たに取得します。"
 msgstr ""
 
@@ -8250,49 +8205,49 @@ msgstr ""
 msgid "ページトップにスクロール移動するボタンの設定です。"
 msgstr ""
 
-#: lib/page-settings/buttons-forms.php:31
+#: lib/page-settings/buttons-forms.php:26
 msgid "デモは動作しません。"
 msgstr ""
 
-#: lib/page-settings/buttons-forms.php:39
+#: lib/page-settings/buttons-forms.php:33
 msgid "トップへ戻るボタンの表示"
 msgstr ""
 
-#: lib/page-settings/buttons-forms.php:43
+#: lib/page-settings/buttons-forms.php:37
 msgid "トップへ戻るボタンを表示する"
 msgstr ""
 
-#: lib/page-settings/buttons-forms.php:44
+#: lib/page-settings/buttons-forms.php:38
 msgid "トップへスクロール移動するボタンを表示するかどうか。"
 msgstr ""
 
-#: lib/page-settings/buttons-forms.php:52
+#: lib/page-settings/buttons-forms.php:46
 msgid "ボタンのアイコンフォント"
 msgstr ""
 
-#: lib/page-settings/buttons-forms.php:69
+#: lib/page-settings/buttons-forms.php:63
 #: lib/page-settings/content-forms.php:165
 #: lib/page-settings/content-forms.php:285
 msgid "アイコンフォント"
 msgstr ""
 
-#: lib/page-settings/buttons-forms.php:70
+#: lib/page-settings/buttons-forms.php:64
 msgid "トップへ戻るボタンを示すアイコンフォントを選択します。"
 msgstr ""
 
-#: lib/page-settings/buttons-forms.php:84
+#: lib/page-settings/buttons-forms.php:78
 msgid "ボタンの背景色を設定します。"
 msgstr ""
 
-#: lib/page-settings/buttons-forms.php:87
+#: lib/page-settings/buttons-forms.php:81
 msgid "ボタンの文字色を設定します。"
 msgstr ""
 
-#: lib/page-settings/buttons-forms.php:95
+#: lib/page-settings/buttons-forms.php:89
 msgid "ボタン画像"
 msgstr ""
 
-#: lib/page-settings/buttons-forms.php:100
+#: lib/page-settings/buttons-forms.php:94
 msgid "トップへ戻るボタンのアイコンフォント代わりに表示する画像を選択します。こちらに画像を設定するとアイコンフォントボタンは表示されません。"
 msgstr ""
 
@@ -8308,162 +8263,162 @@ msgstr ""
 msgid "設定が反映されない場合はリロードしてみてください。"
 msgstr ""
 
-#: lib/page-settings/carousel-forms.php:33
+#: lib/page-settings/carousel-forms.php:34
 msgid "カルーセルの表示"
 msgstr ""
 
-#: lib/page-settings/carousel-forms.php:47
+#: lib/page-settings/carousel-forms.php:48
 msgid "カルーセルを表示するページを設定します。"
 msgstr ""
 
-#: lib/page-settings/carousel-forms.php:49
-#: lib/page-settings/index-forms.php:220
-#: lib/page-settings/single-forms.php:249
+#: lib/page-settings/carousel-forms.php:50
+#: lib/page-settings/index-forms.php:214
+#: lib/page-settings/single-forms.php:237
 msgid "スマートフォンで表示する（480px以下）"
 msgstr ""
 
-#: lib/page-settings/carousel-forms.php:58
+#: lib/page-settings/carousel-forms.php:59
 msgid "表示内容"
 msgstr ""
 
-#: lib/page-settings/carousel-forms.php:63
+#: lib/page-settings/carousel-forms.php:64
 msgid "人気記事、カテゴリー、タグの順に優先され、いずれか一つが表示されます。"
 msgstr ""
 
-#: lib/page-settings/carousel-forms.php:68
+#: lib/page-settings/carousel-forms.php:69
 #: lib/widgets/popular-entries.php:201
 #: skins/skin-made-in-heaven/lib/hook-wp.php:1001
 msgid "本日"
 msgstr ""
 
-#: lib/page-settings/carousel-forms.php:69
+#: lib/page-settings/carousel-forms.php:70
 #: lib/widgets/popular-entries.php:202
 msgid "7日間"
 msgstr ""
 
-#: lib/page-settings/carousel-forms.php:70
+#: lib/page-settings/carousel-forms.php:71
 #: lib/widgets/popular-entries.php:203
 msgid "30日間"
 msgstr ""
 
-#: lib/page-settings/carousel-forms.php:71
+#: lib/page-settings/carousel-forms.php:72
 #: lib/widgets/popular-entries.php:204
 msgid "1年間"
 msgstr ""
 
-#: lib/page-settings/carousel-forms.php:75
+#: lib/page-settings/carousel-forms.php:76
 msgid "で集計した人気記事を含める"
 msgstr ""
 
-#: lib/page-settings/carousel-forms.php:76
+#: lib/page-settings/carousel-forms.php:77
 msgid "人気記事を選択すると、人気記事のみが優先して表示されます。"
 msgstr ""
 
-#: lib/page-settings/carousel-forms.php:78
-#: lib/page-settings/single-forms.php:129
-#: lib/page-settings/single-forms.php:350
-#: lib/page-settings/sns-follow-forms.php:103
-#: lib/page-settings/sns-share-forms-bottom.php:107
-#: lib/page-settings/sns-share-forms-top.php:94
+#: lib/page-settings/carousel-forms.php:79
+#: lib/page-settings/single-forms.php:117
+#: lib/page-settings/single-forms.php:332
+#: lib/page-settings/sns-follow-forms.php:97
+#: lib/page-settings/sns-share-forms-bottom.php:101
+#: lib/page-settings/sns-share-forms-top.php:88
 #: lib/shortcodes.php:534
 #: lib/widgets/display-widgets.php:156
 #: lib/widgets/related-entries.php:194
 msgid "カテゴリー"
 msgstr ""
 
-#: lib/page-settings/carousel-forms.php:80
+#: lib/page-settings/carousel-forms.php:81
 msgid "カテゴリーを選択すると、カテゴリーに関連付けられた記事のみが表示されます。"
 msgstr ""
 
-#: lib/page-settings/carousel-forms.php:80
+#: lib/page-settings/carousel-forms.php:81
 msgid "（※カテゴリー関連記事を表示させたい場合は、人気記事を選択しないでください）"
 msgstr ""
 
-#: lib/page-settings/carousel-forms.php:82
+#: lib/page-settings/carousel-forms.php:83
 #: lib/page-settings/editor-forms.php:83
-#: lib/page-settings/single-forms.php:130
-#: lib/page-settings/sns-follow-forms.php:106
-#: lib/page-settings/sns-share-forms-bottom.php:110
-#: lib/page-settings/sns-share-forms-top.php:97
+#: lib/page-settings/single-forms.php:118
+#: lib/page-settings/sns-follow-forms.php:100
+#: lib/page-settings/sns-share-forms-bottom.php:104
+#: lib/page-settings/sns-share-forms-top.php:91
 #: lib/tinymce/html-tags.php:48
 #: lib/widgets/display-widgets.php:173
 #: blocks/src/block/new-list/edit.js:117
 msgid "タグ"
 msgstr ""
 
-#: lib/page-settings/carousel-forms.php:84
+#: lib/page-settings/carousel-forms.php:85
 msgid "タグを選択すると、タグに関連付けられた記事のみが表示されます。"
 msgstr ""
 
-#: lib/page-settings/carousel-forms.php:84
+#: lib/page-settings/carousel-forms.php:85
 msgid "（※タグ関連記事を表示させたい場合は、人気記事・カテゴリーを選択しないでください）"
 msgstr ""
 
-#: lib/page-settings/carousel-forms.php:92
+#: lib/page-settings/carousel-forms.php:93
 msgid "カルーセルの並び替え"
 msgstr ""
 
-#: lib/page-settings/carousel-forms.php:97
-#: lib/page-settings/index-forms.php:131
+#: lib/page-settings/carousel-forms.php:98
+#: lib/page-settings/index-forms.php:125
 msgid "ランダム"
 msgstr ""
 
-#: lib/page-settings/carousel-forms.php:98
-#: lib/page-settings/index-forms.php:129
+#: lib/page-settings/carousel-forms.php:99
+#: lib/page-settings/index-forms.php:123
 msgid "投稿日（降順）"
 msgstr ""
 
-#: lib/page-settings/carousel-forms.php:99
-#: lib/page-settings/index-forms.php:130
+#: lib/page-settings/carousel-forms.php:100
+#: lib/page-settings/index-forms.php:124
 msgid "更新日（降順）"
 msgstr ""
 
-#: lib/page-settings/carousel-forms.php:102
+#: lib/page-settings/carousel-forms.php:103
 msgid "カルーセルを表示する順番を変更します。"
 msgstr ""
 
-#: lib/page-settings/carousel-forms.php:111
+#: lib/page-settings/carousel-forms.php:112
 msgid "最大表示数"
 msgstr ""
 
-#: lib/page-settings/carousel-forms.php:117
+#: lib/page-settings/carousel-forms.php:118
 msgid "カルーセルに表示するアイテムの最大表示数を設定します。（デフォルト：18、最小：12、最大：120）"
 msgstr ""
 
-#: lib/page-settings/carousel-forms.php:125
-#: lib/page-settings/index-forms.php:172
-#: lib/page-settings/single-forms.php:214
+#: lib/page-settings/carousel-forms.php:126
+#: lib/page-settings/index-forms.php:166
+#: lib/page-settings/single-forms.php:202
 msgid "枠線の表示"
 msgstr ""
 
-#: lib/page-settings/carousel-forms.php:129
-#: lib/page-settings/index-forms.php:176
-#: lib/page-settings/single-forms.php:218
+#: lib/page-settings/carousel-forms.php:130
+#: lib/page-settings/index-forms.php:170
+#: lib/page-settings/single-forms.php:206
 msgid "カードの枠線を表示する"
 msgstr ""
 
-#: lib/page-settings/carousel-forms.php:130
+#: lib/page-settings/carousel-forms.php:131
 msgid "カルーセルのカードの枠となる罫線を表示するか。"
 msgstr ""
 
-#: lib/page-settings/carousel-forms.php:138
+#: lib/page-settings/carousel-forms.php:139
 #: skins/skin-made-in-heaven/lib/panel-option.php:39
 msgid "オートプレイ"
 msgstr ""
 
-#: lib/page-settings/carousel-forms.php:142
+#: lib/page-settings/carousel-forms.php:143
 msgid "オートプレイを実行する"
 msgstr ""
 
-#: lib/page-settings/carousel-forms.php:143
+#: lib/page-settings/carousel-forms.php:144
 msgid "カルーセルが自動的に送られます。"
 msgstr ""
 
-#: lib/page-settings/carousel-forms.php:151
+#: lib/page-settings/carousel-forms.php:152
 msgid "オートプレイインターバル"
 msgstr ""
 
-#: lib/page-settings/carousel-forms.php:160
+#: lib/page-settings/carousel-forms.php:161
 msgid "カルーセルの自動送り間隔です。オートプレイが有効な時のみ設定した秒数ごとに入れ替わります。"
 msgstr ""
 
@@ -8475,79 +8430,79 @@ msgstr ""
 msgid "ソースコードのハイライト表示の設定です。ハイライト表示には、<a href=\"https://highlightjs.org/\" target=\"_blank\" rel=\"noopener\">highlight.js</a>を利用しています。"
 msgstr ""
 
-#: lib/page-settings/code-forms.php:48
+#: lib/page-settings/code-forms.php:42
 msgid "ハイライト表示"
 msgstr ""
 
-#: lib/page-settings/code-forms.php:52
+#: lib/page-settings/code-forms.php:46
 msgid "ソースコードをハイライト表示する"
 msgstr ""
 
-#: lib/page-settings/code-forms.php:53
+#: lib/page-settings/code-forms.php:47
 msgid "本文中に表示されているpreタグ中のソースコードをハイライト表示します。"
 msgstr ""
 
-#: lib/page-settings/code-forms.php:58
+#: lib/page-settings/code-forms.php:52
 msgid "行番号を表示する"
 msgstr ""
 
-#: lib/page-settings/code-forms.php:59
+#: lib/page-settings/code-forms.php:53
 msgid "ソースコード左側に行番号を表示します。"
 msgstr ""
 
-#: lib/page-settings/code-forms.php:68
+#: lib/page-settings/code-forms.php:62
 msgid "ライブラリ"
 msgstr ""
 
-#: lib/page-settings/code-forms.php:73
+#: lib/page-settings/code-forms.php:67
 msgid "軽量版（よく利用されている言語のみ）"
 msgstr ""
 
-#: lib/page-settings/code-forms.php:74
+#: lib/page-settings/code-forms.php:68
 msgid "全て（対応している言語全て）"
 msgstr ""
 
-#: lib/page-settings/code-forms.php:77
+#: lib/page-settings/code-forms.php:71
 msgid "ソースコードの対応言語を増やすには「全て」を選択してください。"
 msgstr ""
 
-#: lib/page-settings/code-forms.php:85
+#: lib/page-settings/code-forms.php:79
 msgid "ハイライトスタイル"
 msgstr ""
 
-#: lib/page-settings/code-forms.php:91
+#: lib/page-settings/code-forms.php:85
 msgid "ソースコードのハイライトテーマです。スタイルについては、<a href=\"https://highlightjs.org/static/demo/\" target=\"_blank\" rel=\"noopener\">highlight.js demo</a>を参照してください。"
 msgstr ""
 
-#: lib/page-settings/code-forms.php:99
+#: lib/page-settings/code-forms.php:93
 msgid "ハイライト表示するCSSセレクタ"
 msgstr ""
 
-#: lib/page-settings/code-forms.php:104
+#: lib/page-settings/code-forms.php:98
 msgid "ソースコードをハイライトするCSSセレクターを細かく設定できます。よくわからない場合は変更しないでください。"
 msgstr ""
 
-#: lib/page-settings/code-forms.php:118
+#: lib/page-settings/code-forms.php:112
 msgid "数式設定"
 msgstr ""
 
-#: lib/page-settings/code-forms.php:121
+#: lib/page-settings/code-forms.php:115
 msgid "MathJaxというスクリプトを利用して、LaTeXで記述された数式をウェブブラウザで表示することが出来るようになります。"
 msgstr ""
 
-#: lib/page-settings/code-forms.php:129
+#: lib/page-settings/code-forms.php:123
 msgid "数式"
 msgstr ""
 
-#: lib/page-settings/code-forms.php:133
+#: lib/page-settings/code-forms.php:127
 msgid "数式表示を有効にする"
 msgstr ""
 
-#: lib/page-settings/code-forms.php:134
+#: lib/page-settings/code-forms.php:128
 msgid "LaTeXで記述された数式表現を有効にします。"
 msgstr ""
 
-#: lib/page-settings/code-forms.php:135
+#: lib/page-settings/code-forms.php:129
 #, php-format
 msgid "利用する場合は、投稿本文のどこでも良いのでに%sと入力してください。投稿・固定ページのみで利用できます。"
 msgstr ""
@@ -8560,40 +8515,40 @@ msgstr ""
 msgid "メインカラムの幅、余白幅、枠線の設定です。"
 msgstr ""
 
-#: lib/page-settings/column-forms.php:37
+#: lib/page-settings/column-forms.php:29
 msgid "コンテンツ幅"
 msgstr ""
 
-#: lib/page-settings/column-forms.php:42
+#: lib/page-settings/column-forms.php:34
 msgid "メインカラムのコンテンツ部分の幅を設定します。（最小：600px、最大：1600px）"
 msgstr ""
 
-#: lib/page-settings/column-forms.php:42
+#: lib/page-settings/column-forms.php:34
 msgid "※カラム幅を変更した場合はサムネイルを再生成することで最適化されます。"
 msgstr ""
 
-#: lib/page-settings/column-forms.php:50
+#: lib/page-settings/column-forms.php:42
 msgid "コンテンツ余白幅"
 msgstr ""
 
-#: lib/page-settings/column-forms.php:55
+#: lib/page-settings/column-forms.php:47
 msgid "メインカラムコンテンツ両サイドの余白幅を設定します。（最小：10px、最大：80px）"
 msgstr ""
 
-#: lib/page-settings/column-forms.php:63
+#: lib/page-settings/column-forms.php:55
 msgid "コンテンツ枠線幅"
 msgstr ""
 
-#: lib/page-settings/column-forms.php:68
+#: lib/page-settings/column-forms.php:60
 msgid "メインカラムのボーダー幅を設定します。（最小：0px、最大：10px）"
 msgstr ""
 
-#: lib/page-settings/column-forms.php:76
+#: lib/page-settings/column-forms.php:68
 msgid "コンテンツ枠線色"
 msgstr ""
 
-#: lib/page-settings/column-forms.php:80
-#: lib/page-settings/column-forms.php:150
+#: lib/page-settings/column-forms.php:72
+#: lib/page-settings/column-forms.php:142
 #: blocks/src/block-universal/caption-box/edit.js:141
 #: blocks/src/block-universal/label-box/edit.js:142
 #: blocks/src/block-universal/tab-caption-box/edit.js:142
@@ -8610,69 +8565,69 @@ msgstr ""
 msgid "ボーダー色"
 msgstr ""
 
-#: lib/page-settings/column-forms.php:81
+#: lib/page-settings/column-forms.php:73
 msgid "メインカラムのボーダー色を設定します。未入力でデフォルトの透過色になります。"
 msgstr ""
 
-#: lib/page-settings/column-forms.php:96
+#: lib/page-settings/column-forms.php:88
 msgid "サイドバー設定"
 msgstr ""
 
-#: lib/page-settings/column-forms.php:99
+#: lib/page-settings/column-forms.php:91
 msgid "サイドバーの幅、余白幅、枠線の設定です。"
 msgstr ""
 
-#: lib/page-settings/column-forms.php:107
+#: lib/page-settings/column-forms.php:99
 msgid "サイドバー幅"
 msgstr ""
 
-#: lib/page-settings/column-forms.php:112
+#: lib/page-settings/column-forms.php:104
 msgid "サイドバーコンテンツ部分の幅を設定します。（最小：200px、最大：500px）"
 msgstr ""
 
-#: lib/page-settings/column-forms.php:120
+#: lib/page-settings/column-forms.php:112
 msgid "サイドバー余白幅"
 msgstr ""
 
-#: lib/page-settings/column-forms.php:125
+#: lib/page-settings/column-forms.php:117
 msgid "サイドバーコンテンツ両サイドの余白幅を設定します。（最小：5px、最大：40px）"
 msgstr ""
 
-#: lib/page-settings/column-forms.php:133
+#: lib/page-settings/column-forms.php:125
 msgid "サイドバー枠線幅"
 msgstr ""
 
-#: lib/page-settings/column-forms.php:138
+#: lib/page-settings/column-forms.php:130
 msgid "サイドバーのボーダー幅を設定します。（最小：0px、最大：10px）"
 msgstr ""
 
-#: lib/page-settings/column-forms.php:146
+#: lib/page-settings/column-forms.php:138
 msgid "サイドバー枠線色"
 msgstr ""
 
-#: lib/page-settings/column-forms.php:151
+#: lib/page-settings/column-forms.php:143
 msgid "サイドバーのボーダー色を設定します。未入力でデフォルトの透過色になります。"
 msgstr ""
 
-#: lib/page-settings/column-forms.php:165
+#: lib/page-settings/column-forms.php:157
 msgid "カラム間余白設定"
 msgstr ""
 
-#: lib/page-settings/column-forms.php:168
+#: lib/page-settings/column-forms.php:160
 msgid "メインカラムとサイドバーの間隔設定です。"
 msgstr ""
 
-#: lib/page-settings/column-forms.php:176
+#: lib/page-settings/column-forms.php:168
 msgid "カラム間の幅"
 msgstr ""
 
-#: lib/page-settings/column-forms.php:181
+#: lib/page-settings/column-forms.php:173
 msgid "メインカラムとサイドバーの間の幅を設定します。（最小：0px、最大：60px）"
 msgstr ""
 
 #: lib/page-settings/comment-forms.php:13
 #: lib/page-settings/page-forms.php:13
-#: lib/page-settings/single-forms.php:386
+#: lib/page-settings/single-forms.php:368
 msgid "コメント設定"
 msgstr ""
 
@@ -8681,7 +8636,7 @@ msgid "コメント一覧や入力欄のみタグに関する設定です。"
 msgstr ""
 
 #: lib/page-settings/comment-forms.php:30
-#: lib/page-settings/single-forms.php:293
+#: lib/page-settings/single-forms.php:276
 msgid "デモはランダム表示です。"
 msgstr ""
 
@@ -8995,20 +8950,20 @@ msgid "投稿関連情報"
 msgstr ""
 
 #: lib/page-settings/content-forms.php:353
-#: lib/page-settings/index-forms.php:223
-#: lib/page-settings/single-forms.php:252
+#: lib/page-settings/index-forms.php:217
+#: lib/page-settings/single-forms.php:240
 msgid "投稿日を表示する"
 msgstr ""
 
 #: lib/page-settings/content-forms.php:355
-#: lib/page-settings/index-forms.php:226
-#: lib/page-settings/single-forms.php:255
+#: lib/page-settings/index-forms.php:220
+#: lib/page-settings/single-forms.php:243
 msgid "更新日を表示する"
 msgstr ""
 
 #: lib/page-settings/content-forms.php:357
-#: lib/page-settings/index-forms.php:229
-#: lib/page-settings/single-forms.php:258
+#: lib/page-settings/index-forms.php:223
+#: lib/page-settings/single-forms.php:246
 msgid "投稿者名を表示する"
 msgstr ""
 
@@ -9332,92 +9287,92 @@ msgstr ""
 msgid "フッターやクレジット表示設定です。"
 msgstr ""
 
-#: lib/page-settings/footer-forms.php:30
+#: lib/page-settings/footer-forms.php:31
 msgid "フッター色"
 msgstr ""
 
-#: lib/page-settings/footer-forms.php:35
+#: lib/page-settings/footer-forms.php:36
 msgid "フッター背景色"
 msgstr ""
 
-#: lib/page-settings/footer-forms.php:37
+#: lib/page-settings/footer-forms.php:38
 msgid "サイト下部（フッター部分）の背景色を指定します。"
 msgstr ""
 
-#: lib/page-settings/footer-forms.php:39
+#: lib/page-settings/footer-forms.php:40
 msgid "フッター文字色"
 msgstr ""
 
-#: lib/page-settings/footer-forms.php:40
+#: lib/page-settings/footer-forms.php:41
 msgid "サイト下部（フッター部分）のテキスト色を指定します。"
 msgstr ""
 
-#: lib/page-settings/footer-forms.php:48
+#: lib/page-settings/footer-forms.php:49
 msgid "フッター表示タイプ"
 msgstr ""
 
-#: lib/page-settings/footer-forms.php:54
+#: lib/page-settings/footer-forms.php:55
 msgid "ロゴ＆メニュー＆クレジット"
 msgstr ""
 
-#: lib/page-settings/footer-forms.php:55
+#: lib/page-settings/footer-forms.php:56
 msgid "メニュー＆クレジット（左右）"
 msgstr ""
 
-#: lib/page-settings/footer-forms.php:56
+#: lib/page-settings/footer-forms.php:57
 msgid "メニュー＆クレジット（中央揃え）"
 msgstr ""
 
-#: lib/page-settings/footer-forms.php:67
+#: lib/page-settings/footer-forms.php:68
 msgid "フッターロゴ"
 msgstr ""
 
-#: lib/page-settings/footer-forms.php:72
+#: lib/page-settings/footer-forms.php:73
 msgid "フッター部分に表示されるロゴ画像です。未入力だとヘッダーロゴが出力されます。"
 msgstr ""
 
-#: lib/page-settings/footer-forms.php:80
+#: lib/page-settings/footer-forms.php:81
 msgid "クレジット表記"
 msgstr ""
 
-#: lib/page-settings/footer-forms.php:84
+#: lib/page-settings/footer-forms.php:85
 msgid "サイト開設年："
 msgstr ""
 
-#: lib/page-settings/footer-forms.php:88
+#: lib/page-settings/footer-forms.php:89
 msgid "著作権者表記："
 msgstr ""
 
-#: lib/page-settings/footer-forms.php:90
+#: lib/page-settings/footer-forms.php:91
 msgid "※無記入だとサイト名"
 msgstr ""
 
-#: lib/page-settings/footer-forms.php:98
+#: lib/page-settings/footer-forms.php:99
 msgid "独自表記"
 msgstr ""
 
-#: lib/page-settings/footer-forms.php:102
+#: lib/page-settings/footer-forms.php:103
 msgid "上記設定で「独自表記」と入力した場合"
 msgstr ""
 
-#: lib/page-settings/footer-forms.php:104
+#: lib/page-settings/footer-forms.php:105
 msgid "クレジット表記を入力してください。タグ入力も可能です。"
 msgstr ""
 
-#: lib/page-settings/footer-forms.php:114
+#: lib/page-settings/footer-forms.php:115
 msgid "フッターメニュー幅"
 msgstr ""
 
-#: lib/page-settings/footer-forms.php:119
+#: lib/page-settings/footer-forms.php:120
 msgid "フッターのメニュー幅をpx数で指定します。未記入でデフォルト幅になります。"
 msgstr ""
 
-#: lib/page-settings/footer-forms.php:121
+#: lib/page-settings/footer-forms.php:122
 #: lib/page-settings/navi-forms.php:39
 msgid "メニュー幅をテキストに合わせる"
 msgstr ""
 
-#: lib/page-settings/footer-forms.php:122
+#: lib/page-settings/footer-forms.php:123
 #: lib/page-settings/navi-forms.php:40
 msgid "メニュー幅を均一にせずにテキスト幅で設定します。"
 msgstr ""
@@ -9430,201 +9385,201 @@ msgstr ""
 msgid "ヘッダーの表示設定を行います。"
 msgstr ""
 
-#: lib/page-settings/header-forms.php:36
+#: lib/page-settings/header-forms.php:28
 msgid "ヘッダーレイアウト"
 msgstr ""
 
-#: lib/page-settings/header-forms.php:41
+#: lib/page-settings/header-forms.php:33
 msgid "センターロゴ（デフォルト）"
 msgstr ""
 
-#: lib/page-settings/header-forms.php:42
+#: lib/page-settings/header-forms.php:34
 msgid "センターロゴ（トップメニュー）"
 msgstr ""
 
-#: lib/page-settings/header-forms.php:43
+#: lib/page-settings/header-forms.php:35
 msgid "センターロゴ（スリムメニュー）"
 msgstr ""
 
-#: lib/page-settings/header-forms.php:44
+#: lib/page-settings/header-forms.php:36
 msgid "センターロゴ（スリムトップメニュー）"
 msgstr ""
 
-#: lib/page-settings/header-forms.php:45
-#: lib/page-settings/mobile-buttons-forms.php:44
+#: lib/page-settings/header-forms.php:37
+#: lib/page-settings/mobile-buttons-forms.php:42
 msgid "トップメニュー"
 msgstr ""
 
-#: lib/page-settings/header-forms.php:46
+#: lib/page-settings/header-forms.php:38
 msgid "トップメニュー（右寄せ）"
 msgstr ""
 
-#: lib/page-settings/header-forms.php:47
+#: lib/page-settings/header-forms.php:39
 msgid "トップメニュー小"
 msgstr ""
 
-#: lib/page-settings/header-forms.php:48
+#: lib/page-settings/header-forms.php:40
 msgid "トップメニュー小（右寄せ）"
 msgstr ""
 
-#: lib/page-settings/header-forms.php:51
+#: lib/page-settings/header-forms.php:43
 msgid "ヘッダーの表示形式を選択します。"
 msgstr ""
 
-#: lib/page-settings/header-forms.php:59
+#: lib/page-settings/header-forms.php:51
 msgid "ヘッダーの固定"
 msgstr ""
 
-#: lib/page-settings/header-forms.php:63
+#: lib/page-settings/header-forms.php:55
 msgid "ヘッダーを固定する"
 msgstr ""
 
-#: lib/page-settings/header-forms.php:64
+#: lib/page-settings/header-forms.php:56
 msgid "ページをスクロールしても、ヘッダーが追従してきます。こちらはパソコン環境のみの動作になります。IEでは動作しません。"
 msgstr ""
 
-#: lib/page-settings/header-forms.php:72
+#: lib/page-settings/header-forms.php:64
 msgid "ヘッダー固定・モバイルロゴ"
 msgstr ""
 
-#: lib/page-settings/header-forms.php:77
+#: lib/page-settings/header-forms.php:69
 msgid "ヘッダー固定、モバイル時でのヘッダー部分に表示する画像を設定します。jpg、jpeg、png形式の画像推奨です。"
 msgstr ""
 
-#: lib/page-settings/header-forms.php:91
+#: lib/page-settings/header-forms.php:83
 msgid "ヘッダーの高さをpx数で指定します。モバイル環境ではモバイル用設定のものが利用されます。未入力でデフォルトになります。（最小：0px、最大：800px）"
 msgstr ""
 
-#: lib/page-settings/header-forms.php:91
+#: lib/page-settings/header-forms.php:83
 msgid "※「ヘッダーレイアウト」が「センターロゴ」の時のみに適用されます。"
 msgstr ""
 
-#: lib/page-settings/header-forms.php:99
+#: lib/page-settings/header-forms.php:91
 msgid "高さ（モバイル）"
 msgstr ""
 
-#: lib/page-settings/header-forms.php:104
+#: lib/page-settings/header-forms.php:96
 msgid "モバイルでのヘッダーの高さをpx数で指定します。834px以下のタブレット以下の幅の狭い端末用です。未入力でデフォルトになります。（最小：0px、最大：600px）"
 msgstr ""
 
-#: lib/page-settings/header-forms.php:111
+#: lib/page-settings/header-forms.php:103
 #: skins/skin-made-in-heaven/lib/panel-visual.php:28
 msgid "ヘッダーロゴ"
 msgstr ""
 
-#: lib/page-settings/header-forms.php:116
+#: lib/page-settings/header-forms.php:108
 msgid "ヘッダー部分に表示する画像を設定します。jpg、jpeg、png形式の画像推奨です。"
 msgstr ""
 
-#: lib/page-settings/header-forms.php:124
+#: lib/page-settings/header-forms.php:116
 msgid "ヘッダーロゴサイズ"
 msgstr ""
 
-#: lib/page-settings/header-forms.php:128
+#: lib/page-settings/header-forms.php:120
 msgid "幅："
 msgstr ""
 
-#: lib/page-settings/header-forms.php:130
+#: lib/page-settings/header-forms.php:122
 msgid " × "
 msgstr ""
 
-#: lib/page-settings/header-forms.php:131
+#: lib/page-settings/header-forms.php:123
 msgid "高さ："
 msgstr ""
 
-#: lib/page-settings/header-forms.php:133
+#: lib/page-settings/header-forms.php:125
 msgid "ロゴの縦横幅を指定します。ロゴのRetina対応などに。サイズ設定が不要の場合は空欄にしてください。「ヘッダーレイアウト」が「センターロゴ」でないと、ロゴサイズの変更までは行われません。"
 msgstr ""
 
-#: lib/page-settings/header-forms.php:140
+#: lib/page-settings/header-forms.php:132
 msgid "キャッチフレーズの配置"
 msgstr ""
 
-#: lib/page-settings/header-forms.php:146
+#: lib/page-settings/header-forms.php:138
 msgid "ヘッダートップ（デフォルト）"
 msgstr ""
 
-#: lib/page-settings/header-forms.php:147
+#: lib/page-settings/header-forms.php:139
 msgid "ヘッダーボトム"
 msgstr ""
 
-#: lib/page-settings/header-forms.php:150
+#: lib/page-settings/header-forms.php:142
 msgid "キャッチフレーズの表示位置を設定します。※「ヘッダーレイアウト」が「センターロゴ」の場合。"
 msgstr ""
 
-#: lib/page-settings/header-forms.php:158
+#: lib/page-settings/header-forms.php:150
 msgid "ヘッダー背景画像"
 msgstr ""
 
-#: lib/page-settings/header-forms.php:163
+#: lib/page-settings/header-forms.php:155
 msgid "ヘッダー背景として表示する画像を設定します。"
 msgstr ""
 
-#: lib/page-settings/header-forms.php:166
+#: lib/page-settings/header-forms.php:158
 msgid "ヘッダー背景画像を固定する"
 msgstr ""
 
-#: lib/page-settings/header-forms.php:167
+#: lib/page-settings/header-forms.php:159
 msgid "PC画面でヘッダー背景に設定した画像を固定します。上下にスクロールしたときに背景画像が移動しなくなります。"
 msgstr ""
 
-#: lib/page-settings/header-forms.php:170
+#: lib/page-settings/header-forms.php:162
 msgid "背景画像を全て表示する"
 msgstr ""
 
-#: lib/page-settings/header-forms.php:171
+#: lib/page-settings/header-forms.php:163
 msgid "ヘッダーのサイズを「ヘッダー背景画像」に設定した画像の縦横比サイズに合わせて表示させます。"
 msgstr ""
 
-#: lib/page-settings/header-forms.php:171
+#: lib/page-settings/header-forms.php:163
 msgid "これにより背景画像が隠れることなく表示されます。"
 msgstr ""
 
-#: lib/page-settings/header-forms.php:171
+#: lib/page-settings/header-forms.php:163
 msgid "「ヘッダーレイアウト」設定が「センターロゴ」時のみ。"
 msgstr ""
 
-#: lib/page-settings/header-forms.php:171
+#: lib/page-settings/header-forms.php:163
 msgid "ヘッダー設定にある「高さ」や「高さ（モバイル）」の値は無効になります。"
 msgstr ""
 
-#: lib/page-settings/header-forms.php:179
+#: lib/page-settings/header-forms.php:171
 msgid "ヘッダー全体色"
 msgstr ""
 
-#: lib/page-settings/header-forms.php:186
+#: lib/page-settings/header-forms.php:178
 msgid "ヘッダー全体背景色"
 msgstr ""
 
-#: lib/page-settings/header-forms.php:187
+#: lib/page-settings/header-forms.php:179
 msgid "ロゴ部分やグローバルナビ全てを含めた背景色を選択します。"
 msgstr ""
 
-#: lib/page-settings/header-forms.php:189
+#: lib/page-settings/header-forms.php:181
 msgid "ヘッダー全体文字色"
 msgstr ""
 
-#: lib/page-settings/header-forms.php:190
+#: lib/page-settings/header-forms.php:182
 msgid "ロゴ部分やグローバルナビ全てを含めたテキスト色を選択します。"
 msgstr ""
 
-#: lib/page-settings/header-forms.php:198
+#: lib/page-settings/header-forms.php:190
 msgid "ヘッダー色（ロゴ部）"
 msgstr ""
 
-#: lib/page-settings/header-forms.php:204
+#: lib/page-settings/header-forms.php:196
 msgid "ロゴエリア背景色"
 msgstr ""
 
-#: lib/page-settings/header-forms.php:205
+#: lib/page-settings/header-forms.php:197
 msgid "グローバルナビ上のヘッダー背景色を選択します。"
 msgstr ""
 
-#: lib/page-settings/header-forms.php:207
+#: lib/page-settings/header-forms.php:199
 msgid "ロゴ文字色"
 msgstr ""
 
-#: lib/page-settings/header-forms.php:208
+#: lib/page-settings/header-forms.php:200
 msgid "グローバルナビ上のヘッダーテキスト色を選択します。"
 msgstr ""
 
@@ -9636,220 +9591,220 @@ msgstr ""
 msgid "投稿・固定・カテゴリー・タグページの本文部分に関する画像の設定です。"
 msgstr ""
 
-#: lib/page-settings/image-forms.php:36
-#: lib/page-settings/image-forms.php:39
+#: lib/page-settings/image-forms.php:31
+#: lib/page-settings/image-forms.php:34
 msgid "デモ画像"
 msgstr ""
 
-#: lib/page-settings/image-forms.php:62
+#: lib/page-settings/image-forms.php:56
 msgid "アイキャッチの表示"
 msgstr ""
 
-#: lib/page-settings/image-forms.php:66
+#: lib/page-settings/image-forms.php:60
 msgid "本文上にアイキャッチを表示する"
 msgstr ""
 
-#: lib/page-settings/image-forms.php:67
+#: lib/page-settings/image-forms.php:61
 msgid "本文エリアトップトップにアイキャッチを表示します。"
 msgstr ""
 
-#: lib/page-settings/image-forms.php:71
+#: lib/page-settings/image-forms.php:65
 msgid "アイキャッチラベルを表示する"
 msgstr ""
 
-#: lib/page-settings/image-forms.php:72
+#: lib/page-settings/image-forms.php:66
 msgid "本文エリアトップのアイキャッチに表示されるカテゴリーラベルの表示切り替えです。"
 msgstr ""
 
-#: lib/page-settings/image-forms.php:72
+#: lib/page-settings/image-forms.php:66
 msgid "（※投稿・固定・カテゴリーページのみ）"
 msgstr ""
 
-#: lib/page-settings/image-forms.php:74
+#: lib/page-settings/image-forms.php:68
 msgid "アイキャッチを中央寄せする"
 msgstr ""
 
-#: lib/page-settings/image-forms.php:75
+#: lib/page-settings/image-forms.php:69
 msgid "本文エリアトップに表示されるアイキャッチをカラムの中央に表示します。"
 msgstr ""
 
-#: lib/page-settings/image-forms.php:77
+#: lib/page-settings/image-forms.php:71
 msgid "アイキャッチをカラム幅に引き伸ばす"
 msgstr ""
 
-#: lib/page-settings/image-forms.php:78
+#: lib/page-settings/image-forms.php:72
 msgid "アイキャッチ画像に小さな画像を使っていても、強制的にカラム幅に拡大して表示します。"
 msgstr ""
 
-#: lib/page-settings/image-forms.php:80
+#: lib/page-settings/image-forms.php:74
 msgid "アイキャッチにキャプションがある場合は表示する"
 msgstr ""
 
-#: lib/page-settings/image-forms.php:81
+#: lib/page-settings/image-forms.php:75
 msgid "アイキャッチ画像にキャプションが設定してある場合、表示するかどうか。"
 msgstr ""
 
-#: lib/page-settings/image-forms.php:90
+#: lib/page-settings/image-forms.php:84
 msgid "アイキャッチの自動設定"
 msgstr ""
 
-#: lib/page-settings/image-forms.php:95
+#: lib/page-settings/image-forms.php:89
 msgid "アイキャッチ自動設定を有効にする"
 msgstr ""
 
-#: lib/page-settings/image-forms.php:95
+#: lib/page-settings/image-forms.php:89
 msgid "（※投稿・固定ページのみ）"
 msgstr ""
 
-#: lib/page-settings/image-forms.php:96
+#: lib/page-settings/image-forms.php:90
 msgid "記事を保存したり公開したりするときに、本文中に最初に出てくる画像をアイキャッチにします。"
 msgstr ""
 
-#: lib/page-settings/image-forms.php:96
+#: lib/page-settings/image-forms.php:90
 msgid "パターン内にある画像は取得されません。"
 msgstr ""
 
-#: lib/page-settings/image-forms.php:96
+#: lib/page-settings/image-forms.php:90
 msgid "※プレビューには反映されません。"
 msgstr ""
 
-#: lib/page-settings/image-forms.php:104
+#: lib/page-settings/image-forms.php:98
 msgid "画像の囲み効果"
 msgstr ""
 
-#: lib/page-settings/image-forms.php:110
+#: lib/page-settings/image-forms.php:104
 msgid "ボーダー（薄い枠線）"
 msgstr ""
 
-#: lib/page-settings/image-forms.php:111
+#: lib/page-settings/image-forms.php:105
 msgid "ボーダー（薄い太線）"
 msgstr ""
 
-#: lib/page-settings/image-forms.php:112
+#: lib/page-settings/image-forms.php:106
 msgid "シャドー（薄い影）"
 msgstr ""
 
-#: lib/page-settings/image-forms.php:113
+#: lib/page-settings/image-forms.php:107
 msgid "シャドー（ペーパー）"
 msgstr ""
 
-#: lib/page-settings/image-forms.php:116
+#: lib/page-settings/image-forms.php:110
 msgid "本文内の画像の枠線の設定です。有効にすると白系の画像でも画像と認識しやすくなります。"
 msgstr ""
 
-#: lib/page-settings/image-forms.php:130
+#: lib/page-settings/image-forms.php:124
 msgid "Spotlight（軽量・高機能ギャラリー）"
 msgstr ""
 
-#: lib/page-settings/image-forms.php:131
+#: lib/page-settings/image-forms.php:125
 msgid "baguetteBox（軽量・スマートフォン向け）"
 msgstr ""
 
-#: lib/page-settings/image-forms.php:132
+#: lib/page-settings/image-forms.php:126
 msgid "Lity（軽量・1枚ずつ表示）"
 msgstr ""
 
-#: lib/page-settings/image-forms.php:133
+#: lib/page-settings/image-forms.php:127
 msgid "Lightbox"
 msgstr ""
 
-#: lib/page-settings/image-forms.php:150
+#: lib/page-settings/image-forms.php:144
 msgid "全体画像設定"
 msgstr ""
 
-#: lib/page-settings/image-forms.php:153
+#: lib/page-settings/image-forms.php:147
 msgid "全てのページで共通して利用する画像の設定です。"
 msgstr ""
 
-#: lib/page-settings/image-forms.php:160
+#: lib/page-settings/image-forms.php:154
 msgid "サムネイル画像"
 msgstr ""
 
-#: lib/page-settings/image-forms.php:165
+#: lib/page-settings/image-forms.php:159
 msgid "テレビ（地デジ）やYouTubeと同じ比率。"
 msgstr ""
 
-#: lib/page-settings/image-forms.php:166
+#: lib/page-settings/image-forms.php:160
 msgid "9:16, 1:1.777..（地デジ・YouTube比）デフォルト"
 msgstr ""
 
-#: lib/page-settings/image-forms.php:166
+#: lib/page-settings/image-forms.php:160
 msgid "【推奨】"
 msgstr ""
 
-#: lib/page-settings/image-forms.php:168
+#: lib/page-settings/image-forms.php:162
 msgid "人間が最も美しいと感じる比率とされています。"
 msgstr ""
 
-#: lib/page-settings/image-forms.php:169
+#: lib/page-settings/image-forms.php:163
 msgid "約5:8, 1:1.618..（黄金比）"
 msgstr ""
 
-#: lib/page-settings/image-forms.php:171
+#: lib/page-settings/image-forms.php:165
 msgid "一眼レフのアスペクト比。ハガキの縦横比に近いです。"
 msgstr ""
 
-#: lib/page-settings/image-forms.php:172
+#: lib/page-settings/image-forms.php:166
 msgid "2:3, 1:1.5（一眼レフ比）"
 msgstr ""
 
-#: lib/page-settings/image-forms.php:174
+#: lib/page-settings/image-forms.php:168
 msgid "日本の木造建築に古くから使われている比率。大和比とも呼ばれています。"
 msgstr ""
 
-#: lib/page-settings/image-forms.php:175
+#: lib/page-settings/image-forms.php:169
 msgid "約5:7, 1:1.414..（白銀比）"
 msgstr ""
 
-#: lib/page-settings/image-forms.php:177
+#: lib/page-settings/image-forms.php:171
 msgid "アナログテレビやデジタルカメラ、PowerPointのスライドと同じ比率。"
 msgstr ""
 
-#: lib/page-settings/image-forms.php:178
+#: lib/page-settings/image-forms.php:172
 msgid "3:4, 1:1.333..（アナログテレビ・デジカメ比）"
 msgstr ""
 
-#: lib/page-settings/image-forms.php:180
+#: lib/page-settings/image-forms.php:174
 msgid "単なる正方形。"
 msgstr ""
 
-#: lib/page-settings/image-forms.php:181
+#: lib/page-settings/image-forms.php:175
 msgid "1:1（正方形）"
 msgstr ""
 
-#: lib/page-settings/image-forms.php:184
+#: lib/page-settings/image-forms.php:178
 msgid "インデックス等で使われるサムネイル画像の縦横比率を変更します。※「インデックスカードタイプ」の「大きなカード」と「タイルカード」には適用されません。"
 msgstr ""
 
-#: lib/page-settings/image-forms.php:194
+#: lib/page-settings/image-forms.php:188
 msgid "Retinaディスプレイ"
 msgstr ""
 
-#: lib/page-settings/image-forms.php:198
+#: lib/page-settings/image-forms.php:192
 msgid "サムネイルをRetinaディスプレイ対応にする"
 msgstr ""
 
-#: lib/page-settings/image-forms.php:199
+#: lib/page-settings/image-forms.php:193
 msgid "サムネイルをRetinaディスプレイ対応端末で見ても綺麗に表示されるようにします。※「インデックスカードタイプ」の「大きなカード」には適用されません。"
 msgstr ""
 
-#: lib/page-settings/image-forms.php:209
+#: lib/page-settings/image-forms.php:203
 msgid "これらの設定で変更される画像部分はこちら。"
 msgstr ""
 
-#: lib/page-settings/image-forms.php:211
+#: lib/page-settings/image-forms.php:205
 msgid "インデックス、アーカイブ、検索結果ページのエントリーカードのサムネイル。"
 msgstr ""
 
-#: lib/page-settings/image-forms.php:211
+#: lib/page-settings/image-forms.php:205
 msgid "インデックスカード"
 msgstr ""
 
-#: lib/page-settings/image-forms.php:212
+#: lib/page-settings/image-forms.php:206
 msgid "新着記事ウィジェットのサムネイル。"
 msgstr ""
 
-#: lib/page-settings/image-forms.php:212
+#: lib/page-settings/image-forms.php:206
 #: lib/widgets/new-entries.php:19
 #: lib/widgets/new-entries.php:130
 #: lib/widgets/new-entries.php:143
@@ -9862,56 +9817,56 @@ msgstr ""
 msgid "新着記事"
 msgstr ""
 
-#: lib/page-settings/image-forms.php:213
+#: lib/page-settings/image-forms.php:207
 msgid "人気記事ウィジェットのサムネイル。"
 msgstr ""
 
-#: lib/page-settings/image-forms.php:214
+#: lib/page-settings/image-forms.php:208
 msgid "関連記事のエントリーカードのサムネイル。"
 msgstr ""
 
-#: lib/page-settings/image-forms.php:215
+#: lib/page-settings/image-forms.php:209
 msgid "カルーセルカードのサムネイル。"
 msgstr ""
 
-#: lib/page-settings/image-forms.php:215
+#: lib/page-settings/image-forms.php:209
 #: lib/page-settings/settings-tabs.php:36
 msgid "カルーセル"
 msgstr ""
 
-#: lib/page-settings/image-forms.php:216
+#: lib/page-settings/image-forms.php:210
 msgid "ページ送りナビのサムネイル。※デフォルトのみ）"
 msgstr ""
 
-#: lib/page-settings/image-forms.php:216
+#: lib/page-settings/image-forms.php:210
 msgid "ページ送りナビ"
 msgstr ""
 
-#: lib/page-settings/image-forms.php:217
+#: lib/page-settings/image-forms.php:211
 msgid "内部ブログカード、外部ブログカードのサムネイル。"
 msgstr ""
 
-#: lib/page-settings/image-forms.php:218
+#: lib/page-settings/image-forms.php:212
 msgid "エディターの「タイトルからアイキャッチを生成する」で生成したアイキャッチ。"
 msgstr ""
 
-#: lib/page-settings/image-forms.php:218
+#: lib/page-settings/image-forms.php:212
 msgid "タイトルから生成したアイキャッチ"
 msgstr ""
 
-#: lib/page-settings/image-forms.php:226
+#: lib/page-settings/image-forms.php:220
 msgid "NO IMAGE設定"
 msgstr ""
 
-#: lib/page-settings/image-forms.php:229
+#: lib/page-settings/image-forms.php:223
 msgid "アイキャッチの存在しない投稿のサムネイル画像設定です。"
 msgstr ""
 
-#: lib/page-settings/image-forms.php:237
+#: lib/page-settings/image-forms.php:231
 msgid "NO IMAGE画像"
 msgstr ""
 
-#: lib/page-settings/image-forms.php:242
+#: lib/page-settings/image-forms.php:236
 msgid "アイキャッチが存在しない投稿・固定ページのサムネイルに利用される画像ファイルを指定してください。"
 msgstr ""
 
@@ -9923,32 +9878,32 @@ msgstr ""
 msgid "リスト表示の設定です。"
 msgstr ""
 
-#: lib/page-settings/index-forms.php:43
+#: lib/page-settings/index-forms.php:38
 msgid "※タイル表示はうまくプレビューできないかも。今のところ原因不明。"
 msgstr ""
 
-#: lib/page-settings/index-forms.php:52
+#: lib/page-settings/index-forms.php:46
 #: skins/skin-made-in-heaven/lib/panel-main.php:45
 msgid "フロントページタイプ"
 msgstr ""
 
-#: lib/page-settings/index-forms.php:56
+#: lib/page-settings/index-forms.php:50
 msgid "表示形式"
 msgstr ""
 
-#: lib/page-settings/index-forms.php:58
+#: lib/page-settings/index-forms.php:52
 #: skins/skin-made-in-heaven/lib/panel-main.php:38
 msgid "一覧"
 msgstr ""
 
-#: lib/page-settings/index-forms.php:59
+#: lib/page-settings/index-forms.php:53
 #: skins/skin-made-in-heaven/lib/panel-main.php:39
 msgid "タブ一覧"
 msgstr ""
 
-#: lib/page-settings/index-forms.php:60
-#: lib/page-settings/index-forms.php:61
-#: lib/page-settings/index-forms.php:62
+#: lib/page-settings/index-forms.php:54
+#: lib/page-settings/index-forms.php:55
+#: lib/page-settings/index-forms.php:56
 #: skins/skin-made-in-heaven/lib/function.php:402
 #: skins/skin-made-in-heaven/lib/panel-main.php:40
 #: skins/skin-made-in-heaven/lib/panel-main.php:41
@@ -9956,244 +9911,244 @@ msgstr ""
 msgid "カテゴリーごと"
 msgstr ""
 
-#: lib/page-settings/index-forms.php:61
+#: lib/page-settings/index-forms.php:55
 #: skins/skin-made-in-heaven/lib/panel-main.php:41
 msgid "（2カラム）"
 msgstr ""
 
-#: lib/page-settings/index-forms.php:62
+#: lib/page-settings/index-forms.php:56
 #: skins/skin-made-in-heaven/lib/panel-main.php:42
 msgid "（3カラム）"
 msgstr ""
 
-#: lib/page-settings/index-forms.php:62
+#: lib/page-settings/index-forms.php:56
 msgid "※サイドバーを表示しないレイアウト向け。"
 msgstr ""
 
-#: lib/page-settings/index-forms.php:62
+#: lib/page-settings/index-forms.php:56
 msgid "表示数は3の倍数推奨。"
 msgstr ""
 
-#: lib/page-settings/index-forms.php:65
+#: lib/page-settings/index-forms.php:59
 msgid "フロントページの表示形式を選択します。"
 msgstr ""
 
-#: lib/page-settings/index-forms.php:68
+#: lib/page-settings/index-forms.php:62
 #: lib/widgets/info-list.php:161
 msgid "表示カテゴリー"
 msgstr ""
 
-#: lib/page-settings/index-forms.php:70
+#: lib/page-settings/index-forms.php:64
 msgid "通常の記事インデックスの他に、カテゴリーの記事をタブ化して表示します。"
 msgstr ""
 
-#: lib/page-settings/index-forms.php:70
+#: lib/page-settings/index-forms.php:64
 msgid "「タブ一覧」の際は、3つまで有効。4つ目以降は無視されます。"
 msgstr ""
 
-#: lib/page-settings/index-forms.php:75
+#: lib/page-settings/index-forms.php:69
 msgid "カテゴリー順の変更"
 msgstr ""
 
-#: lib/page-settings/index-forms.php:77
+#: lib/page-settings/index-forms.php:71
 msgid "カテゴリーIDのカンマテキストを入力"
 msgstr ""
 
-#: lib/page-settings/index-forms.php:78
+#: lib/page-settings/index-forms.php:72
 msgid "意図通りの順番でカテゴリーを表示する場合は、カテゴリーIDをカンマ区切りで入力してください。"
 msgstr ""
 
-#: lib/page-settings/index-forms.php:78
+#: lib/page-settings/index-forms.php:72
 msgid "こちらの入力がある場合は、チェックボックスのものよりこちらの設定が優先されます。"
 msgstr ""
 
-#: lib/page-settings/index-forms.php:80
+#: lib/page-settings/index-forms.php:74
 msgid "カテゴリー表示の順番を並び替える場合はこちら"
 msgstr ""
 
-#: lib/page-settings/index-forms.php:87
+#: lib/page-settings/index-forms.php:81
 msgid "1個"
 msgstr ""
 
-#: lib/page-settings/index-forms.php:88
+#: lib/page-settings/index-forms.php:82
 msgid "2個"
 msgstr ""
 
-#: lib/page-settings/index-forms.php:89
+#: lib/page-settings/index-forms.php:83
 msgid "3個"
 msgstr ""
 
-#: lib/page-settings/index-forms.php:90
+#: lib/page-settings/index-forms.php:84
 msgid "4個"
 msgstr ""
 
-#: lib/page-settings/index-forms.php:91
+#: lib/page-settings/index-forms.php:85
 msgid "5個"
 msgstr ""
 
-#: lib/page-settings/index-forms.php:92
+#: lib/page-settings/index-forms.php:86
 msgid "6個"
 msgstr ""
 
-#: lib/page-settings/index-forms.php:93
+#: lib/page-settings/index-forms.php:87
 msgid "7個"
 msgstr ""
 
-#: lib/page-settings/index-forms.php:94
+#: lib/page-settings/index-forms.php:88
 msgid "8個"
 msgstr ""
 
-#: lib/page-settings/index-forms.php:95
+#: lib/page-settings/index-forms.php:89
 msgid "9個"
 msgstr ""
 
-#: lib/page-settings/index-forms.php:96
+#: lib/page-settings/index-forms.php:90
 msgid "10個"
 msgstr ""
 
-#: lib/page-settings/index-forms.php:97
+#: lib/page-settings/index-forms.php:91
 msgid "11個"
 msgstr ""
 
-#: lib/page-settings/index-forms.php:98
+#: lib/page-settings/index-forms.php:92
 msgid "12個"
 msgstr ""
 
-#: lib/page-settings/index-forms.php:105
+#: lib/page-settings/index-forms.php:99
 msgid "新着エントリーカード表示数"
 msgstr ""
 
-#: lib/page-settings/index-forms.php:108
+#: lib/page-settings/index-forms.php:102
 msgid "フロントページタイプを「カテゴリーごと」にした際に表示される新着エントリーカード数を設定します。"
 msgstr ""
 
-#: lib/page-settings/index-forms.php:111
+#: lib/page-settings/index-forms.php:105
 msgid "カテゴリーエントリーカード表示数"
 msgstr ""
 
-#: lib/page-settings/index-forms.php:114
+#: lib/page-settings/index-forms.php:108
 msgid "フロントページのインデックスでカテゴリーごとに表示するエントリーカード数を設定します。"
 msgstr ""
 
-#: lib/page-settings/index-forms.php:116
+#: lib/page-settings/index-forms.php:110
 msgid "「カテゴリーごと」表示でカード表示数を変更する場合はこちら"
 msgstr ""
 
-#: lib/page-settings/index-forms.php:124
+#: lib/page-settings/index-forms.php:118
 msgid "並び順"
 msgstr ""
 
-#: lib/page-settings/index-forms.php:134
+#: lib/page-settings/index-forms.php:128
 msgid "一覧リストを表示する順番を設定します。"
 msgstr ""
 
-#: lib/page-settings/index-forms.php:142
+#: lib/page-settings/index-forms.php:136
 #: skins/skin-made-in-heaven/lib/panel-main.php:59
 msgid "カードタイプ"
 msgstr ""
 
-#: lib/page-settings/index-forms.php:147
-#: lib/page-settings/single-forms.php:161
+#: lib/page-settings/index-forms.php:141
+#: lib/page-settings/single-forms.php:149
 #: skins/skin-made-in-heaven/lib/panel-main.php:52
 msgid "エントリーカード（デフォルト）"
 msgstr ""
 
-#: lib/page-settings/index-forms.php:148
+#: lib/page-settings/index-forms.php:142
 #: skins/skin-made-in-heaven/lib/panel-main.php:53
 msgid "大きなカード（先頭のみ）"
 msgstr ""
 
-#: lib/page-settings/index-forms.php:149
+#: lib/page-settings/index-forms.php:143
 #: skins/skin-made-in-heaven/lib/panel-main.php:54
 msgid "大きなカード"
 msgstr ""
 
-#: lib/page-settings/index-forms.php:150
+#: lib/page-settings/index-forms.php:144
 #: skins/skin-made-in-heaven/lib/panel-main.php:55
 msgid "縦型カード2列"
 msgstr ""
 
-#: lib/page-settings/index-forms.php:151
+#: lib/page-settings/index-forms.php:145
 #: skins/skin-made-in-heaven/lib/panel-main.php:56
 msgid "縦型カード3列"
 msgstr ""
 
-#: lib/page-settings/index-forms.php:152
+#: lib/page-settings/index-forms.php:146
 msgid "タイルカード2列"
 msgstr ""
 
-#: lib/page-settings/index-forms.php:153
+#: lib/page-settings/index-forms.php:147
 msgid "タイルカード3列"
 msgstr ""
 
-#: lib/page-settings/index-forms.php:156
+#: lib/page-settings/index-forms.php:150
 msgid "一覧リストのカード表示を変更します。カード表示数を変更するには、「設定 → 表示設定 → 1ページに表示する最大投稿数」から変更してください。"
 msgstr ""
 
-#: lib/page-settings/index-forms.php:157
+#: lib/page-settings/index-forms.php:151
 msgid "縦型カード・タイルカードに設定した場合はサムネイルの再生成を行ってください。"
 msgstr ""
 
-#: lib/page-settings/index-forms.php:161
+#: lib/page-settings/index-forms.php:155
 msgid "スマートフォンで縦型＆タイル型のエントリーカードを1カラムにする"
 msgstr ""
 
-#: lib/page-settings/index-forms.php:162
+#: lib/page-settings/index-forms.php:156
 msgid "スマートフォン（480px以下）で表示した際に、カードタイプを「縦型カード」「タイルカード」にしている場合は、1カラムで表示します。※デフォルトは2カラム"
 msgstr ""
 
-#: lib/page-settings/index-forms.php:177
-#: lib/page-settings/single-forms.php:219
+#: lib/page-settings/index-forms.php:171
+#: lib/page-settings/single-forms.php:207
 msgid "投稿エントリーカードの枠となる罫線を表示するか。"
 msgstr ""
 
-#: lib/page-settings/index-forms.php:185
+#: lib/page-settings/index-forms.php:179
 msgid "自動生成抜粋文字数"
 msgstr ""
 
-#: lib/page-settings/index-forms.php:190
+#: lib/page-settings/index-forms.php:184
 msgid "「エントリーカード」で、「本文から自動生成される抜粋文」を表示する場合の最大文字数を設定します。※投稿編集画面の抜粋文ではありません。（最小：1、最大：500）"
 msgstr ""
 
-#: lib/page-settings/index-forms.php:198
+#: lib/page-settings/index-forms.php:192
 msgid "省略文字列"
 msgstr ""
 
-#: lib/page-settings/index-forms.php:202
+#: lib/page-settings/index-forms.php:196
 #: lib/page-settings/index-funcs.php:208
 msgid "..."
 msgstr ""
 
-#: lib/page-settings/index-forms.php:203
+#: lib/page-settings/index-forms.php:197
 msgid "「自動生成抜粋文字数」を自動抜粋文が超えたときに表示する省略を表す文字を入力してください。"
 msgstr ""
 
-#: lib/page-settings/index-forms.php:212
-#: lib/page-settings/single-forms.php:241
+#: lib/page-settings/index-forms.php:206
+#: lib/page-settings/single-forms.php:229
 msgid "投稿関連情報の表示"
 msgstr ""
 
-#: lib/page-settings/index-forms.php:216
-#: lib/page-settings/single-forms.php:245
+#: lib/page-settings/index-forms.php:210
+#: lib/page-settings/single-forms.php:233
 msgid "スニペット（抜粋）を表示する"
 msgstr ""
 
-#: lib/page-settings/index-forms.php:232
+#: lib/page-settings/index-forms.php:226
 #: blocks/src/block/info-list/edit.js:135
 #: blocks/src/block/new-list/edit.js:260
 #: blocks/src/block/popular-list/edit.js:303
 msgid "コメント数を表示する"
 msgstr ""
 
-#: lib/page-settings/index-forms.php:232
+#: lib/page-settings/index-forms.php:226
 msgid "（※投稿・固定ページでコメントが表示されている場合）"
 msgstr ""
 
-#: lib/page-settings/index-forms.php:234
+#: lib/page-settings/index-forms.php:228
 msgid "インデックスページのエントリーカードに投稿関連情報を表示するかどうか。"
 msgstr ""
 
-#: lib/page-settings/index-forms.php:247
+#: lib/page-settings/index-forms.php:241
 msgid "アーカイブ（インデックスリスト・新着関連記事ウィジェット等）に表示させたくないカテゴリーを選択してください。"
 msgstr ""
 
@@ -10206,53 +10161,53 @@ msgstr ""
 msgid "モバイル環境で表示するレイアウトの設定です。"
 msgstr ""
 
-#: lib/page-settings/mobile-buttons-forms.php:43
+#: lib/page-settings/mobile-buttons-forms.php:41
 msgid "ボタンを表示しない"
 msgstr ""
 
-#: lib/page-settings/mobile-buttons-forms.php:45
+#: lib/page-settings/mobile-buttons-forms.php:43
 #: lib/settings.php:428
 msgid "ヘッダーモバイルボタン"
 msgstr ""
 
-#: lib/page-settings/mobile-buttons-forms.php:46
+#: lib/page-settings/mobile-buttons-forms.php:44
 #: lib/settings.php:430
 msgid "フッターモバイルボタン"
 msgstr ""
 
-#: lib/page-settings/mobile-buttons-forms.php:47
+#: lib/page-settings/mobile-buttons-forms.php:45
 msgid "ヘッダー・フッターモバイルボタン"
 msgstr ""
 
-#: lib/page-settings/mobile-buttons-forms.php:52
+#: lib/page-settings/mobile-buttons-forms.php:50
 msgid "モバイルメニュー等を表示するための設定を行います。1024px未満で表示されます。"
 msgstr ""
 
-#: lib/page-settings/mobile-buttons-forms.php:63
+#: lib/page-settings/mobile-buttons-forms.php:61
 msgid "モバイルボタン"
 msgstr ""
 
-#: lib/page-settings/mobile-buttons-forms.php:68
+#: lib/page-settings/mobile-buttons-forms.php:66
 msgid "モバイルボタンを固定表示する"
 msgstr ""
 
-#: lib/page-settings/mobile-buttons-forms.php:69
+#: lib/page-settings/mobile-buttons-forms.php:67
 msgid "「モバイルメニュー」で「モバイルボタン」が選択されているときボタンを固定表示するか。無効の場合はスクロールするとモバイルボタンが隠れます。"
 msgstr ""
 
-#: lib/page-settings/mobile-buttons-forms.php:71
+#: lib/page-settings/mobile-buttons-forms.php:69
 msgid "常にサイトヘッダーロゴを表示する"
 msgstr ""
 
-#: lib/page-settings/mobile-buttons-forms.php:72
+#: lib/page-settings/mobile-buttons-forms.php:70
 msgid "モバイルで「ヘッダーモバイルボタン」が表示されているとき、ヘッダーのロゴを表示するか。"
 msgstr ""
 
-#: lib/page-settings/mobile-buttons-forms.php:74
+#: lib/page-settings/mobile-buttons-forms.php:72
 msgid "モバイルボタン時コンテンツ下のサイドバーを表示する"
 msgstr ""
 
-#: lib/page-settings/mobile-buttons-forms.php:75
+#: lib/page-settings/mobile-buttons-forms.php:73
 msgid "「モバイルメニュー」で「モバイルボタン」が選択されているときメインカラム下に表示されるサイドバーを表示するかどうか。"
 msgstr ""
 
@@ -10505,35 +10460,35 @@ msgstr ""
 msgid "ランダム投稿転送"
 msgstr ""
 
-#: lib/page-settings/others-forms.php:55
+#: lib/page-settings/others-forms.php:57
 msgid "WordPressのランダム投稿転送を無効にする"
 msgstr ""
 
-#: lib/page-settings/others-forms.php:56
+#: lib/page-settings/others-forms.php:58
 msgid "WordPress 7.2以降の機能です。未チェックの場合はWordPressの標準動作と他のプラグインの設定に従います。Cocoonの関連記事などのランダム表示には影響しません。"
 msgstr ""
 
-#: lib/page-settings/others-forms.php:65
+#: lib/page-settings/others-forms.php:67
 msgid "Simplicity設定"
 msgstr ""
 
-#: lib/page-settings/others-forms.php:69
+#: lib/page-settings/others-forms.php:71
 msgid "Simplicityから投稿設定を引き継ぐ"
 msgstr ""
 
-#: lib/page-settings/others-forms.php:70
+#: lib/page-settings/others-forms.php:72
 msgid "Simplicityから利用可能なPost meta情報を利用します。例えば投稿画面の「SEO設定」「広告除外」項目とか。※テーマカスタマイザーとかの設定は移行できません。"
 msgstr ""
 
-#: lib/page-settings/others-forms.php:78
+#: lib/page-settings/others-forms.php:80
 msgid "日本語スラッグ"
 msgstr ""
 
-#: lib/page-settings/others-forms.php:82
+#: lib/page-settings/others-forms.php:84
 msgid "日本語スラッグを半角英数字にする"
 msgstr ""
 
-#: lib/page-settings/others-forms.php:83
+#: lib/page-settings/others-forms.php:85
 msgid "日本語スラッグを投稿の場合は「post-XXXX」、固定ページの場合は「page-XXXX」のような短縮文字列に変更します。"
 msgstr ""
 
@@ -10546,7 +10501,7 @@ msgid "固定ページにコメントを表示するか。"
 msgstr ""
 
 #: lib/page-settings/page-forms.php:41
-#: lib/page-settings/single-forms.php:414
+#: lib/page-settings/single-forms.php:396
 msgid "パンくずリスト設定"
 msgstr ""
 
@@ -10555,27 +10510,27 @@ msgid "固定ページのパンくずリスト設定です。"
 msgstr ""
 
 #: lib/page-settings/page-forms.php:51
-#: lib/page-settings/single-forms.php:424
+#: lib/page-settings/single-forms.php:406
 msgid "パンくずリストの配置"
 msgstr ""
 
 #: lib/page-settings/page-forms.php:57
-#: lib/page-settings/single-forms.php:430
+#: lib/page-settings/single-forms.php:412
 msgid "メインカラム手前"
 msgstr ""
 
 #: lib/page-settings/page-forms.php:58
-#: lib/page-settings/single-forms.php:431
+#: lib/page-settings/single-forms.php:413
 msgid "メインカラムトップ"
 msgstr ""
 
 #: lib/page-settings/page-forms.php:59
-#: lib/page-settings/single-forms.php:432
+#: lib/page-settings/single-forms.php:414
 msgid "メインカラムボトム（デフォルト）"
 msgstr ""
 
 #: lib/page-settings/page-forms.php:60
-#: lib/page-settings/single-forms.php:433
+#: lib/page-settings/single-forms.php:415
 msgid "フッター手前"
 msgstr ""
 
@@ -10584,12 +10539,12 @@ msgid "固定ページのパンくずリスト表示位置を設定します。"
 msgstr ""
 
 #: lib/page-settings/page-forms.php:71
-#: lib/page-settings/single-forms.php:444
+#: lib/page-settings/single-forms.php:426
 msgid "記事タイトル"
 msgstr ""
 
 #: lib/page-settings/page-forms.php:75
-#: lib/page-settings/single-forms.php:448
+#: lib/page-settings/single-forms.php:430
 msgid "パンくずリストに記事タイトルを含める"
 msgstr ""
 
@@ -10747,19 +10702,19 @@ msgstr ""
 msgid "おすすめしたい記事やカテゴリーの画像リンクをヘッダー下の目立つ部分に表示させます。"
 msgstr ""
 
-#: lib/page-settings/recommended-forms.php:34
+#: lib/page-settings/recommended-forms.php:33
 msgid "おすすめカードの表示"
 msgstr ""
 
-#: lib/page-settings/recommended-forms.php:48
+#: lib/page-settings/recommended-forms.php:47
 msgid "おすすめカードを表示するページを設定します。"
 msgstr ""
 
-#: lib/page-settings/recommended-forms.php:56
+#: lib/page-settings/recommended-forms.php:55
 msgid "メニュー選択"
 msgstr ""
 
-#: lib/page-settings/recommended-forms.php:61
+#: lib/page-settings/recommended-forms.php:60
 #: blocks/src/block/box-menu/edit.js:45
 #: blocks/src/block/navicard/edit.js:48
 #: blocks/src/block/profile/edit.js:37
@@ -10768,41 +10723,41 @@ msgstr ""
 msgid "未選択"
 msgstr ""
 
-#: lib/page-settings/recommended-forms.php:70
+#: lib/page-settings/recommended-forms.php:69
 msgid "「外観 → メニュー」で作成した「おすすめカード」用のメニューを選択してください。"
 msgstr ""
 
-#: lib/page-settings/recommended-forms.php:78
+#: lib/page-settings/recommended-forms.php:77
 #: lib/widgets/recommended-cards.php:109
 msgid "表示スタイル"
 msgstr ""
 
-#: lib/page-settings/recommended-forms.php:84
+#: lib/page-settings/recommended-forms.php:83
 msgid "おすすめカードの表示スタイルを変更します。"
 msgstr ""
 
-#: lib/page-settings/recommended-forms.php:92
+#: lib/page-settings/recommended-forms.php:91
 msgid "カード余白"
 msgstr ""
 
-#: lib/page-settings/recommended-forms.php:96
+#: lib/page-settings/recommended-forms.php:95
 #: lib/widgets/recommended-cards.php:118
 msgid "おすすめカード毎に余白を設ける"
 msgstr ""
 
-#: lib/page-settings/recommended-forms.php:97
+#: lib/page-settings/recommended-forms.php:96
 msgid "デフォルトだとカードはすべてくっついています。この機能を有効にすることにより、カードごとに余白を設けます。"
 msgstr ""
 
-#: lib/page-settings/recommended-forms.php:105
+#: lib/page-settings/recommended-forms.php:104
 msgid "カードエリア左右余白"
 msgstr ""
 
-#: lib/page-settings/recommended-forms.php:109
+#: lib/page-settings/recommended-forms.php:108
 msgid "おすすめカードエリアの左右に余白を設ける"
 msgstr ""
 
-#: lib/page-settings/recommended-forms.php:110
+#: lib/page-settings/recommended-forms.php:109
 msgid "デフォルトだと、カードエリアは画面幅いっぱいになっています。この設定を有効にすることにより、コンテンツ部分と同等に左右余白を設けます。※PC表示のみ。"
 msgstr ""
 
@@ -11118,83 +11073,83 @@ msgstr ""
 msgid "投稿本文下のカテゴリーとタグの表示を設定します。"
 msgstr ""
 
-#: lib/page-settings/single-forms.php:31
+#: lib/page-settings/single-forms.php:26
 msgid "デモはランダムです。"
 msgstr ""
 
-#: lib/page-settings/single-forms.php:39
+#: lib/page-settings/single-forms.php:33
 msgid "カテゴリー・タグ表示"
 msgstr ""
 
-#: lib/page-settings/single-forms.php:44
+#: lib/page-settings/single-forms.php:38
 msgid "カテゴリー・タグ2列"
 msgstr ""
 
-#: lib/page-settings/single-forms.php:45
+#: lib/page-settings/single-forms.php:39
 msgid "カテゴリー・タグ1列"
 msgstr ""
 
-#: lib/page-settings/single-forms.php:46
+#: lib/page-settings/single-forms.php:40
 msgid "カテゴリーのみ"
 msgstr ""
 
-#: lib/page-settings/single-forms.php:47
+#: lib/page-settings/single-forms.php:41
 msgid "タグのみ"
 msgstr ""
 
-#: lib/page-settings/single-forms.php:48
+#: lib/page-settings/single-forms.php:42
 msgid "カテゴリーもタグも表示しない"
 msgstr ""
 
-#: lib/page-settings/single-forms.php:51
+#: lib/page-settings/single-forms.php:45
 msgid "カテゴリーとタグの表示を制御します。"
 msgstr ""
 
-#: lib/page-settings/single-forms.php:59
+#: lib/page-settings/single-forms.php:53
 msgid "カテゴリー・タグ表示位置"
 msgstr ""
 
-#: lib/page-settings/single-forms.php:66
+#: lib/page-settings/single-forms.php:60
 msgid "本文下（デフォルト）"
 msgstr ""
 
-#: lib/page-settings/single-forms.php:69
+#: lib/page-settings/single-forms.php:63
 msgid "カテゴリーとタグの表示位置を設定します。"
 msgstr ""
 
-#: lib/page-settings/single-forms.php:83
+#: lib/page-settings/single-forms.php:77
 msgid "関連記事設定"
 msgstr ""
 
-#: lib/page-settings/single-forms.php:86
+#: lib/page-settings/single-forms.php:80
 msgid "関連記事の表示に関する設定です。"
 msgstr ""
 
-#: lib/page-settings/single-forms.php:103
+#: lib/page-settings/single-forms.php:92
 msgid "デモの関連記事はランダムです。"
 msgstr ""
 
-#: lib/page-settings/single-forms.php:115
+#: lib/page-settings/single-forms.php:103
 msgid "関連記事を表示する"
 msgstr ""
 
-#: lib/page-settings/single-forms.php:116
+#: lib/page-settings/single-forms.php:104
 msgid "投稿ページの関連記事を表示するか。"
 msgstr ""
 
-#: lib/page-settings/single-forms.php:124
+#: lib/page-settings/single-forms.php:112
 msgid "関連性"
 msgstr ""
 
-#: lib/page-settings/single-forms.php:133
+#: lib/page-settings/single-forms.php:121
 msgid "関連記事にカテゴリーを関連づけるかタグを関連づけるか。タグに関連付けて、タグがない場合はカテゴリー関連記事が表示されます。逆もしかり。"
 msgstr ""
 
-#: lib/page-settings/single-forms.php:141
+#: lib/page-settings/single-forms.php:129
 msgid "関連記事見出し"
 msgstr ""
 
-#: lib/page-settings/single-forms.php:145
+#: lib/page-settings/single-forms.php:133
 #: lib/shortcodes.php:1241
 #: lib/widgets/cta-box.php:117
 #: blocks/src/block-universal/caption-box/deprecated.js:25
@@ -11213,20 +11168,20 @@ msgstr ""
 msgid "見出し"
 msgstr ""
 
-#: lib/page-settings/single-forms.php:146
+#: lib/page-settings/single-forms.php:134
 msgid "関連記事の見出しを入力してください。"
 msgstr ""
 
-#: lib/page-settings/single-forms.php:147
+#: lib/page-settings/single-forms.php:135
 msgid "サブ見出し"
 msgstr ""
 
-#: lib/page-settings/single-forms.php:148
+#: lib/page-settings/single-forms.php:136
 msgid "関連記事の補助となる見出しを入力してください。"
 msgstr ""
 
-#: lib/page-settings/single-forms.php:156
-#: lib/page-settings/single-forms.php:314
+#: lib/page-settings/single-forms.php:144
+#: lib/page-settings/single-forms.php:296
 #: lib/widgets/navi-entries.php:122
 #: lib/widgets/new-entries.php:192
 #: lib/widgets/popular-entries.php:189
@@ -11237,292 +11192,292 @@ msgstr ""
 msgid "表示タイプ"
 msgstr ""
 
-#: lib/page-settings/single-forms.php:162
+#: lib/page-settings/single-forms.php:150
 msgid "ミニカード（推奨表示数：偶数）"
 msgstr ""
 
-#: lib/page-settings/single-forms.php:163
+#: lib/page-settings/single-forms.php:151
 msgid "縦型カード3列（推奨表示数：6, 12, 18...）"
 msgstr ""
 
-#: lib/page-settings/single-forms.php:164
+#: lib/page-settings/single-forms.php:152
 msgid "縦型カード4列（推奨表示数：4, 8, 12...）"
 msgstr ""
 
-#: lib/page-settings/single-forms.php:167
+#: lib/page-settings/single-forms.php:155
 msgid "関連記事の表示タイプを選択します。"
 msgstr ""
 
-#: lib/page-settings/single-forms.php:167
+#: lib/page-settings/single-forms.php:155
 msgid "「ミニカード」を選択した際は、スニペット（説明文等）は非表示になります。"
 msgstr ""
 
-#: lib/page-settings/single-forms.php:175
+#: lib/page-settings/single-forms.php:163
 #: blocks/src/block/info-list/edit.js:108
 msgid "表示数"
 msgstr ""
 
-#: lib/page-settings/single-forms.php:180
+#: lib/page-settings/single-forms.php:168
 msgid "関連記事で表示する投稿数の設定です。（最小：2、最大：30）"
 msgstr ""
 
-#: lib/page-settings/single-forms.php:188
+#: lib/page-settings/single-forms.php:176
 msgid "取得期間"
 msgstr ""
 
-#: lib/page-settings/single-forms.php:195
+#: lib/page-settings/single-forms.php:183
 #: blocks/src/block/popular-list/edit.js:166
 msgid "2週間"
 msgstr ""
 
-#: lib/page-settings/single-forms.php:196
+#: lib/page-settings/single-forms.php:184
 msgid "3週間"
 msgstr ""
 
-#: lib/page-settings/single-forms.php:197
+#: lib/page-settings/single-forms.php:185
 #: blocks/src/block/popular-list/edit.js:170
 msgid "1ヶ月"
 msgstr ""
 
-#: lib/page-settings/single-forms.php:198
+#: lib/page-settings/single-forms.php:186
 #: blocks/src/block/popular-list/edit.js:174
 msgid "2ヶ月"
 msgstr ""
 
-#: lib/page-settings/single-forms.php:199
+#: lib/page-settings/single-forms.php:187
 #: blocks/src/block/popular-list/edit.js:178
 msgid "3ヶ月"
 msgstr ""
 
-#: lib/page-settings/single-forms.php:200
+#: lib/page-settings/single-forms.php:188
 msgid "6ヶ月"
 msgstr ""
 
-#: lib/page-settings/single-forms.php:201
+#: lib/page-settings/single-forms.php:189
 #: blocks/src/block/popular-list/edit.js:186
 msgid "1年"
 msgstr ""
 
-#: lib/page-settings/single-forms.php:202
+#: lib/page-settings/single-forms.php:190
 msgid "2年"
 msgstr ""
 
-#: lib/page-settings/single-forms.php:203
+#: lib/page-settings/single-forms.php:191
 msgid "3年"
 msgstr ""
 
-#: lib/page-settings/single-forms.php:206
+#: lib/page-settings/single-forms.php:194
 msgid "関連記事を取得する期間を選択することで新鮮な記事を表示しやすくします。ニュースサイト等で、新しい記事が並んで欲しい時に設定します。頻回にサイトを更新していない場合は利用しないことをおすすめします。"
 msgstr ""
 
-#: lib/page-settings/single-forms.php:227
+#: lib/page-settings/single-forms.php:215
 msgid "最大自動生成抜粋文字数"
 msgstr ""
 
-#: lib/page-settings/single-forms.php:232
+#: lib/page-settings/single-forms.php:220
 msgid "「関連記事エントリーカード」で、「本文から自動生成される抜粋文」を表示する場合の最大文字数を設定します。※投稿編集画面の抜粋文ではありません。（最小：1、最大：500）"
 msgstr ""
 
-#: lib/page-settings/single-forms.php:259
+#: lib/page-settings/single-forms.php:247
 msgid "投稿の関連記事のエントリーカードに投稿関連情報を表示するかどうか。"
 msgstr ""
 
-#: lib/page-settings/single-forms.php:272
+#: lib/page-settings/single-forms.php:260
 msgid "ページ送りナビ設定"
 msgstr ""
 
-#: lib/page-settings/single-forms.php:275
+#: lib/page-settings/single-forms.php:263
 msgid "[前ページ][次ページ]へと送るナビゲーションの設定です。"
 msgstr ""
 
-#: lib/page-settings/single-forms.php:305
+#: lib/page-settings/single-forms.php:287
 msgid "ページ送りナビを表示する"
 msgstr ""
 
-#: lib/page-settings/single-forms.php:306
+#: lib/page-settings/single-forms.php:288
 msgid "[前ページ][次ページ]ナビを表示するか。"
 msgstr ""
 
-#: lib/page-settings/single-forms.php:320
+#: lib/page-settings/single-forms.php:302
 msgid "サムネイル正方形"
 msgstr ""
 
-#: lib/page-settings/single-forms.php:323
+#: lib/page-settings/single-forms.php:305
 msgid "ページ送りナビの見た目を変更します。"
 msgstr ""
 
-#: lib/page-settings/single-forms.php:331
+#: lib/page-settings/single-forms.php:313
 msgid "表示位置"
 msgstr ""
 
-#: lib/page-settings/single-forms.php:337
+#: lib/page-settings/single-forms.php:319
 msgid "関連記事上"
 msgstr ""
 
-#: lib/page-settings/single-forms.php:338
+#: lib/page-settings/single-forms.php:320
 msgid "関連記事下（デフォルト）"
 msgstr ""
 
-#: lib/page-settings/single-forms.php:339
+#: lib/page-settings/single-forms.php:321
 msgid "コメント下"
 msgstr ""
 
-#: lib/page-settings/single-forms.php:342
+#: lib/page-settings/single-forms.php:324
 msgid "ページ送りナビを表示する位置を変更します。"
 msgstr ""
 
-#: lib/page-settings/single-forms.php:354
+#: lib/page-settings/single-forms.php:336
 msgid "同一カテゴリーのものを表示する"
 msgstr ""
 
-#: lib/page-settings/single-forms.php:355
+#: lib/page-settings/single-forms.php:337
 msgid "投稿と同一カテゴリーのページ送りナビを表示するかどうか。複数カテゴリーが設定してある場合は、複数に属するものが表示されます。"
 msgstr ""
 
-#: lib/page-settings/single-forms.php:360
+#: lib/page-settings/single-forms.php:342
 msgid "ページ送りナビに表示させないカテゴリーを選択してください。"
 msgstr ""
 
-#: lib/page-settings/single-forms.php:368
+#: lib/page-settings/single-forms.php:350
 msgid "枠線表示"
 msgstr ""
 
-#: lib/page-settings/single-forms.php:372
+#: lib/page-settings/single-forms.php:354
 msgid "ページ送りナビの枠線を表示する"
 msgstr ""
 
-#: lib/page-settings/single-forms.php:373
+#: lib/page-settings/single-forms.php:355
 msgid "ページ送りナビを囲む枠線を表示するか。"
 msgstr ""
 
-#: lib/page-settings/single-forms.php:389
+#: lib/page-settings/single-forms.php:371
 msgid "投稿のコメント表示設定です。"
 msgstr ""
 
-#: lib/page-settings/single-forms.php:401
+#: lib/page-settings/single-forms.php:383
 msgid "投稿ページにコメントを表示するか。"
 msgstr ""
 
-#: lib/page-settings/single-forms.php:417
+#: lib/page-settings/single-forms.php:399
 msgid "投稿のパンくずリスト設定です。"
 msgstr ""
 
-#: lib/page-settings/single-forms.php:436
+#: lib/page-settings/single-forms.php:418
 msgid "投稿・カテゴリーページのパンくずリスト表示位置を設定します。"
 msgstr ""
 
-#: lib/page-settings/single-forms.php:449
+#: lib/page-settings/single-forms.php:431
 msgid "投稿ページのパンくずリストに対して、表示されているページのタイトルを含めるか切り替えます。"
 msgstr ""
 
-#: lib/page-settings/single-forms.php:457
+#: lib/page-settings/single-forms.php:439
 msgid "カテゴリーの取得設定"
 msgstr ""
 
-#: lib/page-settings/single-forms.php:462
+#: lib/page-settings/single-forms.php:444
 msgid "従来通り（最初のカテゴリーを基準：デフォルト）"
 msgstr ""
 
-#: lib/page-settings/single-forms.php:463
+#: lib/page-settings/single-forms.php:445
 msgid "最も深く階層を持つ子カテゴリーを優先"
 msgstr ""
 
-#: lib/page-settings/single-forms.php:466
+#: lib/page-settings/single-forms.php:448
 msgid "階層化された複数のカテゴリーにチェックが入っている場合に、起点となるカテゴリーの設定をします。なお、投稿のメインカテゴリーが指定されている場合は、そちらの設定が優先されます。"
 msgstr ""
 
-#: lib/page-settings/skin-forms.php:13
+#: lib/page-settings/skin-forms.php:23
 msgid "スキン設定"
 msgstr ""
 
-#: lib/page-settings/skin-forms.php:16
+#: lib/page-settings/skin-forms.php:26
 msgid "スキンを変更することで、サイトのデザインを手軽に変更できます。"
 msgstr ""
 
-#: lib/page-settings/skin-forms.php:28
+#: lib/page-settings/skin-forms.php:46
 msgid "スキン一覧"
 msgstr ""
 
-#: lib/page-settings/skin-forms.php:36
+#: lib/page-settings/skin-forms.php:52
 #: lib/page-settings/skin-translations.php:77
 #: skins/raku-add-fadein/settings.php:64
 msgid "ふわっと追加"
 msgstr ""
 
-#: lib/page-settings/skin-forms.php:37
+#: lib/page-settings/skin-forms.php:53
 #: lib/page-settings/skin-translations.php:80
 msgid "ゆっくり色が変化"
 msgstr ""
 
-#: lib/page-settings/skin-forms.php:50
+#: lib/page-settings/skin-forms.php:66
 #: skins/silk/functions.php:1230
 msgid "オプション設定"
 msgstr ""
 
-#: lib/page-settings/skin-forms.php:67
+#: lib/page-settings/skin-forms.php:83
 msgid "作者"
 msgstr ""
 
-#: lib/page-settings/skin-forms.php:91
+#: lib/page-settings/skin-forms.php:104
 msgid "選択中"
 msgstr ""
 
-#: lib/page-settings/skin-forms.php:175
+#: lib/page-settings/skin-forms.php:188
 msgid "保存後に詳細設定を開けます。"
 msgstr ""
 
-#: lib/page-settings/skin-forms.php:196
+#: lib/page-settings/skin-forms.php:209
 msgid "種類を選ぶ"
 msgstr ""
 
 #. translators: %d: 代表候補を除いたシリーズ内の候補数
-#: lib/page-settings/skin-forms.php:197
+#: lib/page-settings/skin-forms.php:210
 #, php-format
 msgid "ほかの候補 (%d)"
 msgstr ""
 
-#: lib/page-settings/skin-forms.php:198
+#: lib/page-settings/skin-forms.php:211
 msgid "候補を閉じる"
 msgstr ""
 
-#: lib/page-settings/skin-forms.php:201
+#: lib/page-settings/skin-forms.php:214
 #: skins/raku-add-fadein/settings.php:62
 msgid "スキンを選択してください。"
 msgstr ""
 
-#: lib/page-settings/skin-forms.php:239
+#: lib/page-settings/skin-forms.php:252
 msgid "スキン一覧表示"
 msgstr ""
 
-#: lib/page-settings/skin-forms.php:244
+#: lib/page-settings/skin-forms.php:257
 msgid "全てのスキンを表示する"
 msgstr ""
 
-#: lib/page-settings/skin-forms.php:245
+#: lib/page-settings/skin-forms.php:258
 msgid "親テーマのスキンのみ表示する"
 msgstr ""
 
-#: lib/page-settings/skin-forms.php:246
+#: lib/page-settings/skin-forms.php:259
 msgid "子テーマのスキンのみ表示する"
 msgstr ""
 
-#: lib/page-settings/skin-forms.php:249
+#: lib/page-settings/skin-forms.php:262
 msgid "スキン一覧に含めて表示するスキンを選択してください。"
 msgstr ""
 
-#: lib/page-settings/skin-forms.php:257
+#: lib/page-settings/skin-forms.php:270
 msgid "オリジナルスキン"
 msgstr ""
 
-#: lib/page-settings/skin-forms.php:260
+#: lib/page-settings/skin-forms.php:273
 msgid "もしスキンを作成された際には、是非ご連絡ください。サイトで紹介させていただければと思います。"
 msgstr ""
 
-#: lib/page-settings/skin-forms.php:261
+#: lib/page-settings/skin-forms.php:274
 msgid "詳しくはこちら"
 msgstr ""
 
-#: lib/page-settings/skin-forms.php:261
+#: lib/page-settings/skin-forms.php:274
 msgid "オリジナルスキンのCocoonサイト紹介について"
 msgstr ""
 
@@ -11771,9 +11726,9 @@ msgid "モダンブラック"
 msgstr ""
 
 #: lib/page-settings/skin-translations.php:105
-#: lib/page-settings/sns-follow-forms.php:148
-#: lib/page-settings/sns-share-forms-bottom.php:126
-#: lib/page-settings/sns-share-forms-top.php:113
+#: lib/page-settings/sns-follow-forms.php:142
+#: lib/page-settings/sns-share-forms-bottom.php:120
+#: lib/page-settings/sns-share-forms-top.php:107
 #: skins/skin-made-in-heaven/lib/panel-visual.php:107
 msgid "モノクロ"
 msgstr ""
@@ -12158,203 +12113,203 @@ msgstr ""
 msgid "フォローボタンの表示に関する設定です。"
 msgstr ""
 
-#: lib/page-settings/sns-follow-forms.php:38
+#: lib/page-settings/sns-follow-forms.php:32
 msgid "フォローボタンの表示"
 msgstr ""
 
-#: lib/page-settings/sns-follow-forms.php:42
+#: lib/page-settings/sns-follow-forms.php:36
 msgid "フォローボタンを表示する"
 msgstr ""
 
-#: lib/page-settings/sns-follow-forms.php:43
+#: lib/page-settings/sns-follow-forms.php:37
 msgid "フォローボタンの表示を切り替えます。"
 msgstr ""
 
-#: lib/page-settings/sns-follow-forms.php:51
+#: lib/page-settings/sns-follow-forms.php:45
 msgid "フォローメッセージ"
 msgstr ""
 
-#: lib/page-settings/sns-follow-forms.php:56
+#: lib/page-settings/sns-follow-forms.php:50
 msgid "フォローメッセージの入力"
 msgstr ""
 
-#: lib/page-settings/sns-follow-forms.php:57
+#: lib/page-settings/sns-follow-forms.php:51
 msgid "訪問者にフォローを促すメッセージを入力してください。"
 msgstr ""
 
-#: lib/page-settings/sns-follow-forms.php:57
+#: lib/page-settings/sns-follow-forms.php:51
 msgid "には、投稿者のそれぞれの表示名が入ります。"
 msgstr ""
 
-#: lib/page-settings/sns-follow-forms.php:65
+#: lib/page-settings/sns-follow-forms.php:59
 msgid "SNSサービスのURL"
 msgstr ""
 
-#: lib/page-settings/sns-follow-forms.php:68
+#: lib/page-settings/sns-follow-forms.php:62
 msgid "は、ログインユーザーごとにフォローページを設定できます。"
 msgstr ""
 
-#: lib/page-settings/sns-follow-forms.php:69
+#: lib/page-settings/sns-follow-forms.php:63
 msgid "以下のアカウントURLを設定する場合は、プロフィールページから設定してください。"
 msgstr ""
 
-#: lib/page-settings/sns-follow-forms.php:69
-#: lib/page-settings/sns-follow-forms.php:79
+#: lib/page-settings/sns-follow-forms.php:63
+#: lib/page-settings/sns-follow-forms.php:73
 #: lib/widgets/author-box.php:88
 msgid "あなたのプロフィール"
 msgstr ""
 
-#: lib/page-settings/sns-follow-forms.php:71
+#: lib/page-settings/sns-follow-forms.php:65
 msgid "ウェブサイト"
 msgstr ""
 
-#: lib/page-settings/sns-follow-forms.php:79
+#: lib/page-settings/sns-follow-forms.php:73
 msgid "から設定"
 msgstr ""
 
-#: lib/page-settings/sns-follow-forms.php:80
+#: lib/page-settings/sns-follow-forms.php:74
 msgid "現ログインユーザーのSNSフォローページを設定します。"
+msgstr ""
+
+#: lib/page-settings/sns-follow-forms.php:82
+#: lib/page-settings/sns-share-forms-bottom.php:86
+#: lib/page-settings/sns-share-forms-top.php:73
+#: lib/page-settings/toc-forms.php:82
+msgid "表示ページ"
+msgstr ""
+
+#: lib/page-settings/sns-follow-forms.php:85
+msgid "フォローボタンを表示するページの切り替え。"
 msgstr ""
 
 #: lib/page-settings/sns-follow-forms.php:88
 #: lib/page-settings/sns-share-forms-bottom.php:92
 #: lib/page-settings/sns-share-forms-top.php:79
-#: lib/page-settings/toc-forms.php:88
-msgid "表示ページ"
-msgstr ""
-
-#: lib/page-settings/sns-follow-forms.php:91
-msgid "フォローボタンを表示するページの切り替え。"
-msgstr ""
-
-#: lib/page-settings/sns-follow-forms.php:94
-#: lib/page-settings/sns-share-forms-bottom.php:98
-#: lib/page-settings/sns-share-forms-top.php:85
 msgid "フロントページ"
 msgstr ""
 
-#: lib/page-settings/sns-follow-forms.php:94
-#: lib/page-settings/sns-share-forms-bottom.php:98
-#: lib/page-settings/sns-share-forms-top.php:85
+#: lib/page-settings/sns-follow-forms.php:88
+#: lib/page-settings/sns-share-forms-bottom.php:92
+#: lib/page-settings/sns-share-forms-top.php:79
 msgid "（インデックスページ）"
 msgstr ""
 
-#: lib/page-settings/sns-follow-forms.php:109
+#: lib/page-settings/sns-follow-forms.php:103
 msgid "フォローボタンを表示するページを選択してください。"
 msgstr ""
 
-#: lib/page-settings/sns-follow-forms.php:116
+#: lib/page-settings/sns-follow-forms.php:110
 msgid "feedlyの表示"
 msgstr ""
 
-#: lib/page-settings/sns-follow-forms.php:120
+#: lib/page-settings/sns-follow-forms.php:114
 msgid "feedlyフォローボタンを表示する"
 msgstr ""
 
-#: lib/page-settings/sns-follow-forms.php:121
+#: lib/page-settings/sns-follow-forms.php:115
 msgid "feedlyフォローボタンを表示します。"
 msgstr ""
 
-#: lib/page-settings/sns-follow-forms.php:129
+#: lib/page-settings/sns-follow-forms.php:123
 msgid "RSSの表示"
 msgstr ""
 
-#: lib/page-settings/sns-follow-forms.php:133
+#: lib/page-settings/sns-follow-forms.php:127
 msgid "RSS購読ボタンを表示する"
 msgstr ""
 
-#: lib/page-settings/sns-follow-forms.php:134
+#: lib/page-settings/sns-follow-forms.php:128
 msgid "RSS購読用のボタンを表示します。"
+msgstr ""
+
+#: lib/page-settings/sns-follow-forms.php:137
+#: lib/page-settings/sns-share-forms-bottom.php:115
+#: lib/page-settings/sns-share-forms-top.php:102
+msgid "ボタンカラー"
 msgstr ""
 
 #: lib/page-settings/sns-follow-forms.php:143
 #: lib/page-settings/sns-share-forms-bottom.php:121
 #: lib/page-settings/sns-share-forms-top.php:108
-msgid "ボタンカラー"
-msgstr ""
-
-#: lib/page-settings/sns-follow-forms.php:149
-#: lib/page-settings/sns-share-forms-bottom.php:127
-#: lib/page-settings/sns-share-forms-top.php:114
 msgid "ブランドカラー"
 msgstr ""
 
-#: lib/page-settings/sns-follow-forms.php:150
-#: lib/page-settings/sns-share-forms-bottom.php:128
-#: lib/page-settings/sns-share-forms-top.php:115
+#: lib/page-settings/sns-follow-forms.php:144
+#: lib/page-settings/sns-share-forms-bottom.php:122
+#: lib/page-settings/sns-share-forms-top.php:109
 msgid "ブランドカラー（白抜き）"
 msgstr ""
 
-#: lib/page-settings/sns-follow-forms.php:153
+#: lib/page-settings/sns-follow-forms.php:147
 msgid "シェアボタンの配色を選択してください。"
 msgstr ""
 
-#: lib/page-settings/sns-follow-forms.php:161
+#: lib/page-settings/sns-follow-forms.php:155
 msgid "デフォルトユーザー"
 msgstr ""
 
-#: lib/page-settings/sns-follow-forms.php:166
+#: lib/page-settings/sns-follow-forms.php:160
 msgid "投稿・固定ページ以外でフォローボタンを表示するユーザーを選択してください。"
 msgstr ""
 
-#: lib/page-settings/sns-follow-forms.php:174
+#: lib/page-settings/sns-follow-forms.php:168
 msgid "フォロー数の表示"
 msgstr ""
 
-#: lib/page-settings/sns-follow-forms.php:178
+#: lib/page-settings/sns-follow-forms.php:172
 msgid "フォロー数を表示する"
 msgstr ""
 
-#: lib/page-settings/sns-follow-forms.php:179
+#: lib/page-settings/sns-follow-forms.php:173
 msgid "本文下やウィジェットなどのフォロー数表示を切り替えます。"
 msgstr ""
 
-#: lib/page-settings/sns-follow-forms.php:187
+#: lib/page-settings/sns-follow-forms.php:181
 msgid "feedly購読者数"
 msgstr ""
 
-#: lib/page-settings/sns-follow-forms.php:192
+#: lib/page-settings/sns-follow-forms.php:186
 msgid "feedlyは購読者情報がエラーで取得できない場合があります。その際には、こちらで設定された購読者数が表示されます。"
 msgstr ""
 
-#: lib/page-settings/sns-follow-forms.php:206
+#: lib/page-settings/sns-follow-forms.php:200
 #: lib/page-settings/sns-share-forms.php:145
 msgid "キャッシュ設定"
 msgstr ""
 
-#: lib/page-settings/sns-follow-forms.php:208
+#: lib/page-settings/sns-follow-forms.php:202
 msgid "フォロー数取得時のキャッシュ利用設定です。キャッシュを利用するとページ表示スピードを多少なりともあげることができます。"
 msgstr ""
 
-#: lib/page-settings/sns-follow-forms.php:220
+#: lib/page-settings/sns-follow-forms.php:214
 #: lib/page-settings/sns-share-forms.php:159
 msgid "SNSシェア数をキャッシュ化することでページ表示スピードの短縮化を図ります。"
 msgstr ""
 
-#: lib/page-settings/sns-follow-forms.php:237
+#: lib/page-settings/sns-follow-forms.php:231
 #: lib/page-settings/sns-share-forms.php:184
 msgid "2日間"
 msgstr ""
 
-#: lib/page-settings/sns-follow-forms.php:238
+#: lib/page-settings/sns-follow-forms.php:232
 #: lib/page-settings/sns-share-forms.php:185
 msgid "3日間"
 msgstr ""
 
-#: lib/page-settings/sns-follow-forms.php:241
+#: lib/page-settings/sns-follow-forms.php:235
 #: lib/page-settings/sns-share-forms.php:188
 msgid "キャッシュの取得間隔を設定します。間隔が狭いほど更新は増えますがサーバー負担は増えます（主に相手サーバー）。"
 msgstr ""
 
-#: lib/page-settings/sns-follow-forms.php:250
+#: lib/page-settings/sns-follow-forms.php:244
 msgid "別スキームフォロー数"
 msgstr ""
 
-#: lib/page-settings/sns-follow-forms.php:255
+#: lib/page-settings/sns-follow-forms.php:249
 msgid "別スキームのSNSフォロー数をキャッシュする"
 msgstr ""
 
-#: lib/page-settings/sns-follow-forms.php:256
+#: lib/page-settings/sns-follow-forms.php:250
 msgid "httpsサイトであれば、httpサイトの頃のシェア数を取得するかどうか（httpの場合はhttps）。相手サーバーへ倍の負荷をかけるのと取得に時間がかかるので、キャッシュが有効でないと利用できない仕様です。"
 msgstr ""
 
@@ -12370,143 +12325,143 @@ msgstr ""
 msgid "ボトムシェアボタンの表示に関する設定です。"
 msgstr ""
 
-#: lib/page-settings/sns-share-forms-bottom.php:36
+#: lib/page-settings/sns-share-forms-bottom.php:30
 msgid "ボトムシェアボタンの表示"
 msgstr ""
 
-#: lib/page-settings/sns-share-forms-bottom.php:40
+#: lib/page-settings/sns-share-forms-bottom.php:34
 msgid "メインカラムボトムシェアボタンを表示する"
 msgstr ""
 
-#: lib/page-settings/sns-share-forms-bottom.php:41
+#: lib/page-settings/sns-share-forms-bottom.php:35
 msgid "ボトムシェアボタンの表示を切り替えます。"
 msgstr ""
 
-#: lib/page-settings/sns-share-forms-bottom.php:49
+#: lib/page-settings/sns-share-forms-bottom.php:43
 msgid "シェアメッセージ"
 msgstr ""
 
-#: lib/page-settings/sns-share-forms-bottom.php:53
+#: lib/page-settings/sns-share-forms-bottom.php:47
 msgid "シェアメッセージの入力"
 msgstr ""
 
-#: lib/page-settings/sns-share-forms-bottom.php:54
+#: lib/page-settings/sns-share-forms-bottom.php:48
 msgid "訪問者にシェアを促すメッセージを入力してください。"
 msgstr ""
 
-#: lib/page-settings/sns-share-forms-bottom.php:62
-#: lib/page-settings/sns-share-forms-top.php:49
+#: lib/page-settings/sns-share-forms-bottom.php:56
+#: lib/page-settings/sns-share-forms-top.php:43
 msgid "表示切替"
 msgstr ""
 
-#: lib/page-settings/sns-share-forms-bottom.php:65
-#: lib/page-settings/sns-share-forms-top.php:52
+#: lib/page-settings/sns-share-forms-bottom.php:59
+#: lib/page-settings/sns-share-forms-top.php:46
 msgid "個々のシェアボタンの表示切り替え。"
 msgstr ""
 
-#: lib/page-settings/sns-share-forms-bottom.php:78
-#: lib/page-settings/sns-share-forms-top.php:65
+#: lib/page-settings/sns-share-forms-bottom.php:72
+#: lib/page-settings/sns-share-forms-top.php:59
 msgid "Google"
 msgstr ""
 
-#: lib/page-settings/sns-share-forms-bottom.php:81
-#: lib/page-settings/sns-share-forms-top.php:68
+#: lib/page-settings/sns-share-forms-bottom.php:75
+#: lib/page-settings/sns-share-forms-top.php:62
 #: lib/sns-share.php:949
 msgid "Pocket"
 msgstr ""
 
-#: lib/page-settings/sns-share-forms-bottom.php:84
+#: lib/page-settings/sns-share-forms-bottom.php:78
 msgid "シェアボタンを選択してください。"
 msgstr ""
 
-#: lib/page-settings/sns-share-forms-bottom.php:95
-#: lib/page-settings/sns-share-forms-top.php:82
+#: lib/page-settings/sns-share-forms-bottom.php:89
+#: lib/page-settings/sns-share-forms-top.php:76
 msgid "シェアボタンを表示するページの切り替え。"
 msgstr ""
 
-#: lib/page-settings/sns-share-forms-bottom.php:113
-#: lib/page-settings/sns-share-forms-top.php:100
+#: lib/page-settings/sns-share-forms-bottom.php:107
+#: lib/page-settings/sns-share-forms-top.php:94
 msgid "シェアボタンを表示するページを選択してください。"
 msgstr ""
 
-#: lib/page-settings/sns-share-forms-bottom.php:131
+#: lib/page-settings/sns-share-forms-bottom.php:125
 msgid "ボトムシェアボタンの配色を選択してください。"
+msgstr ""
+
+#: lib/page-settings/sns-share-forms-bottom.php:133
+#: lib/page-settings/sns-share-forms-top.php:122
+msgid "カラム数"
+msgstr ""
+
+#: lib/page-settings/sns-share-forms-bottom.php:138
+#: lib/page-settings/sns-share-forms-top.php:127
+msgid "1列"
 msgstr ""
 
 #: lib/page-settings/sns-share-forms-bottom.php:139
 #: lib/page-settings/sns-share-forms-top.php:128
-msgid "カラム数"
-msgstr ""
-
-#: lib/page-settings/sns-share-forms-bottom.php:144
-#: lib/page-settings/sns-share-forms-top.php:133
-msgid "1列"
-msgstr ""
-
-#: lib/page-settings/sns-share-forms-bottom.php:145
-#: lib/page-settings/sns-share-forms-top.php:134
 msgid "2列"
 msgstr ""
 
-#: lib/page-settings/sns-share-forms-bottom.php:146
-#: lib/page-settings/sns-share-forms-top.php:135
+#: lib/page-settings/sns-share-forms-bottom.php:140
+#: lib/page-settings/sns-share-forms-top.php:129
 msgid "3列"
 msgstr ""
 
-#: lib/page-settings/sns-share-forms-bottom.php:147
-#: lib/page-settings/sns-share-forms-top.php:136
+#: lib/page-settings/sns-share-forms-bottom.php:141
+#: lib/page-settings/sns-share-forms-top.php:130
 msgid "4列"
 msgstr ""
 
-#: lib/page-settings/sns-share-forms-bottom.php:148
-#: lib/page-settings/sns-share-forms-top.php:137
+#: lib/page-settings/sns-share-forms-bottom.php:142
+#: lib/page-settings/sns-share-forms-top.php:131
 msgid "5列"
 msgstr ""
 
-#: lib/page-settings/sns-share-forms-bottom.php:149
-#: lib/page-settings/sns-share-forms-top.php:138
+#: lib/page-settings/sns-share-forms-bottom.php:143
+#: lib/page-settings/sns-share-forms-top.php:132
 msgid "6列"
 msgstr ""
 
-#: lib/page-settings/sns-share-forms-bottom.php:152
+#: lib/page-settings/sns-share-forms-bottom.php:146
 msgid "ボトムシェアボタンのカラム数を選択してください。"
+msgstr ""
+
+#: lib/page-settings/sns-share-forms-bottom.php:154
+#: lib/page-settings/sns-share-forms-top.php:144
+msgid "ロゴ・キャプション配置"
+msgstr ""
+
+#: lib/page-settings/sns-share-forms-bottom.php:159
+#: lib/page-settings/sns-share-forms-top.php:149
+msgid "ロゴ・キャプション 左右"
 msgstr ""
 
 #: lib/page-settings/sns-share-forms-bottom.php:160
 #: lib/page-settings/sns-share-forms-top.php:150
-msgid "ロゴ・キャプション配置"
-msgstr ""
-
-#: lib/page-settings/sns-share-forms-bottom.php:165
-#: lib/page-settings/sns-share-forms-top.php:155
-msgid "ロゴ・キャプション 左右"
-msgstr ""
-
-#: lib/page-settings/sns-share-forms-bottom.php:166
-#: lib/page-settings/sns-share-forms-top.php:156
 msgid "ロゴ・キャプション 上下"
 msgstr ""
 
-#: lib/page-settings/sns-share-forms-bottom.php:167
-#: lib/page-settings/sns-share-forms-top.php:157
+#: lib/page-settings/sns-share-forms-bottom.php:161
+#: lib/page-settings/sns-share-forms-top.php:151
 msgid "キャプション・ロゴ 上下"
 msgstr ""
 
-#: lib/page-settings/sns-share-forms-bottom.php:170
+#: lib/page-settings/sns-share-forms-bottom.php:164
 msgid "ボトムシェアボタンのロゴとキャプションの配置を選択してください。"
 msgstr ""
 
-#: lib/page-settings/sns-share-forms-bottom.php:178
-#: lib/page-settings/sns-share-forms-top.php:168
+#: lib/page-settings/sns-share-forms-bottom.php:172
+#: lib/page-settings/sns-share-forms-top.php:162
 msgid "シェア数の表示"
 msgstr ""
 
-#: lib/page-settings/sns-share-forms-bottom.php:182
-#: lib/page-settings/sns-share-forms-top.php:172
+#: lib/page-settings/sns-share-forms-bottom.php:176
+#: lib/page-settings/sns-share-forms-top.php:166
 msgid "シェア数を表示する"
 msgstr ""
 
-#: lib/page-settings/sns-share-forms-bottom.php:183
+#: lib/page-settings/sns-share-forms-bottom.php:177
 msgid "ボトムシェアボタンのシェア数表示を切り替えます。"
 msgstr ""
 
@@ -12518,35 +12473,35 @@ msgstr ""
 msgid "トップシェアボタンの表示に関する設定です。"
 msgstr ""
 
-#: lib/page-settings/sns-share-forms-top.php:36
+#: lib/page-settings/sns-share-forms-top.php:30
 msgid "トップシェアボタンの表示"
 msgstr ""
 
-#: lib/page-settings/sns-share-forms-top.php:40
+#: lib/page-settings/sns-share-forms-top.php:34
 msgid "メインカラムトップシェアボタンを表示する"
 msgstr ""
 
-#: lib/page-settings/sns-share-forms-top.php:41
+#: lib/page-settings/sns-share-forms-top.php:35
 msgid "トップシェアボタンの表示を切り替えます。"
 msgstr ""
 
-#: lib/page-settings/sns-share-forms-top.php:71
+#: lib/page-settings/sns-share-forms-top.php:65
 msgid "表示するシェアボタンを選択してください。"
 msgstr ""
 
-#: lib/page-settings/sns-share-forms-top.php:118
+#: lib/page-settings/sns-share-forms-top.php:112
 msgid "トップシェアボタンの配色を選択してください。"
 msgstr ""
 
-#: lib/page-settings/sns-share-forms-top.php:141
+#: lib/page-settings/sns-share-forms-top.php:135
 msgid "トップシェアボタンのカラム数を選択してください。"
 msgstr ""
 
-#: lib/page-settings/sns-share-forms-top.php:160
+#: lib/page-settings/sns-share-forms-top.php:154
 msgid "トップシェアボタンのロゴとキャプションの配置を選択してください。"
 msgstr ""
 
-#: lib/page-settings/sns-share-forms-top.php:173
+#: lib/page-settings/sns-share-forms-top.php:167
 msgid "トップシェアボタンのシェア数表示を切り替えます。"
 msgstr ""
 
@@ -12687,175 +12642,175 @@ msgstr ""
 msgid "フロントページの、タイトル、メタディスクリプション、メタキーワードの設定です。"
 msgstr ""
 
-#: lib/page-settings/title-forms.php:35
-#: lib/page-settings/title-forms.php:143
-#: lib/page-settings/title-forms.php:245
+#: lib/page-settings/title-forms.php:30
+#: lib/page-settings/title-forms.php:132
+#: lib/page-settings/title-forms.php:228
 msgid "プレビューはあくまで目安です。表示は検索エンジンによって変更される可能性があります。"
 msgstr ""
 
-#: lib/page-settings/title-forms.php:43
+#: lib/page-settings/title-forms.php:37
 msgid "フロントページタイトル"
 msgstr ""
 
-#: lib/page-settings/title-forms.php:49
+#: lib/page-settings/title-forms.php:43
 msgid "キャッチフレーズ"
 msgstr ""
 
-#: lib/page-settings/title-forms.php:50
+#: lib/page-settings/title-forms.php:44
 msgid "自由形式"
 msgstr ""
 
-#: lib/page-settings/title-forms.php:53
+#: lib/page-settings/title-forms.php:47
 msgid "自由形式タイトル"
 msgstr ""
 
-#: lib/page-settings/title-forms.php:55
+#: lib/page-settings/title-forms.php:49
 msgid "自由形式のタイトルを入力してください"
 msgstr ""
 
-#: lib/page-settings/title-forms.php:56
+#: lib/page-settings/title-forms.php:50
 msgid "フロントページで出力するタイトルタグのフォーマットを選択してください。自由に設定する場合は「自由形式タイトル」ボックスに入力してください。"
 msgstr ""
 
-#: lib/page-settings/title-forms.php:64
+#: lib/page-settings/title-forms.php:58
 msgid "サイトの説明"
 msgstr ""
 
-#: lib/page-settings/title-forms.php:68
-#: lib/page-settings/title-forms.php:174
-#: lib/page-settings/title-forms.php:275
+#: lib/page-settings/title-forms.php:62
+#: lib/page-settings/title-forms.php:162
+#: lib/page-settings/title-forms.php:257
 msgid "メタディスクリプションタグを出力する"
 msgstr ""
 
-#: lib/page-settings/title-forms.php:69
+#: lib/page-settings/title-forms.php:63
 msgid "フロントページのheadタグ内に、メタディスクリプションタグを出力するか。"
 msgstr ""
 
-#: lib/page-settings/title-forms.php:72
+#: lib/page-settings/title-forms.php:66
 msgid "メタディスクリプションを入力"
 msgstr ""
 
-#: lib/page-settings/title-forms.php:73
+#: lib/page-settings/title-forms.php:67
 msgid "フロントページで出力するメタディスクリプションタグの内容を入力してください。"
 msgstr ""
 
-#: lib/page-settings/title-forms.php:73
+#: lib/page-settings/title-forms.php:67
 msgid "入力しない場合は、キャッチフレーズが表示されます。"
 msgstr ""
 
-#: lib/page-settings/title-forms.php:85
-#: lib/page-settings/title-forms.php:187
-#: lib/page-settings/title-forms.php:288
+#: lib/page-settings/title-forms.php:79
+#: lib/page-settings/title-forms.php:175
+#: lib/page-settings/title-forms.php:270
 msgid "メタキーワードタグを出力する"
 msgstr ""
 
-#: lib/page-settings/title-forms.php:86
+#: lib/page-settings/title-forms.php:80
 msgid "フロントページのheadタグ内に、メタキーワードタグを出力するか。"
 msgstr ""
 
-#: lib/page-settings/title-forms.php:89
+#: lib/page-settings/title-forms.php:83
 msgid "キーワード1,キーワード2,キーワード3,..."
 msgstr ""
 
-#: lib/page-settings/title-forms.php:90
+#: lib/page-settings/title-forms.php:84
 msgid "フロントページで出力するメタキーワードタグの内容を,（カンマ）区切りで入力してください。入力しない場合は、メタタグは出力されません。※SEO的にはほとんど意味のない設定だと思います。"
 msgstr ""
 
-#: lib/page-settings/title-forms.php:104
+#: lib/page-settings/title-forms.php:98
 msgid "投稿・固定ページ設定"
 msgstr ""
 
-#: lib/page-settings/title-forms.php:107
+#: lib/page-settings/title-forms.php:101
 msgid "投稿・固定ページの、タイトル、メタディスクリプション、メタキーワードの設定です。"
 msgstr ""
 
-#: lib/page-settings/title-forms.php:131
+#: lib/page-settings/title-forms.php:120
 msgid "SEO設定のメタディスクリプション"
 msgstr ""
 
-#: lib/page-settings/title-forms.php:151
+#: lib/page-settings/title-forms.php:139
 msgid "投稿・固定ページタイトル"
 msgstr ""
 
-#: lib/page-settings/title-forms.php:156
-#: lib/page-settings/title-forms.php:157
-#: lib/page-settings/title-forms.php:158
-#: lib/page-settings/title-forms.php:253
-#: lib/page-settings/title-forms.php:258
-#: lib/page-settings/title-forms.php:259
-#: lib/page-settings/title-forms.php:260
+#: lib/page-settings/title-forms.php:144
+#: lib/page-settings/title-forms.php:145
+#: lib/page-settings/title-forms.php:146
+#: lib/page-settings/title-forms.php:235
+#: lib/page-settings/title-forms.php:240
+#: lib/page-settings/title-forms.php:241
+#: lib/page-settings/title-forms.php:242
 msgid "ページタイトル"
 msgstr ""
 
-#: lib/page-settings/title-forms.php:161
+#: lib/page-settings/title-forms.php:149
 msgid "投稿・固定ページで出力するタイトルタグのフォーマットを選択してください。"
 msgstr ""
 
-#: lib/page-settings/title-forms.php:175
+#: lib/page-settings/title-forms.php:163
 msgid "投稿・固定ページのページのheadタグ内に、メタディスクリプションタグを出力するか。"
 msgstr ""
 
-#: lib/page-settings/title-forms.php:188
+#: lib/page-settings/title-forms.php:176
 msgid "投稿・固定ページのページのheadタグ内に、メタキーワードタグを出力するか。※SEO的にはほとんど意味のない設定だと思います。"
 msgstr ""
 
-#: lib/page-settings/title-forms.php:202
+#: lib/page-settings/title-forms.php:190
 msgid "カテゴリー・タグページ設定"
 msgstr ""
 
-#: lib/page-settings/title-forms.php:205
+#: lib/page-settings/title-forms.php:193
 msgid "カテゴリー・タグページの、タイトル、メタディスクリプション、メタキーワードの設定です。"
 msgstr ""
 
-#: lib/page-settings/title-forms.php:244
+#: lib/page-settings/title-forms.php:227
 msgid "カテゴリーページのランダム表示です。"
 msgstr ""
 
-#: lib/page-settings/title-forms.php:263
+#: lib/page-settings/title-forms.php:245
 msgid "カテゴリー・タグページで出力するタイトルタグのフォーマットを選択してください。"
 msgstr ""
 
-#: lib/page-settings/title-forms.php:276
+#: lib/page-settings/title-forms.php:258
 msgid "カテゴリー・タグページのページのheadタグ内に、メタディスクリプションタグを出力するか。"
 msgstr ""
 
-#: lib/page-settings/title-forms.php:289
+#: lib/page-settings/title-forms.php:271
 msgid "カテゴリー・タグページのページのheadタグ内に、メタキーワードタグを出力するか。※SEO的にはほとんど意味のない設定だと思います。"
 msgstr ""
 
-#: lib/page-settings/title-forms.php:302
+#: lib/page-settings/title-forms.php:284
 msgid "タイトル共通設定"
 msgstr ""
 
-#: lib/page-settings/title-forms.php:305
+#: lib/page-settings/title-forms.php:287
 msgid "タイトルで使用される区切り文字の設定です。"
 msgstr ""
 
-#: lib/page-settings/title-forms.php:313
+#: lib/page-settings/title-forms.php:295
 msgid "簡略化したサイト名"
 msgstr ""
 
-#: lib/page-settings/title-forms.php:317
+#: lib/page-settings/title-forms.php:299
 msgid "短縮形のサイト名"
 msgstr ""
 
-#: lib/page-settings/title-forms.php:320
+#: lib/page-settings/title-forms.php:302
 msgid "サイト名が長すぎるので簡略化したサイト名をタイトルに含めたい場合は入力してください。入力しない場合は、通常のサイト名が表示されます。この短縮サイト名は投稿・固定・カテゴリー・タグページで適用されます"
 msgstr ""
 
-#: lib/page-settings/title-forms.php:328
+#: lib/page-settings/title-forms.php:310
 msgid "セパレーター"
 msgstr ""
 
-#: lib/page-settings/title-forms.php:333
+#: lib/page-settings/title-forms.php:315
 msgid " | （パイプ）"
 msgstr ""
 
-#: lib/page-settings/title-forms.php:334
+#: lib/page-settings/title-forms.php:316
 msgid " - （ハイフン）"
 msgstr ""
 
-#: lib/page-settings/title-forms.php:337
+#: lib/page-settings/title-forms.php:319
 msgid "タイトルの区切りとなる文字を設定してください。"
 msgstr ""
 
@@ -12875,202 +12830,202 @@ msgstr ""
 msgid "プラグインのTable of contentsに似た目次設定です。"
 msgstr ""
 
-#: lib/page-settings/toc-forms.php:60
+#: lib/page-settings/toc-forms.php:55
 msgid "デモの記事はランダムです。H2見出しがない本文には目次は表示されません。"
 msgstr ""
 
-#: lib/page-settings/toc-forms.php:68
+#: lib/page-settings/toc-forms.php:62
 msgid "目次の表示"
 msgstr ""
 
-#: lib/page-settings/toc-forms.php:72
+#: lib/page-settings/toc-forms.php:66
 msgid "目次を表示する"
 msgstr ""
 
-#: lib/page-settings/toc-forms.php:73
+#: lib/page-settings/toc-forms.php:67
 msgid "投稿・固定ページの内容から目次を自動付加します。※[toc]ショートコードで目次を表示させている場合は一貫して表示されます。"
 msgstr ""
 
-#: lib/page-settings/toc-forms.php:78
+#: lib/page-settings/toc-forms.php:72
 msgid "本文全ての目次を表示する"
 msgstr ""
 
-#: lib/page-settings/toc-forms.php:79
+#: lib/page-settings/toc-forms.php:73
 msgid "分割ページの内容も含め、本文全文から目次を作成し表示します。"
 msgstr ""
 
-#: lib/page-settings/toc-forms.php:92
+#: lib/page-settings/toc-forms.php:86
 msgid "投稿ページ"
 msgstr ""
 
-#: lib/page-settings/toc-forms.php:96
+#: lib/page-settings/toc-forms.php:90
 msgid "カテゴリーページ"
 msgstr ""
 
-#: lib/page-settings/toc-forms.php:98
+#: lib/page-settings/toc-forms.php:92
 msgid "タグページ"
 msgstr ""
 
-#: lib/page-settings/toc-forms.php:100
+#: lib/page-settings/toc-forms.php:94
 msgid "上記のページの目次表示を切り替えることができます。※[toc]ショートコードで目次を表示させている場合は一貫して表示されます。"
 msgstr ""
 
-#: lib/page-settings/toc-forms.php:108
+#: lib/page-settings/toc-forms.php:102
 msgid "目次タイトル"
 msgstr ""
 
-#: lib/page-settings/toc-forms.php:113
+#: lib/page-settings/toc-forms.php:107
 msgid "目次の上にラベル表示されるタイトルを入力してください。"
 msgstr ""
 
-#: lib/page-settings/toc-forms.php:121
+#: lib/page-settings/toc-forms.php:115
 msgid "目次切り替え"
 msgstr ""
 
-#: lib/page-settings/toc-forms.php:125
+#: lib/page-settings/toc-forms.php:119
 msgid "目次の表示切替機能を有効にする"
 msgstr ""
 
-#: lib/page-settings/toc-forms.php:126
+#: lib/page-settings/toc-forms.php:120
 msgid "目次内容の表示を切り替えるスイッチング機能を有効にするか。"
 msgstr ""
 
-#: lib/page-settings/toc-forms.php:130
+#: lib/page-settings/toc-forms.php:124
 msgid "開："
 msgstr ""
 
-#: lib/page-settings/toc-forms.php:131
+#: lib/page-settings/toc-forms.php:125
 #: lib/page-settings/toc-funcs.php:78
 msgid "開く"
 msgstr ""
 
-#: lib/page-settings/toc-forms.php:134
+#: lib/page-settings/toc-forms.php:128
 msgid "閉："
 msgstr ""
 
-#: lib/page-settings/toc-forms.php:136
+#: lib/page-settings/toc-forms.php:130
 msgid "目次を「開く」「閉じる」のキャプションを変更します。"
 msgstr ""
 
-#: lib/page-settings/toc-forms.php:139
+#: lib/page-settings/toc-forms.php:133
 msgid "最初から目次内容を表示する"
 msgstr ""
 
-#: lib/page-settings/toc-forms.php:140
+#: lib/page-settings/toc-forms.php:134
 msgid "ページ読み込み時に内容を表示した状態にするか。"
 msgstr ""
 
-#: lib/page-settings/toc-forms.php:149
+#: lib/page-settings/toc-forms.php:143
 msgid "表示条件"
 msgstr ""
 
-#: lib/page-settings/toc-forms.php:158
+#: lib/page-settings/toc-forms.php:152
 msgid "つ以上見出しがあるとき"
 msgstr ""
 
-#: lib/page-settings/toc-forms.php:159
+#: lib/page-settings/toc-forms.php:153
 msgid "設定した数以上の見出し数がある時のみ表示されます。"
 msgstr ""
 
-#: lib/page-settings/toc-forms.php:167
+#: lib/page-settings/toc-forms.php:161
 #: lib/widgets/toc.php:90
 msgid "目次表示の深さ"
 msgstr ""
 
-#: lib/page-settings/toc-forms.php:172
+#: lib/page-settings/toc-forms.php:166
 #: lib/widgets/toc.php:93
 msgid "H2見出しまで"
 msgstr ""
 
-#: lib/page-settings/toc-forms.php:173
+#: lib/page-settings/toc-forms.php:167
 #: lib/widgets/toc.php:94
 msgid "H3見出しまで"
 msgstr ""
 
-#: lib/page-settings/toc-forms.php:174
+#: lib/page-settings/toc-forms.php:168
 #: lib/widgets/toc.php:95
 msgid "H4見出しまで"
 msgstr ""
 
-#: lib/page-settings/toc-forms.php:175
+#: lib/page-settings/toc-forms.php:169
 #: lib/widgets/toc.php:96
 msgid "H5見出しまで"
 msgstr ""
 
-#: lib/page-settings/toc-forms.php:176
+#: lib/page-settings/toc-forms.php:170
 #: lib/widgets/toc.php:97
 msgid "H6見出しまで（デフォルト）"
 msgstr ""
 
-#: lib/page-settings/toc-forms.php:179
+#: lib/page-settings/toc-forms.php:173
 msgid "どの見出しの深さまで表示するかを設定します。"
 msgstr ""
 
-#: lib/page-settings/toc-forms.php:179
+#: lib/page-settings/toc-forms.php:173
 msgid "こちらで表示設定がされていないと、ショートコードで深さを指定していたとしても表示されません。"
 msgstr ""
 
-#: lib/page-settings/toc-forms.php:187
+#: lib/page-settings/toc-forms.php:181
 msgid "目次ナンバーの表示"
 msgstr ""
 
-#: lib/page-settings/toc-forms.php:193
+#: lib/page-settings/toc-forms.php:187
 msgid "数字（デフォルト）"
 msgstr ""
 
-#: lib/page-settings/toc-forms.php:194
+#: lib/page-settings/toc-forms.php:188
 msgid "数字詳細（ex: 1.1.1）"
 msgstr ""
 
-#: lib/page-settings/toc-forms.php:195
+#: lib/page-settings/toc-forms.php:189
 msgid "ドット（黒丸）"
 msgstr ""
 
-#: lib/page-settings/toc-forms.php:196
+#: lib/page-settings/toc-forms.php:190
 msgid "ドット（白丸）"
 msgstr ""
 
-#: lib/page-settings/toc-forms.php:197
+#: lib/page-settings/toc-forms.php:191
 msgid "黒四角"
 msgstr ""
 
-#: lib/page-settings/toc-forms.php:200
+#: lib/page-settings/toc-forms.php:194
 msgid "設定項目手前の数字の表示形式を設定します。"
 msgstr ""
 
-#: lib/page-settings/toc-forms.php:208
+#: lib/page-settings/toc-forms.php:202
 msgid "目次の中央表示"
 msgstr ""
 
-#: lib/page-settings/toc-forms.php:212
+#: lib/page-settings/toc-forms.php:206
 msgid "目次をメインカラムの中央に表示する"
 msgstr ""
 
-#: lib/page-settings/toc-forms.php:213
+#: lib/page-settings/toc-forms.php:207
 msgid "目次の表示位置です。無効にすると左側に表示されます。"
 msgstr ""
 
-#: lib/page-settings/toc-forms.php:221
+#: lib/page-settings/toc-forms.php:215
 msgid "目次の表示順"
 msgstr ""
 
-#: lib/page-settings/toc-forms.php:225
+#: lib/page-settings/toc-forms.php:219
 msgid "広告の手前に目次を表示する"
 msgstr ""
 
-#: lib/page-settings/toc-forms.php:226
+#: lib/page-settings/toc-forms.php:220
 msgid "広告やウィジェットの手前に目次を表示します。※最初のH2見出し手前に表示されているとき"
 msgstr ""
 
-#: lib/page-settings/toc-forms.php:234
+#: lib/page-settings/toc-forms.php:228
 msgid "見出し内タグ"
 msgstr ""
 
-#: lib/page-settings/toc-forms.php:238
+#: lib/page-settings/toc-forms.php:232
 msgid "H見出し内のタグを有効にする"
 msgstr ""
 
-#: lib/page-settings/toc-forms.php:239
+#: lib/page-settings/toc-forms.php:233
 msgid "h2-h6見出し内のHTMLタグをそのまま出力します。"
 msgstr ""
 
@@ -13098,25 +13053,49 @@ msgstr ""
 msgid "除外ウィジェット"
 msgstr ""
 
-#: lib/page-settings/_top-page.php:145
+#: lib/page-settings/_top-page.php:136
+msgid "おすすめ表示"
+msgstr ""
+
+#: lib/page-settings/_top-page.php:137
+msgid "画面の広さに応じて設定メニューを自動で見やすく切り替えます。"
+msgstr ""
+
+#: lib/page-settings/_top-page.php:140
+msgid "従来の表示"
+msgstr ""
+
+#: lib/page-settings/_top-page.php:141
+msgid "これまでと同じ順番でタブを表示します。"
+msgstr ""
+
+#: lib/page-settings/_top-page.php:160
 msgid "設定はリセットされました。"
 msgstr ""
 
-#: lib/page-settings/_top-page.php:150
+#: lib/page-settings/_top-page.php:165
 msgid "設定は保存されました。"
 msgstr ""
 
-#: lib/page-settings/_top-page.php:164
+#: lib/page-settings/_top-page.php:179
 msgid "Cocoonの設定全般についてはマニュアルを参照してください。"
 msgstr ""
 
-#: lib/page-settings/_top-page.php:165
+#: lib/page-settings/_top-page.php:180
 msgid "テーマ利用マニュアル"
 msgstr ""
 
-#: lib/page-settings/_top-page.php:169
-#: lib/page-settings/_top-page.php:228
+#: lib/page-settings/_top-page.php:185
+#: lib/page-settings/_top-page.php:260
 msgid "変更をまとめて保存"
+msgstr ""
+
+#: lib/page-settings/_top-page.php:194
+msgid "設定メニューの表示"
+msgstr ""
+
+#: lib/page-settings/_top-page.php:195
+msgid "おすすめ表示では、画面の広さに応じて設定メニューを自動で見やすく切り替えます。設定内容には影響しません。"
 msgstr ""
 
 #: lib/page-speech-balloon/demo.php:11
@@ -13647,59 +13626,68 @@ msgstr ""
 msgid "検索結果ページです。"
 msgstr ""
 
-#: lib/settings-preview.php:181
+#: lib/settings-preview.php:106
+#: lib/settings-preview.php:150
+msgid "動作プレビュー"
+msgstr ""
+
+#: lib/settings-preview.php:122
+msgid "プレビューの開閉状態を保存できませんでした。"
+msgstr ""
+
+#: lib/settings-preview.php:292
 msgid "ページが見つかりませんでした"
 msgstr ""
 
-#: lib/settings-preview.php:206
+#: lib/settings-preview.php:317
 msgid "サンプル記事タイトル"
 msgstr ""
 
-#: lib/settings-preview.php:208
+#: lib/settings-preview.php:319
 msgid "これはテーマ設定の見え方を確認するためのサンプル本文です。文字サイズ・行間・配色などの設定がどのように反映されるかをプレビューできます。"
 msgstr ""
 
-#: lib/settings-preview.php:210
+#: lib/settings-preview.php:321
 msgid "見出し2のサンプル"
 msgstr ""
 
-#: lib/settings-preview.php:211
+#: lib/settings-preview.php:322
 msgid "見出し2の装飾（背景色・ボーダー・キーカラー）がここに反映されます。本文の段落スタイルもあわせて確認できます。"
 msgstr ""
 
-#: lib/settings-preview.php:213
+#: lib/settings-preview.php:324
 msgid "見出し3のサンプル"
 msgstr ""
 
-#: lib/settings-preview.php:214
+#: lib/settings-preview.php:325
 msgid "見出し3の装飾を確認するためのサンプルテキストです。"
 msgstr ""
 
-#: lib/settings-preview.php:217
+#: lib/settings-preview.php:328
 msgid "これは引用ブロックのサンプルです。引用の装飾を確認できます。"
 msgstr ""
 
-#: lib/settings-preview.php:221
+#: lib/settings-preview.php:332
 msgid "リスト項目のサンプル1"
 msgstr ""
 
-#: lib/settings-preview.php:222
+#: lib/settings-preview.php:333
 msgid "リスト項目のサンプル2"
 msgstr ""
 
-#: lib/settings-preview.php:223
+#: lib/settings-preview.php:334
 msgid "リスト項目のサンプル3"
 msgstr ""
 
-#: lib/settings-preview.php:226
+#: lib/settings-preview.php:337
 msgid "リンクの色を確認するための"
 msgstr ""
 
-#: lib/settings-preview.php:226
+#: lib/settings-preview.php:337
 msgid "サンプルリンク"
 msgstr ""
 
-#: lib/settings-preview.php:226
+#: lib/settings-preview.php:337
 msgid "です。"
 msgstr ""
 

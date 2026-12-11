@@ -7,6 +7,19 @@ $_SERVER['SERVER_NAME'] = 'localhost';
 $_SERVER['SERVER_PORT'] = '80';
 $_SERVER['REQUEST_METHOD'] = 'GET';
 $_SERVER['REQUEST_URI'] = '/';
+$skin = $argv[3] ?? '';
+if ($skin !== '') {
+    if (!preg_match('/\A[a-z0-9-]+\z/', $skin)) {
+        throw new InvalidArgumentException('検証用スキンのディレクトリ名が不正です。');
+    }
+    // WordPress起動時から検証用スキンを適用する一時フックの登録
+    $GLOBALS['wp_filter']['get_skin_url'][10][] = array(
+        'function' => static function () use ($skin) {
+            return get_cocoon_template_directory_uri() . '/skins/' . $skin . '/style.css';
+        },
+        'accepted_args' => 0,
+    );
+}
 require '/var/www/html/wp-load.php';
 
 $mode = $argv[1] ?? 'fixed';
@@ -22,8 +35,12 @@ $_THEME_OPTIONS = array_merge($_THEME_OPTIONS, array(
     'toc_toggle_switch_enable' => 0,
     'mobile_button_layout_type' => 'header_and_footer_mobile_buttons',
     'fixed_mobile_buttons_enable' => 0,
+    'css_minify_enable' => 0,
+    'js_minify_enable' => 0,
 ));
-add_filter('get_skin_url', '__return_empty_string');
+if ($skin === '') {
+    add_filter('get_skin_url', '__return_empty_string');
+}
 // 目次と無関係な外部Clipboardスクリプトの読み込みを避けるための設定
 add_action('wp_footer', static function () {
     $GLOBALS['_MOBILE_COPY_BUTTON'] = false;

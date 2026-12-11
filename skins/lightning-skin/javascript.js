@@ -2,8 +2,8 @@
 
 //スムーズスクロール
 jQuery(function(){
-   // #で始まるアンカーをクリックした場合に処理
-   jQuery('a[href^=#]').click(function() {
+   // Cocoon標準の目次を除いたページ内リンクのスクロール
+   jQuery('a[href^="#"]').not('.entry-content .toc a').on('click', function() {
 	  // スクロールの速度
 	  var speed = 400; // ミリ秒
 	  // アンカーの値取得

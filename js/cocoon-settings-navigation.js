@@ -4,24 +4,49 @@
  * 既存radioを唯一の状態源として使い、保存対象の入力値には触れない。
  */
 
-function cocoonBuildSettingsNavigation( tabs, settings, inputs, panels ) {
-  // hidden属性と祖先の表示状態に基づく、実際に描画される操作対象の判定
-  const isElementVisible = ( element ) => {
-    if ( ! element || ! element.isConnected ) {
+function cocoonBuildSettingsNavigation( tabs, settings, inputs, tabMarker ) {
+  const responsiveMode = 'responsive';
+  const tabsMode = 'tabs';
+  const supportedModes = [ responsiveMode, tabsMode ];
+  const initialMode = tabs.dataset.navigationInitialMode;
+  let navigationMode = supportedModes.includes( initialMode ) ? initialMode : tabsMode;
+  let isNavigationModeSaved = true;
+  let isSavingNavigationMode = false;
+
+  const viewMode = document.getElementById( 'cocoon-settings-view-mode' );
+  const viewModeControl = viewMode?.querySelector( '.cocoon-settings-view-mode-control' );
+  const viewModeStatus = viewMode?.querySelector( '.cocoon-settings-view-mode-status' );
+  const viewModeButtons = Array.from(
+    viewModeControl?.querySelectorAll( '.cocoon-settings-view-mode-button' ) || []
+  );
+  if ( ! viewModeStatus || viewModeButtons.length !== supportedModes.length ) {
+    return false;
+  }
+
+  const hasVisibleStyle = ( element, needsBox = false ) => {
+    if ( ! element || element.hidden ) {
+      return false;
+    }
+
+    const { display, visibility } = window.getComputedStyle( element );
+    return (
+      display !== 'none' &&
+      ( ! needsBox || display !== 'contents' ) &&
+      visibility !== 'hidden' &&
+      visibility !== 'collapse'
+    );
+  };
+
+  // hidden属性と祖先の表示状態に基づく、描画可能な経路の判定
+  const hasVisibleAncestors = ( element ) => {
+    if ( ! element.isConnected ) {
       return false;
     }
 
     let currentElement = element;
 
     while ( currentElement && currentElement.nodeType === Node.ELEMENT_NODE ) {
-      const computedStyle = window.getComputedStyle( currentElement );
-
-      if (
-        currentElement.hidden ||
-        computedStyle.display === 'none' ||
-        computedStyle.visibility === 'hidden' ||
-        computedStyle.visibility === 'collapse'
-      ) {
+      if ( ! hasVisibleStyle( currentElement ) ) {
         return false;
       }
 
@@ -41,8 +66,11 @@ function cocoonBuildSettingsNavigation( tabs, settings, inputs, panels ) {
       currentElement = currentElement.parentElement;
     }
 
-    return element.getClientRects().length > 0;
+    return true;
   };
+
+  const isElementVisible = ( element ) =>
+    element && hasVisibleAncestors( element ) && element.getClientRects().length > 0;
 
   const labelElementsByInputId = new Map(
     Array.from( tabs.querySelectorAll( ':scope > .tab-label' ) ).map(
@@ -56,9 +84,12 @@ function cocoonBuildSettingsNavigation( tabs, settings, inputs, panels ) {
     ] )
   );
 
-  // スキンが元から隠したタブは拡張UIへ復活させず、従来のchecked状態だけを保持する。
+  // 共通の祖先は一度だけ確認し、矩形の計算を避けたタブラベルの表示判定
+  if ( ! hasVisibleAncestors( tabs ) ) {
+    return false;
+  }
   const navigationInputs = inputs.filter( ( input ) =>
-    isElementVisible( labelElementsByInputId.get( input.id ) )
+    hasVisibleStyle( labelElementsByInputId.get( input.id ), true )
   );
   const navigationInputIds = new Set(
     navigationInputs.map( ( input ) => input.id )
@@ -66,12 +97,6 @@ function cocoonBuildSettingsNavigation( tabs, settings, inputs, panels ) {
 
   const inputById = new Map(
     navigationInputs.map( ( input ) => [ input.id, input ] )
-  );
-  const panelByInputId = new Map(
-    panels.map( ( panel ) => [
-      panel.id.replace( /-content$/, '-input' ),
-      panel,
-    ] )
   );
   const configuredInputIds = new Set();
 
@@ -134,79 +159,6 @@ function cocoonBuildSettingsNavigation( tabs, settings, inputs, panels ) {
       input.setAttribute( 'aria-hidden', 'true' );
       input.setAttribute( 'inert', '' );
     } );
-
-  const responsiveMode = 'responsive';
-  const tabsMode = 'tabs';
-  const supportedModes = [ responsiveMode, tabsMode ];
-  let navigationMode = supportedModes.includes( settings.initialMode )
-    ? settings.initialMode
-    : tabsMode;
-  let isNavigationModeSaved = true;
-  let isSavingNavigationMode = false;
-
-  const viewMode = document.createElement( 'div' );
-  viewMode.className = 'cocoon-settings-view-mode';
-
-  const viewModeCopy = document.createElement( 'div' );
-  viewModeCopy.className = 'cocoon-settings-view-mode-copy';
-
-  const viewModeLabel = document.createElement( 'span' );
-  viewModeLabel.id = 'cocoon-settings-view-mode-label';
-  viewModeLabel.className = 'cocoon-settings-view-mode-label';
-  viewModeLabel.textContent = settings.viewModeLabel;
-
-  const viewModeDescription = document.createElement( 'span' );
-  viewModeDescription.id = 'cocoon-settings-view-mode-description';
-  viewModeDescription.className = 'cocoon-settings-view-mode-description';
-  viewModeDescription.textContent = settings.viewModeDescription;
-  viewModeCopy.append( viewModeLabel, viewModeDescription );
-
-  const viewModeControl = document.createElement( 'div' );
-  viewModeControl.className = 'cocoon-settings-view-mode-control';
-  viewModeControl.setAttribute( 'role', 'radiogroup' );
-  viewModeControl.setAttribute(
-    'aria-labelledby',
-    'cocoon-settings-view-mode-label'
-  );
-  viewModeControl.setAttribute(
-    'aria-describedby',
-    'cocoon-settings-view-mode-description'
-  );
-
-  // 送信対象に混ざらないtype=buttonを、相互排他的なradioとして読み上げられるようにする。
-  const createViewModeButton = ( mode, label, description ) => {
-    const button = document.createElement( 'button' );
-    button.type = 'button';
-    button.className = 'cocoon-settings-view-mode-button';
-    button.dataset.navigationMode = mode;
-    button.setAttribute( 'role', 'radio' );
-    button.setAttribute( 'aria-checked', 'false' );
-    button.tabIndex = -1;
-    button.title = description;
-    button.textContent = label;
-
-    return button;
-  };
-
-  const responsiveModeButton = createViewModeButton(
-    responsiveMode,
-    settings.responsiveModeLabel,
-    settings.responsiveModeDescription
-  );
-
-  const tabsModeButton = createViewModeButton(
-    tabsMode,
-    settings.tabsModeLabel,
-    settings.tabsModeDescription
-  );
-  const viewModeButtons = [ responsiveModeButton, tabsModeButton ];
-  viewModeControl.append( ...viewModeButtons );
-
-  const viewModeStatus = document.createElement( 'span' );
-  viewModeStatus.className = 'cocoon-settings-view-mode-status';
-  viewModeStatus.setAttribute( 'role', 'status' );
-  viewModeStatus.hidden = true;
-  viewMode.append( viewModeCopy, viewModeControl, viewModeStatus );
 
   const navigation = document.createElement( 'div' );
   navigation.className = 'cocoon-settings-navigation';
@@ -273,9 +225,9 @@ function cocoonBuildSettingsNavigation( tabs, settings, inputs, panels ) {
     }
 
     window.requestAnimationFrame( () => {
-      const panel = panelByInputId.get( input.id );
-
-      if ( ! panel ) {
+      // 後から読み込まれる設定フォームも対象にした、操作時点でのパネル取得
+      const panel = document.getElementById( input.id.replace( /-input$/, '-content' ) );
+      if ( panel?.parentElement !== tabs ) {
         return;
       }
 
@@ -355,8 +307,8 @@ function cocoonBuildSettingsNavigation( tabs, settings, inputs, panels ) {
 
   navigation.append( sidebar, mobilePicker );
 
-  // 既存radioと全contentの兄弟関係を変えず、最初のcontent直前へ表示UIだけを挿入する。
-  tabs.insertBefore( navigation, panels[ 0 ] );
+  // 既存タブとフォームの兄弟関係を保った、フォーム直前へのメニュー挿入
+  tabMarker.before( navigation );
 
   // 管理済みの検索・開閉状態だけによる可視項目の取得
   const getVisibleNavigationItems = () =>
@@ -400,7 +352,7 @@ function cocoonBuildSettingsNavigation( tabs, settings, inputs, panels ) {
 
       event.preventDefault();
 
-      let nextIndex = currentIndex;
+      let nextIndex;
 
       if ( event.key === 'Home' ) {
         nextIndex = 0;
@@ -694,6 +646,9 @@ function cocoonBuildSettingsNavigation( tabs, settings, inputs, panels ) {
     } );
 
     synchronizeNavigation();
+  };
+
+  const synchronizeResponsiveState = () => {
     synchronizeNavigationWidth();
     synchronizeInteractionMode();
   };
@@ -782,6 +737,7 @@ function cocoonBuildSettingsNavigation( tabs, settings, inputs, panels ) {
 
       if ( requestedMode !== navigationMode ) {
         applyNavigationMode( requestedMode );
+        synchronizeResponsiveState();
       }
       persistNavigationMode( requestedMode );
     } );
@@ -789,7 +745,7 @@ function cocoonBuildSettingsNavigation( tabs, settings, inputs, panels ) {
     // radioグループの標準操作に合わせ、矢印キーとHome・Endでも1項目だけを選択する。
     button.addEventListener( 'keydown', ( event ) => {
       const currentIndex = viewModeButtons.indexOf( button );
-      let nextIndex = currentIndex;
+      let nextIndex;
 
       if ( [ 'ArrowRight', 'ArrowDown' ].includes( event.key ) ) {
         nextIndex = ( currentIndex + 1 ) % viewModeButtons.length;
@@ -822,19 +778,14 @@ function cocoonBuildSettingsNavigation( tabs, settings, inputs, panels ) {
 
   // 初期化完了後だけ既存タブを置き換え、途中エラー時は従来UIへフォールバックする。
   tabs.classList.add( 'is-navigation-enhanced' );
-  synchronizeNavigationWidth();
   applyNavigationMode( navigationMode );
-  tabs.before( viewMode );
 
-  const synchronizeResponsiveState = () => {
-    synchronizeNavigationWidth();
-    synchronizeInteractionMode();
-  };
-
+  // HTML解析中の幅計測を避けるため、ブラウザーのレイアウト完了後に行う初回の幅判定
   if ( 'ResizeObserver' in window ) {
     const observer = new ResizeObserver( synchronizeResponsiveState );
     observer.observe( tabs );
   } else {
+    synchronizeResponsiveState();
     window.addEventListener( 'resize', synchronizeResponsiveState );
   }
 
@@ -842,19 +793,15 @@ function cocoonBuildSettingsNavigation( tabs, settings, inputs, panels ) {
   inputs.forEach( ( input ) => {
     input.addEventListener( 'change', synchronizeNavigation );
   } );
+  viewModeButtons.forEach( ( button ) => {
+    button.disabled = false;
+  } );
 
   return true;
 }
 
 // 初期化失敗時も元のタブとアクセシビリティ属性を正確に戻す。
 function cocoonRestoreSettingsNavigation( tabs, snapshot ) {
-  document
-    .querySelectorAll( '.cocoon-settings-view-mode' )
-    .forEach( ( element ) => {
-      if ( ! snapshot.viewModeElements.has( element ) ) {
-        element.remove();
-      }
-    } );
   tabs
     .querySelectorAll( ':scope > .cocoon-settings-navigation' )
     .forEach( ( element ) => {
@@ -880,19 +827,25 @@ function cocoonRestoreSettingsNavigation( tabs, snapshot ) {
   } );
 }
 
-// フッターでは直ちに初期化し、DOMが未完成の場合だけDOMContentLoadedを一度待つ。
+// タブ名の読み込み直後からの初期化と、従来タブへの復帰
 function cocoonInitializeSettingsNavigation() {
   const stateAttribute = 'data-cocoon-settings-navigation-state';
   const tabs = document.querySelector(
     '.toplevel_page_theme-settings .wrap.admin-settings #tabs'
   );
 
-  if ( ! tabs ) {
+  const tabMarker = tabs?.querySelector( ':scope > #cocoon-settings-tabs-ready' );
+  if (
+    ! tabMarker ||
+    ( document.readyState === 'loading' && ! tabMarker.hasAttribute( 'data-ready' ) )
+  ) {
     return false;
   }
 
-  // 可視性判定より先にマスクを外し、同じ同期処理内で完成状態まで構築する。
-  tabs.classList.remove( 'is-navigation-booting' );
+  const loading = document.getElementById( 'cocoon-settings-loading' );
+  if ( loading ) {
+    loading.hidden = true;
+  }
 
   if (
     tabs.hasAttribute( stateAttribute ) ||
@@ -911,11 +864,7 @@ function cocoonInitializeSettingsNavigation() {
   const inputs = Array.from(
     tabs.querySelectorAll( ':scope > .tab-input[type="radio"]' )
   );
-  const panels = Array.from(
-    tabs.querySelectorAll( ':scope > .metabox-holder' )
-  );
-
-  if ( inputs.length === 0 || panels.length === 0 ) {
+  if ( inputs.length === 0 ) {
     return false;
   }
 
@@ -933,15 +882,12 @@ function cocoonInitializeSettingsNavigation() {
       tabs.querySelectorAll( ':scope > .cocoon-settings-navigation' )
     ),
     tabsClass: tabs.getAttribute( 'class' ),
-    viewModeElements: new Set(
-      document.querySelectorAll( '.cocoon-settings-view-mode' )
-    ),
   };
 
   tabs.setAttribute( stateAttribute, 'initializing' );
 
   try {
-    if ( ! cocoonBuildSettingsNavigation( tabs, settings, inputs, panels ) ) {
+    if ( ! cocoonBuildSettingsNavigation( tabs, settings, inputs, tabMarker ) ) {
       cocoonRestoreSettingsNavigation( tabs, snapshot );
       tabs.setAttribute( stateAttribute, 'fallback' );
       return true;

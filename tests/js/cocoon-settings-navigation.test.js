@@ -14,7 +14,7 @@ const topPageSource = fs.readFileSync(
   'utf8'
 );
 const bootScriptMatch = topPageSource.match(
-  /<script>\s*([\s\S]*?document\.currentScript\.parentElement[\s\S]*?)\s*<\/script>/u
+  /<script id="cocoon-settings-tabs-ready">\s*([\s\S]*?)\s*<\/script>/u
 );
 assert.ok( bootScriptMatch, 'PHP内の初期描画ブート処理を取得できること' );
 const bootScript = bootScriptMatch[ 1 ];
@@ -30,7 +30,17 @@ const createSettingsMarkup = (
       <form id="settings-form">
         <input id="draft-title" name="draft_title" type="text" value="保存済み値">
         <input id="keep-enabled" name="keep_enabled" type="checkbox" value="1" checked>
-        <div id="tabs" data-navigation-initial-mode="${ initialMode }">
+        <span id="cocoon-settings-loading" role="status" hidden>読み込み中...</span>
+        <div id="cocoon-settings-view-mode" class="cocoon-settings-view-mode">
+          <span id="cocoon-settings-view-mode-label">設定メニューの表示</span>
+          <span id="cocoon-settings-view-mode-description">設定内容には影響しません。</span>
+          <div class="cocoon-settings-view-mode-control" role="radiogroup" aria-labelledby="cocoon-settings-view-mode-label" aria-describedby="cocoon-settings-view-mode-description">
+            <button type="button" class="cocoon-settings-view-mode-button" data-navigation-mode="responsive" role="radio" aria-checked="${ initialMode === 'responsive' }" tabindex="${ initialMode === 'responsive' ? 0 : -1 }" disabled>おすすめ表示</button>
+            <button type="button" class="cocoon-settings-view-mode-button" data-navigation-mode="tabs" role="radio" aria-checked="${ initialMode === 'tabs' }" tabindex="${ initialMode === 'tabs' ? 0 : -1 }" disabled>従来の表示</button>
+          </div>
+          <span class="cocoon-settings-view-mode-status" role="status" hidden></span>
+        </div>
+        <div id="tabs" class="tabs is-navigation-mode-${ initialMode }" data-navigation-initial-mode="${ initialMode }">
           <input id="tab-alpha-input" class="tab-input" name="tab" type="radio" value="alpha"${
             initialChecked === 'alpha' ? ' checked' : ''
           }>
@@ -43,6 +53,7 @@ const createSettingsMarkup = (
             initialChecked === 'skin-hidden' ? ' checked' : ''
           }>
           <label class="tab-label" for="tab-skin-hidden-input" style="display: none">Skin hidden</label>
+          <script id="cocoon-settings-tabs-ready" data-ready></script>
           <div id="tab-alpha-content" class="metabox-holder">Alpha panel</div>
           <div id="tab-beta-content" class="metabox-holder">Beta panel</div>
           <div id="tab-skin-hidden-content" class="metabox-holder">Hidden panel</div>
@@ -53,17 +64,9 @@ const createSettingsMarkup = (
 </html>`;
 
 // PHPから渡される翻訳済み設定を、テストで必要な全項目を含めて再現する。
-const createNavigationSettings = ( initialMode ) => ( {
+const createNavigationSettings = () => ( {
   ajaxUrl: 'http://localhost/wp-admin/admin-ajax.php',
   nonce: 'test-nonce',
-  initialMode,
-  viewModeLabel: '設定メニューの表示',
-  viewModeDescription:
-    'おすすめ表示では、設定メニューを自動で見やすく切り替えます。設定内容には影響しません。',
-  responsiveModeLabel: 'おすすめ表示',
-  responsiveModeDescription: '設定メニューを自動で見やすく切り替えます。',
-  tabsModeLabel: '従来の表示',
-  tabsModeDescription: 'これまでと同じ順番でタブを表示します。',
   modeSaveError: '表示モードを保存できませんでした。',
   modeNonceError:
     '表示モードの保存期限が切れました。ページを再読み込みしてください。',
@@ -100,6 +103,7 @@ const createHarness = async ( {
   initialMode = 'responsive',
   initialTabsClass = '',
   reverseTabs = false,
+  simulateStreaming = false,
   throwOnObserve = false,
   ungroupedBeta = false,
 } = {} ) => {
@@ -123,6 +127,8 @@ const createHarness = async ( {
   }
   const scrollCalls = [];
   const resizeObservers = [];
+  let tabsWidthReads = 0;
+  let tabLabelRectReads = 0;
   let tabsWidth = 1200;
   let layoutMode = 'desktop';
 
@@ -130,14 +136,15 @@ const createHarness = async ( {
     tabs.className = initialTabsClass;
   }
 
-  // PHP内の極小ブート処理を再現し、メイン初期化が同期的に解除することを検証する。
-  if ( initialMode === 'responsive' ) {
-    tabs.classList.add( 'is-navigation-booting' );
-  }
+  const loading = document.getElementById( 'cocoon-settings-loading' );
+  loading.hidden = false;
 
   Object.defineProperty( tabs, 'clientWidth', {
     configurable: true,
-    get: () => tabsWidth,
+    get: () => {
+      tabsWidthReads += 1;
+      return tabsWidth;
+    },
   } );
   Object.defineProperty( window, 'innerHeight', {
     configurable: true,
@@ -186,6 +193,9 @@ const createHarness = async ( {
   Object.defineProperty( window.HTMLElement.prototype, 'getClientRects', {
     configurable: true,
     value() {
+      if ( this.classList.contains( 'tab-label' ) ) {
+        tabLabelRectReads += 1;
+      }
       let currentElement = this;
 
       while ( currentElement && currentElement.nodeType === 1 ) {
@@ -259,7 +269,7 @@ const createHarness = async ( {
   } else {
     delete window.ResizeObserver;
   }
-  window.cocoonSettingsNavigationData = createNavigationSettings( initialMode );
+  window.cocoonSettingsNavigationData = createNavigationSettings();
   // 拡張タブと同じく、PHPの標準分類に含まれないタブの再現
   if ( ungroupedBeta ) {
     window.cocoonSettingsNavigationData.groups[ 0 ].tabs = [
@@ -294,15 +304,23 @@ const createHarness = async ( {
     } )
   );
 
-  // DOMが存在するフッター読込では、DOMContentLoadedを待たず同じ評価中に完成させる。
+  // タブ名とフォームを別々に受信する場合の再現
+  const marker = document.getElementById( 'cocoon-settings-tabs-ready' );
+  if ( simulateStreaming ) {
+    marker.removeAttribute( 'data-ready' );
+    tabs.querySelectorAll( ':scope > .metabox-holder' ).forEach( ( panel ) => panel.remove() );
+  }
   const readyStateBeforeEvaluation = document.readyState;
   window.eval( navigationScript );
 
-  assert.strictEqual(
-    tabs.classList.contains( 'is-navigation-booting' ),
-    false,
-    '初期描画マスクを同期的に解除すること'
-  );
+  if ( simulateStreaming ) {
+    assert.ok( ! tabs.hasAttribute( 'data-cocoon-settings-navigation-state' ) );
+    assert.ok( document.querySelector( '[data-navigation-mode="responsive"]' ).disabled );
+    marker.setAttribute( 'data-ready', '' );
+    assert.ok( window.cocoonInitializeSettingsNavigation() );
+  }
+
+  assert.ok( loading.hidden, '初期化を終えた時点で読み込み表示も解除すること' );
 
   if ( ! throwOnObserve ) {
     assert.strictEqual(
@@ -321,6 +339,14 @@ const createHarness = async ( {
     hasResizeObserver ? 1 : 0,
     '利用可能な場合だけResizeObserverを1件登録すること'
   );
+
+  // HTML解析中に矩形や幅の計算を強制せず、最初のレイアウト通知で表示幅を確定することの検証
+  assert.strictEqual( tabLabelRectReads, 0 );
+  assert.strictEqual( tabsWidthReads, hasResizeObserver ? 0 : 1 );
+  if ( ! throwOnObserve && resizeObservers[ 0 ] ) {
+    resizeObservers[ 0 ].trigger();
+    assert.strictEqual( tabsWidthReads, 1 );
+  }
 
   return {
     browserErrors,
@@ -1147,7 +1173,9 @@ const testSaveErrorAnnouncementOrder = async () => {
 
 // DOMが既にある場合の即時初期化と、同じスクリプトの二重評価防止を検証する。
 const testImmediateAndIdempotentInitialization = async () => {
-  const harness = await createHarness();
+  const harness = await createHarness( { simulateStreaming: true } );
+  assert.strictEqual( harness.tabs.querySelector( ':scope > .metabox-holder' ), null );
+  assert.ok( ! harness.document.querySelector( '[data-navigation-mode="responsive"]' ).disabled );
   const { document, form, tabs, window } = harness;
 
   assert.strictEqual(
@@ -1195,7 +1223,7 @@ const testImmediateAndIdempotentInitialization = async () => {
 // 初期化の最深部で例外が起きても、元タブとフォームを完全に復元することを検証する。
 const testInitializationFailureRestoresLegacyTabs = async () => {
   const harness = await createHarness( {
-    initialTabsClass: 'tabs custom-tabs-class',
+    initialTabsClass: 'tabs custom-tabs-class is-navigation-mode-responsive',
     throwOnObserve: true,
   } );
   const { document, form, tabs, window } = harness;
@@ -1215,12 +1243,12 @@ const testInitializationFailureRestoresLegacyTabs = async () => {
   );
   assert.strictEqual(
     tabs.className,
-    'tabs custom-tabs-class',
+    'tabs custom-tabs-class is-navigation-mode-responsive',
     '失敗時は独自クラスを含む初期classを復元すること'
   );
   assert.strictEqual(
-    document.querySelectorAll( '.cocoon-settings-view-mode' ).length,
-    0
+    document.querySelectorAll( '.cocoon-settings-view-mode button:disabled' ).length,
+    2
   );
   assert.strictEqual(
     tabs.querySelectorAll( ':scope > .cocoon-settings-navigation' ).length,
@@ -1248,8 +1276,8 @@ const testInitializationFailureRestoresLegacyTabs = async () => {
   harness.dom.window.close();
 };
 
-// ローカライズデータが欠けても初期描画マスクを残さず、従来タブを表示する。
-const testMissingSettingsReleasesBootMask = () => {
+// ローカライズデータが欠けた場合の初期表示と再試行経路の維持
+const testMissingSettingsPreservesInitialDisplay = () => {
   const dom = new JSDOM( createSettingsMarkup(), {
     pretendToBeVisual: true,
     runScripts: 'outside-only',
@@ -1257,15 +1285,13 @@ const testMissingSettingsReleasesBootMask = () => {
   } );
   const { document } = dom.window;
   const tabs = document.getElementById( 'tabs' );
-  tabs.classList.add( 'is-navigation-booting' );
+  const loading = document.getElementById( 'cocoon-settings-loading' );
+  loading.hidden = false;
 
   dom.window.eval( navigationScript );
 
-  assert.strictEqual(
-    tabs.classList.contains( 'is-navigation-booting' ),
-    false,
-    '設定データ不足時も従来タブを再表示すること'
-  );
+  assert.ok( tabs.classList.contains( 'is-navigation-mode-responsive' ) );
+  assert.ok( loading.hidden );
   assert.strictEqual(
     document.querySelectorAll( '.cocoon-settings-navigation' ).length,
     0
@@ -1279,45 +1305,52 @@ const testMissingSettingsReleasesBootMask = () => {
   dom.window.close();
 };
 
-// PHPに埋め込んだ実ブート処理が、初期マスクと自動復帰を正しく行うことを検証する。
+// PHPに埋め込んだ初期化処理の表示モード別の動きと自動復帰
 const testInlineBootScriptFallback = () => {
-  const dom = new JSDOM( createSettingsMarkup(), {
-    pretendToBeVisual: true,
-    runScripts: 'dangerously',
-    url: 'http://localhost/wp-admin/admin.php?page=theme-settings',
-  } );
-  const { document } = dom.window;
-  const tabs = document.getElementById( 'tabs' );
-  let fallbackDelay = null;
+  for ( const [ initialMode, fallback ] of [
+    [ 'responsive', 'DOMContentLoaded' ],
+    [ 'responsive', 'timer' ],
+    [ 'tabs', 'DOMContentLoaded' ],
+  ] ) {
+    const dom = new JSDOM( createSettingsMarkup( 'alpha', initialMode ), {
+      pretendToBeVisual: true,
+      runScripts: 'dangerously',
+      url: 'http://localhost/wp-admin/admin.php?page=theme-settings',
+    } );
+    const { document } = dom.window;
+    const tabs = document.getElementById( 'tabs' );
+    const loading = document.getElementById( 'cocoon-settings-loading' );
+    let fallbackCallback;
 
-  dom.window.setTimeout = ( callback, delay ) => {
-    fallbackDelay = delay;
-    return 1;
-  };
+    dom.window.setTimeout = ( callback, delay ) => {
+      assert.strictEqual( delay, 10000, '10秒の最終復帰経路を登録すること' );
+      fallbackCallback = callback;
+      return 1;
+    };
 
-  const script = document.createElement( 'script' );
-  script.textContent = bootScript;
-  tabs.prepend( script );
+    assert.ok( loading.hidden, 'JavaScriptの実行前は読み込み表示を隠すこと' );
 
-  assert.strictEqual(
-    tabs.classList.contains( 'is-navigation-booting' ),
-    true,
-    '最初のタブを解析する前に初期描画マスクを付けること'
-  );
-  assert.strictEqual(
-    fallbackDelay,
-    10000,
-    '10秒の最終復帰経路を登録すること'
-  );
+    const script = document.createElement( 'script' );
+    script.id = 'cocoon-settings-tabs-ready';
+    script.textContent = bootScript;
+    document.getElementById( script.id ).replaceWith( script );
 
-  document.dispatchEvent( new dom.window.Event( 'DOMContentLoaded' ) );
-  assert.strictEqual(
-    tabs.classList.contains( 'is-navigation-booting' ),
-    false,
-    'メインJavaScriptがなくてもDOMContentLoadedで従来タブへ戻すこと'
-  );
+    assert.ok( ! loading.hidden, 'どちらの表示モードでも初期化中は読み込み表示を出すこと' );
+    assert.ok( tabs.classList.contains( 'is-navigation-mode-' + initialMode ) );
+    assert.ok( document.querySelector( 'button[data-navigation-mode="' + initialMode + '"][aria-checked="true"]' ) );
+    assert.ok( fallbackCallback, 'タイムアウト時の復帰処理を登録すること' );
 
-  dom.window.close();
+    if ( fallback === 'timer' ) {
+      fallbackCallback();
+    } else {
+      document.dispatchEvent( new dom.window.Event( fallback ) );
+    }
+
+    assert.ok( loading.hidden, '復帰時に読み込み表示を解除すること' );
+    assert.ok( tabs.classList.contains( 'is-navigation-mode-' + initialMode ) );
+
+    dom.window.close();
+  }
 };
 
 // 標準分類外の拡張タブに対するナビ生成とradio同期の検証
@@ -1703,8 +1736,8 @@ const testSkinSettingsFollowSelection = () => {
     'Running initialization failure restoration test...\n'
   );
   await testInitializationFailureRestoresLegacyTabs();
-  process.stdout.write( 'Running boot-mask fallback test...\n' );
-  testMissingSettingsReleasesBootMask();
+  process.stdout.write( '設定データ不足時の初期表示を検証中...\n' );
+  testMissingSettingsPreservesInitialDisplay();
   process.stdout.write( 'Running inline boot-script fallback test...\n' );
   testInlineBootScriptFallback();
   process.stdout.write( 'スキンの代表行と保存値の同期を検証中...\n' );

@@ -99,6 +99,57 @@ function get_content_excerpt($content, $length = 120){
 }
 endif;
 
+if ( !function_exists( 'cocoon_is_filtering_automatic_excerpt' ) ):
+function cocoon_is_filtering_automatic_excerpt(){
+  global $wp_current_filter;
+
+  // 抜粋の中で別の本文フィルターが呼ばれる場合を除いた、抜粋本文の判定
+  return current_filter() === 'the_content'
+    && ($wp_current_filter[count($wp_current_filter) - 2] ?? null) === 'get_the_excerpt';
+}
+endif;
+
+add_filter('the_content', 'cocoon_limit_automatic_excerpt_source', PHP_INT_MAX);
+if ( !function_exists( 'cocoon_limit_automatic_excerpt_source' ) ):
+function cocoon_limit_automatic_excerpt_source($content){
+  if (!is_string($content) || strlen($content) < 65536 || !cocoon_is_filtering_automatic_excerpt() ||
+      has_filter('wp_trim_words') || !function_exists('mb_check_encoding') || !function_exists('wp_get_word_count_type') ||
+      strpos(wp_get_word_count_type(), 'characters') !== 0 ||
+      !preg_match('/^utf-?8$/i', get_option('blog_charset'))) {
+    return $content;
+  }
+
+  // WordPress本体の翻訳を利用した抜粋の既定文字数
+  $length = (int) translate_with_gettext_context('55', 'excerpt_length', 'default');
+  if (has_filter('excerpt_length')) {
+    // WordPressの投稿の抜粋ブロックで最後に指定される固定の文字数
+    $last_callbacks = $GLOBALS['wp_filter']['excerpt_length']->callbacks[PHP_INT_MAX] ?? array();
+    if (array_key_last($last_callbacks) !== 'block_core_post_excerpt_excerpt_length' ||
+        !function_exists('block_core_post_excerpt_excerpt_length')) {
+      return $content;
+    }
+    $length = (int) block_core_post_excerpt_excerpt_length();
+  }
+  if ($length < 1 || $length >= strlen($content) - 2) {
+    return $content;
+  }
+
+  // WordPress本体と同じタグ除去と空白の正規化
+  $text = trim(preg_replace('/[\n\r\t ]+/', ' ', wp_strip_all_tags($content)) ?? '', ' ');
+  if (!mb_check_encoding($text, 'UTF-8')) {
+    return $content;
+  }
+
+  // 省略記号の判定に必要な文字と、末尾の空白を見込んだ先頭部分
+  $prefix = mb_substr($text, 0, $length + 2, 'UTF-8');
+  if ($prefix === $text || wp_strip_all_tags($prefix) !== trim($prefix) ||
+      mb_strlen(trim($prefix), 'UTF-8') <= $length) {
+    return $content;
+  }
+  return $prefix;
+}
+endif;
+
 //images/no-image.pngを使用するimgタグに出力するサイズ関係の属性
 if ( !function_exists( 'get_noimage_sizes_attr' ) ):
 function get_noimage_sizes_attr($image = null){

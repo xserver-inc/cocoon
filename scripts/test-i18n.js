@@ -541,12 +541,12 @@ const rakuColorChanging = readThemeFile(
 
 assert.match(
   skinFunctions,
-  /\$name\s*=\s*trim\(strip_tags\(\$matches\[2\]\)\);\s*\$skin_name\s*=\s*translate_skin_metadata\(\$name\)/,
+  /\$name\s*=\s*\$metadata\['skin_name'\];\s*\$skin_name\s*=\s*translate_skin_metadata\(\$name\)/,
   'スキン名が実行時翻訳になっていません。'
 );
 assert.match(
   skinFunctions,
-  /\$description\s*=\s*translate_skin_metadata\(trim\(\$m\[1\]\)\)/,
+  /\$description\s*=\s*\$metadata\['description'\]\s*===\s*null\s*\?\s*null\s*:\s*translate_skin_metadata\(\$metadata\['description'\]\)/,
   'スキン説明文が実行時翻訳になっていません。'
 );
 assert.ok(

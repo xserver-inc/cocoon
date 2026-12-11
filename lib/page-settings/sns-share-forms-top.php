@@ -15,19 +15,13 @@ if ( !defined( 'ABSPATH' ) ) exit; ?>
       <tbody>
 
         <?php if (DEBUG_ADMIN_DEMO_ENABLE && apply_filters('cocoon_setting_preview_sns_share_top', true)): ?>
-        <!-- プレビュー画面 -->
-        <tr>
-          <th scope="row">
-            <label><?php _e( 'プレビュー', THEME_NAME ) ?></label>
-          </th>
-          <td>
+          <?php cocoon_render_settings_preview_table_row('sns_share_top', static function () { ?>
             <div class="demo">
             <?php //テンプレートの読み込み
               if (is_sns_top_share_buttons_visible())
                 get_template_part_with_option('tmp/sns-share-buttons', SS_TOP); ?>
             </div>
-          </td>
-        </tr>
+          <?php }); ?>
         <?php endif; ?>
 
         <!-- トップシェアボタンの表示 -->

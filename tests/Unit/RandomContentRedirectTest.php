@@ -59,12 +59,12 @@ final class RandomContentRedirectTest extends TestCase
     }
 
     /**
-     * 設定の未保存時に無効化せずWordPressと他プラグインの状態に従う確認
+     * 設定の未保存時にランダム投稿転送を無効にする初期動作の確認
      */
-    public function testDefaultPreservesWordPressBehavior(): void
+    public function testDefaultDisablesRandomContentRedirect(): void
     {
-        $this->assertFalse(is_random_content_redirect_disabled());
-        $this->assertTrue(cocoon_filter_random_content_redirect_enabled(true));
+        $this->assertTrue(is_random_content_redirect_disabled());
+        $this->assertFalse(cocoon_filter_random_content_redirect_enabled(true));
         $this->assertFalse(cocoon_filter_random_content_redirect_enabled(false));
     }
 
@@ -81,8 +81,9 @@ final class RandomContentRedirectTest extends TestCase
     public static function redirectStateProvider(): array
     {
         return [
-            '未チェックと標準有効' => ['', true, true],
-            '未チェックと他プラグインでの無効化' => ['', false, false],
+            '以前の未チェックと標準有効' => ['', true, true],
+            '未チェックと標準有効' => ['0', true, true],
+            '未チェックと他プラグインでの無効化' => ['0', false, false],
             'チェック済みと標準有効' => ['1', true, false],
             'チェック済みと他プラグインでの無効化' => ['1', false, false],
         ];
@@ -94,12 +95,18 @@ final class RandomContentRedirectTest extends TestCase
     public function testSavePersistsCheckedAndUncheckedValues(): void
     {
         $this->supportRandomContentRedirect();
-        $_POST[OP_RANDOM_CONTENT_REDIRECT_DISABLE] = '1';
         require dirname(__DIR__, 2) . '/lib/page-settings/others-posts.php';
+        $this->assertArrayNotHasKey(OP_RANDOM_CONTENT_REDIRECT_DISABLE, $GLOBALS['test_theme_mods']);
         $this->assertTrue(is_random_content_redirect_disabled());
 
-        $_POST = [];
+        $_POST[OP_RANDOM_CONTENT_REDIRECT_DISABLE] = '1';
         require dirname(__DIR__, 2) . '/lib/page-settings/others-posts.php';
+        $this->assertSame('1', get_theme_mod(OP_RANDOM_CONTENT_REDIRECT_DISABLE));
+        $this->assertTrue(is_random_content_redirect_disabled());
+
+        $_POST[OP_RANDOM_CONTENT_REDIRECT_DISABLE] = '0';
+        require dirname(__DIR__, 2) . '/lib/page-settings/others-posts.php';
+        $this->assertSame('0', get_theme_mod(OP_RANDOM_CONTENT_REDIRECT_DISABLE));
         $this->assertFalse(is_random_content_redirect_disabled());
     }
 
@@ -111,6 +118,7 @@ final class RandomContentRedirectTest extends TestCase
         $GLOBALS['test_theme_mods'][OP_RANDOM_CONTENT_REDIRECT_DISABLE] = '1';
         $this->assertFalse(cocoon_supports_random_content_redirect());
         $this->assertStringNotContainsString('name="random_content_redirect_disable"', $this->renderForm());
+        $_POST[OP_RANDOM_CONTENT_REDIRECT_DISABLE] = '0';
         require dirname(__DIR__, 2) . '/lib/page-settings/others-posts.php';
         $this->assertTrue(is_random_content_redirect_disabled());
 
@@ -120,49 +128,61 @@ final class RandomContentRedirectTest extends TestCase
     }
 
     /**
-     * 初期状態のチェックなし表示とWordPress 7.2以降の注意書きの確認
+     * 初期状態のチェックとチェック解除時の送信値の確認
      */
-    public function testSupportedFormIsInitiallyUnchecked(): void
+    public function testSupportedFormIsInitiallyCheckedAndSubmitsZeroWhenUnchecked(): void
     {
         $this->supportRandomContentRedirect();
         $html = $this->renderForm();
         $checkbox = $this->getCheckbox($html);
-        $this->assertFalse($checkbox->hasAttribute('checked'));
+        $this->assertTrue($checkbox->hasAttribute('checked'));
+        $hidden = $checkbox->previousElementSibling;
+        $this->assertInstanceOf(\DOMElement::class, $hidden);
+        $this->assertSame('hidden', $hidden->getAttribute('type'));
+        $this->assertSame($checkbox->getAttribute('name'), $hidden->getAttribute('name'));
+        $this->assertSame('0', $hidden->getAttribute('value'));
+        $this->assertSame('1', $checkbox->getAttribute('value'));
         $this->assertStringContainsString('WordPress 7.2以降', $html);
         $this->assertStringContainsString('未チェックの場合はWordPressの標準動作と他のプラグインの設定に従います。', $html);
 
-        $GLOBALS['test_theme_mods'][OP_RANDOM_CONTENT_REDIRECT_DISABLE] = '1';
-        $this->assertTrue($this->getCheckbox($this->renderForm())->hasAttribute('checked'));
+        $GLOBALS['test_theme_mods'][OP_RANDOM_CONTENT_REDIRECT_DISABLE] = '0';
+        $this->assertFalse($this->getCheckbox($this->renderForm())->hasAttribute('checked'));
     }
 
     /**
-     * 初期状態で余分なURLルール更新や状態保存が発生しないことの確認
+     * 保存済みの有効化により無効化用のURLルール更新が発生しないことの確認
      */
-    public function testDefaultDoesNotRegenerateRewriteRules(): void
+    public function testExistingEnabledSettingDoesNotRegenerateRewriteRules(): void
     {
         $this->supportRandomContentRedirect();
+        $GLOBALS['test_theme_mods'][OP_RANDOM_CONTENT_REDIRECT_DISABLE] = '';
         cocoon_sync_random_content_redirect_rewrite_rules();
         $this->assertSame([], $this->rewriteFlushes);
         $this->assertSame([], $this->optionWrites);
     }
 
     /**
-     * 無効化と標準状態への復帰の各変更時だけURLルールが更新されることの確認
+     * 初期状態と設定変更時に一度だけURLルールが更新されることの確認
      */
     public function testRewriteRulesAreUpdatedOncePerSettingChange(): void
     {
         $this->supportRandomContentRedirect();
-        $GLOBALS['test_theme_mods'][OP_RANDOM_CONTENT_REDIRECT_DISABLE] = '1';
         cocoon_sync_random_content_redirect_rewrite_rules();
         cocoon_sync_random_content_redirect_rewrite_rules();
         $this->assertSame([false], $this->rewriteFlushes);
         $this->assertSame([['cocoon_random_content_redirect_disabled', true, false]], $this->optionWrites);
 
-        unset($GLOBALS['test_theme_mods'][OP_RANDOM_CONTENT_REDIRECT_DISABLE]);
+        $GLOBALS['test_theme_mods'][OP_RANDOM_CONTENT_REDIRECT_DISABLE] = '0';
         cocoon_sync_random_content_redirect_rewrite_rules();
         cocoon_sync_random_content_redirect_rewrite_rules();
         $this->assertSame([false, false], $this->rewriteFlushes);
         $this->assertSame(['cocoon_random_content_redirect_disabled', false, false], $this->optionWrites[1]);
+
+        unset($GLOBALS['test_theme_mods'][OP_RANDOM_CONTENT_REDIRECT_DISABLE]);
+        cocoon_sync_random_content_redirect_rewrite_rules();
+        cocoon_sync_random_content_redirect_rewrite_rules();
+        $this->assertSame([false, false, false], $this->rewriteFlushes);
+        $this->assertSame(['cocoon_random_content_redirect_disabled', true, false], $this->optionWrites[2]);
     }
 
     /**
@@ -199,7 +219,7 @@ final class RandomContentRedirectTest extends TestCase
     {
         $document = new \DOMDocument();
         $document->loadHTML('<?xml encoding="UTF-8">' . $html, LIBXML_NONET);
-        $elements = (new \DOMXPath($document))->query('//input[@name="random_content_redirect_disable"]');
+        $elements = (new \DOMXPath($document))->query('//input[@type="checkbox" and @name="random_content_redirect_disable"]');
         $this->assertCount(1, $elements);
         return $elements->item(0);
     }

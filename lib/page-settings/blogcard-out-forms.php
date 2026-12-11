@@ -19,26 +19,32 @@ if ( !defined( 'ABSPATH' ) ) exit; ?>
     <table class="form-table">
       <tbody>
         <?php if (DEBUG_ADMIN_DEMO_ENABLE && apply_filters('cocoon_setting_preview_external_blogcard', true)): ?>
-        <!-- プレビュー画面 -->
-        <tr>
-          <th scope="row">
-            <label><?php _e( 'プレビュー', THEME_NAME ) ?></label>
-          </th>
-          <td>
+          <?php cocoon_render_settings_preview_table_row('external_blogcard', static function () { ?>
             <div class="demo">
             <?php
             $url = 'https://wp-simplicity.com/';
+            $description = __( '外部リンクのブログカードです。', THEME_NAME );
             if (is_external_blogcard_enable()) {
-              echo url_to_external_ogp_blogcard_tag($url);
+              // 外部サイトへの通信を省くための見本文言と同梱画像
+              $theme_uri = get_cocoon_template_directory_uri();
+              $title = 'Simplicity';
+              $domain = get_external_blogcard_domain_style() === 'name' ? $title : get_domain_name($url);
+              echo cocoon_get_external_blogcard_markup(
+                $url,
+                $title,
+                $description,
+                $domain,
+                $theme_uri.'/images/skin-thumbs/skin-simplicity.webp',
+                $theme_uri.'/images/admin-menu-logo.png'
+              );
             } else {
-              echo '<a href="'.$url.'">'.$url.'</a>';
+              echo '<a href="'.esc_url($url).'">'.esc_html($url).'</a>';
+              generate_tips_tag($description);
             }
-            generate_tips_tag(__( '外部リンクのブログカードです。', THEME_NAME ));
 
             ?>
             </div>
-          </td>
-        </tr>
+          <?php }); ?>
         <?php endif; ?>
 
         <!--  ブログカード表示 -->

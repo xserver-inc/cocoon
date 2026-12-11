@@ -19,12 +19,7 @@ if ( !defined( 'ABSPATH' ) ) exit; ?>
       <tbody>
 
         <?php if (DEBUG_ADMIN_DEMO_ENABLE && apply_filters('cocoon_setting_preview_toc', true)): ?>
-        <!-- プレビュー画面 -->
-        <tr>
-          <th scope="row">
-            <label><?php _e( 'プレビュー', THEME_NAME ) ?></label>
-          </th>
-          <td>
+          <?php cocoon_render_settings_preview_table_row('toc', static function () { ?>
             <div class="demo toc" style="height: 300px;overflow: auto;">
               <article class="article">
                 <?php
@@ -58,8 +53,7 @@ if ( !defined( 'ABSPATH' ) ) exit; ?>
               </article>
             </div>
             <?php generate_tips_tag(__( 'デモの記事はランダムです。H2見出しがない本文には目次は表示されません。', THEME_NAME )); ?>
-          </td>
-        </tr>
+          <?php }); ?>
         <?php endif; ?>
 
         <!-- 目次の表示 -->

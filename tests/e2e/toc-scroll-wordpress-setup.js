@@ -3,6 +3,9 @@ const path = require('path');
 const {execFile} = require('child_process');
 const {promisify} = require('util');
 
+const skinFixtures = ['silk', 'lightning-skin', 'skin-neumorphism'];
+const fixtureModes = ['fixed', 'static', 'logged', ...skinFixtures];
+
 module.exports = async () => {
   const baseUrl = process.env.COCOON_TOC_BASE_URL;
   if (!baseUrl) {
@@ -29,12 +32,16 @@ module.exports = async () => {
     const localDocker = path.join(process.env.LOCALAPPDATA || '', 'Programs/DockerDesktop/resources/bin/docker.exe');
     const docker = process.env.COCOON_TOC_DOCKER || (fs.existsSync(localDocker) ? localDocker : 'docker');
     // ブラウザー起動前の、全プロジェクトで共用する検証HTMLの一度だけの生成
-    for (const mode of ['fixed', 'static', 'logged']) {
+    for (const mode of fixtureModes) {
+      const skin = skinFixtures.includes(mode) ? mode : '';
       const {stdout: html} = await promisify(execFile)(docker, ['exec', `${project}-wordpress-1`, 'php',
-        '/var/www/html/wp-content/themes/cocoon/tests/fixtures/toc-scroll-wordpress.php', mode, url.port],
+        '/var/www/html/wp-content/themes/cocoon/tests/fixtures/toc-scroll-wordpress.php', skin ? 'fixed' : mode, url.port, skin],
       {encoding: 'utf8', timeout: 180000, maxBuffer: 4 * 1024 * 1024});
       if (!html.includes('id="toc"') || !html.includes('id="toc2"') || !html.includes('wp-child-theme-cocoon-child')) {
         throw new Error('親子テーマと標準目次を使った検証ページを生成できませんでした。');
+      }
+      if (skin && (!html.includes(`/skins/${skin}/style.css`) || !html.includes(`/skins/${skin}/javascript.js`))) {
+        throw new Error(`検証用スキン ${skin} のCSSとJavaScriptを確認できませんでした。`);
       }
       fs.writeFileSync(path.join(directory, mode + '.html'), html);
     }
@@ -45,3 +52,6 @@ module.exports = async () => {
     throw error;
   }
 };
+
+module.exports.fixtureModes = fixtureModes;
+module.exports.skinFixtures = skinFixtures;

@@ -9796,6 +9796,14 @@ msgstr "当勾选了多个层级化分类时，设置作为起点的分类。若
 msgid "スキン設定"
 msgstr "皮肤设置"
 
+#: lib/page-settings/skin-forms.php:26
+msgid "動作プレビュー"
+msgstr "交互式预览"
+
+#: lib/settings-preview.php:116
+msgid "プレビューの開閉状態を保存できませんでした。"
+msgstr "未能保存预览的展开或折叠状态。"
+
 #: lib/page-settings/skin-forms.php:16
 msgid "スキンを変更することで、サイトのデザインを手軽に変更できます。"
 msgstr "通过更换皮肤，可以轻松更改网站的设计。"

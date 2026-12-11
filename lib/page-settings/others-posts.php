@@ -13,8 +13,8 @@ update_theme_option(OP_EASY_SSL_ENABLE);
 //ファイルシステム認証を有効にする
 update_theme_option(OP_REQUEST_FILESYSTEM_CREDENTIALS_ENABLE);
 
-// 対応するWordPress環境だけでのランダム投稿転送の無効化設定の保存
-if (cocoon_supports_random_content_redirect()) {
+// 対応環境でフォームから送信されたランダム投稿転送設定の保存
+if (cocoon_supports_random_content_redirect() && isset($_POST[OP_RANDOM_CONTENT_REDIRECT_DISABLE])) {
   update_theme_option(OP_RANDOM_CONTENT_REDIRECT_DISABLE);
 }
 

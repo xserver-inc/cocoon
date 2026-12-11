@@ -51,6 +51,8 @@ if ( !defined( 'ABSPATH' ) ) exit; ?>
             <?php generate_label_tag(OP_RANDOM_CONTENT_REDIRECT_DISABLE, __('ランダム投稿転送', THEME_NAME)); ?>
           </th>
           <td>
+            <!-- チェック解除時にも明示的な値を送るための隠しフィールド -->
+            <input type="hidden" name="<?php echo esc_attr(OP_RANDOM_CONTENT_REDIRECT_DISABLE); ?>" value="0">
             <?php
             generate_checkbox_tag(OP_RANDOM_CONTENT_REDIRECT_DISABLE, is_random_content_redirect_disabled(), __('WordPressのランダム投稿転送を無効にする', THEME_NAME));
             generate_tips_tag(__('WordPress 7.2以降の機能です。未チェックの場合はWordPressの標準動作と他のプラグインの設定に従います。Cocoonの関連記事などのランダム表示には影響しません。', THEME_NAME));

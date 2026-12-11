@@ -6,6 +6,7 @@ use Brain\Monkey\Functions;
 use Cocoon\Tests\TestCase;
 use PHPUnit\Framework\Attributes\PreserveGlobalState;
 use PHPUnit\Framework\Attributes\RunInSeparateProcess;
+use PHPUnit\Framework\Attributes\TestWith;
 
 class HtmlOutputBufferTest extends TestCase
 {
@@ -13,6 +14,31 @@ class HtmlOutputBufferTest extends TestCase
     {
         parent::setUpBeforeClass();
         require_once dirname(__DIR__, 2) . '/lib/page-speed-up/minify-html.php';
+    }
+
+    #[RunInSeparateProcess]
+    #[PreserveGlobalState(false)]
+    #[TestWith([true])]
+    #[TestWith([false])]
+    public function test_amp_buffer_starts_only_outside_admin(bool $is_admin): void
+    {
+        define('WP_ADMIN', $is_admin);
+        require_once dirname(__DIR__, 2) . '/lib/amp.php';
+
+        $initial_handlers = ob_list_handlers();
+        try {
+            wp_loaded_ampfy_html();
+            $handlers = ob_list_handlers();
+        } finally {
+            while (ob_get_level() > count($initial_handlers)) {
+                ob_end_clean();
+            }
+        }
+
+        $this->assertSame(
+            $is_admin ? $initial_handlers : array_merge($initial_handlers, ['html_ampfy_call_back']),
+            $handlers
+        );
     }
 
     #[RunInSeparateProcess]

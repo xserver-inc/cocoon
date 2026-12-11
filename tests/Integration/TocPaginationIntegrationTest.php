@@ -580,4 +580,27 @@ HTML;
         $this->assertSame(['toc1', 'toc2'], $this->headingIds($html));
         $this->assertSame(['#toc1', '#toc2'], $this->tocLinks($html));
     }
+
+    public function test_自動抜粋の生成中は別ページの目次を展開しない(): void
+    {
+        $calls = 0;
+        add_shortcode('cocoon_toc_excerpt_heading', static function () use (&$calls) {
+            ++$calls;
+            return '<h2>別ページの見出し</h2>';
+        });
+        try {
+            $postId = $this->createArticle('<h2>最初の見出し</h2><p>本文</p><!--nextpage-->[cocoon_toc_excerpt_heading]');
+            $this->renderPage($postId, 1);
+            $calls = 0;
+
+            $this->assertStringContainsString('最初の見出し', get_the_excerpt($postId));
+            $this->assertSame(0, $calls);
+
+            $html = apply_filters('the_content', get_the_content());
+            $this->assertSame(1, $calls);
+            $this->assertSame(['#toc1', get_permalink($postId) . '2/#toc2'], $this->tocLinks($html));
+        } finally {
+            remove_shortcode('cocoon_toc_excerpt_heading');
+        }
+    }
 }
