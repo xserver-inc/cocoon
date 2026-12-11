@@ -464,10 +464,34 @@ function remove_no_archive_pages_from_widget_recent_entries($args){
 }
 endif;
 
-//wpForoで添付画像をイメージリンクにする
-add_filter('wpforo_body_text_filter', function ($text){
-  $text = preg_replace('#(<div id="wpfa-\d+?" class="wpforo-attached-file"><a class="wpforo-default-attachment" .*?href="(.+?('.IMAGE_RECOGNITION_EXTENSIONS_REG.'))".*?>).+?(</a></div>)#i', '$1<i class="fas fa-paperclip paperclip"></i><img alt="" src="$2" />$4', $text);
-  return $text;
+// wpForoの添付画像のプレビュー表示
+add_filter('wpforo_body_text_filter', function ($text) {
+  // 引用符で囲まれた属性値も含めた、添付枠とリンクの切り出し
+  $attributes = '(?:[^<>"\']++|"[^"]*"|\'[^\']*\')*+';
+  $pattern = '#(?<opening><div\s+(?<wrapper_attrs>'.$attributes.')>\s*<a\s+(?<link_attrs>'.$attributes.')>)'
+    .'(?:[^<]++|<(?!/?(?:a|div)\b))*+(?<closing></a>\s*</div>)#i';
+  $allowed_protocols = wp_allowed_protocols();
+
+  return preg_replace_callback($pattern, function ($attachment) use ($allowed_protocols) {
+    // 属性名とクラス名による既定の添付リンクの判定
+    $wrapper = wp_kses_hair($attachment['wrapper_attrs'], $allowed_protocols);
+    $link = wp_kses_hair($attachment['link_attrs'], $allowed_protocols);
+    if (!preg_match('/\Awpfa-\d+\z/i', $wrapper['id']['value'] ?? '') ||
+        !preg_match('/(?:\A|\s)wpforo-attached-file(?:\s|\z)/i', $wrapper['class']['value'] ?? '') ||
+        !preg_match('/(?:\A|\s)wpforo-default-attachment(?:\s|\z)/i', $link['class']['value'] ?? '')) {
+      return $attachment[0];
+    }
+
+    // URLのパス部分の拡張子による画像の判定
+    $url = html_entity_decode($link['href']['value'] ?? '', ENT_QUOTES | ENT_HTML5, 'UTF-8');
+    $path = wp_parse_url($url, PHP_URL_PATH);
+    $src = esc_url($url);
+    if (!preg_match('#(?:'.IMAGE_RECOGNITION_EXTENSIONS_REG.')\z#i', (string) $path) || '' === $src) {
+      return $attachment[0];
+    }
+
+    return $attachment['opening'].'<i class="fas fa-paperclip paperclip"></i><img alt="" src="'.$src.'" />'.$attachment['closing'];
+  }, $text) ?? $text;
 });
 
 //ウィジェットブロックエディターの停止
