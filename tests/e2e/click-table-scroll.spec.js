@@ -57,6 +57,23 @@ for (const view of ['overview', 'internal', 'external', 'map']) {
     expect(errors).toEqual([]);
   });
 }
+test('データ行がないときだけクリック表の見出し下線を非表示', async ({page}) => {
+  const {viewport} = await setup(page, 'overview');
+  // WordPress管理画面の表の外枠と見出し下線の再現
+  await page.addStyleTag({content: `
+    table.widefat { border-collapse: separate; border-spacing: 0; border: 1px solid #c3c4c7; }
+    .widefat thead th { border-bottom: 1px solid #c3c4c7; }
+  `});
+  const header = viewport.locator('thead th').first();
+  await expect(viewport.locator('tbody tr')).toHaveCount(0);
+  await expect(header).toHaveCSS('border-bottom-width', '0px');
+  await expect(viewport.locator('table')).toHaveCSS('border-bottom-width', '1px');
+  await expect(page.locator('.cocoon-click-sticky-header th').first()).toHaveCSS('border-bottom-width', '1px');
+
+  // データ行の追加後に見出しと本文を区切る下線の確認
+  await viewport.locator('tbody').evaluate(body => {body.insertRow().insertCell().textContent = 'リンク';});
+  await expect(header).toHaveCSS('border-bottom-width', '1px');
+});
 test('ハッシュ移動・ネイティブ操作・コンテナー幅の変化', async ({page}) => {
   const {viewport, frame, controls, left} = await setup(page, 'internal', {hash: '#cocoon-click-sort-ctr'});
   await expect(frame).toHaveClass(/can-scroll-left/);
