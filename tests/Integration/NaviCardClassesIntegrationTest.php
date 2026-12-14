@@ -71,6 +71,48 @@ class NaviCardClassesIntegrationTest extends IntegrationTestCase
         $this->assertStringContainsString('ribbon-color-3', $html);
     }
 
+    public function test_フィルターで未定義番号のリボンを追加できる(): void
+    {
+        $menuId = $this->createMenu('6');
+        $this->assertStringNotContainsString('ribbon-color-6', do_shortcode('[navi name="' . $menuId . '"]'));
+
+        $captions = [];
+        $filter = static function ($caption, $ribbonNo) use (&$captions) {
+            $captions[] = [$caption, $ribbonNo];
+            return $ribbonNo === '6' ? 'カスタム' : $caption;
+        };
+        add_filter('get_navi_card_ribbon_caption', $filter, 10, 2);
+
+        try {
+            foreach (['navi', 'navi_list'] as $shortcode) {
+                $html = do_shortcode('[' . $shortcode . ' name="' . $menuId . '"]');
+                $this->assertStringContainsString('ribbon-color-6"><span>カスタム</span>', $html);
+            }
+            $this->assertSame([[null, '6'], [null, '6']], $captions);
+        } finally {
+            remove_filter('get_navi_card_ribbon_caption', $filter, 10);
+        }
+    }
+
+    public function test_フィルターの結果で既存リボンの名称と表示を変更できる(): void
+    {
+        $filter = static function ($caption, $ribbonNo) {
+            if ($ribbonNo === '1') {
+                return '変更後';
+            }
+            return $ribbonNo === '2' ? '' : $caption;
+        };
+        add_filter('get_navi_card_ribbon_caption', $filter, 10, 2);
+
+        try {
+            $this->assertStringContainsString('ribbon-color-1"><span>変更後</span>', get_navi_card_ribbon_tag('1'));
+            $this->assertSame('', get_navi_card_ribbon_tag('2'));
+            $this->assertSame('', get_navi_card_ribbon_tag(null));
+        } finally {
+            remove_filter('get_navi_card_ribbon_caption', $filter, 10);
+        }
+    }
+
     /**
      * 空文字または空白だけのCSSクラスでもカード本体を出力することをテスト
      */
