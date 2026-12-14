@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"Project-Id-Version: Cocoon 2.9.7.2\n"
+"Project-Id-Version: Cocoon 2.9.7.3\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/theme/cocoon\n"
 "X-Generator: WP-CLI 3.0.1\n"
 
@@ -134,8 +134,8 @@ msgstr ""
 msgid "Archives"
 msgstr ""
 
-#: functions.php:616
-#: functions.php:617
+#: functions.php:640
+#: functions.php:641
 #: lib/admin.php:640
 msgid "パターン一覧"
 msgstr ""
@@ -2394,6 +2394,7 @@ msgid "Auto Draft"
 msgstr ""
 
 #: lib/eyecatch.php:445
+#: lib/eyecatch.php:570
 #: skins/skin-made-in-heaven/lib/panel-editor.php:165
 msgid "タイトルからアイキャッチを生成する"
 msgstr ""
@@ -3057,7 +3058,7 @@ msgstr ""
 #: lib/original-menu.php:163
 #: lib/original-menu.php:176
 #: lib/page-access/analytics/dashboard-page.php:12
-#: lib/page-access/analytics/export-func.php:282
+#: lib/page-access/analytics/export-func.php:296
 msgid "このページにアクセスする管理者権限がありません。"
 msgstr ""
 
@@ -3208,9 +3209,9 @@ msgstr ""
 #: lib/page-access/access-func.php:759
 #: lib/page-access/analytics/export-func.php:96
 #: lib/page-access/analytics/export-func.php:100
-#: lib/page-access/analytics/export-func.php:221
 #: lib/page-access/analytics/export-func.php:235
-#: lib/page-access/analytics/export-func.php:261
+#: lib/page-access/analytics/export-func.php:249
+#: lib/page-access/analytics/export-func.php:275
 #: lib/page-access/analytics/export-stream-func.php:147
 #: lib/page-access/analytics/export-stream-func.php:164
 msgid "データの取得に失敗しました。"
@@ -3788,11 +3789,11 @@ msgstr ""
 msgid "%s件の候補"
 msgstr ""
 
-#: lib/page-access/analytics/export-func.php:286
+#: lib/page-access/analytics/export-func.php:300
 msgid "エクスポート機能が無効です。"
 msgstr ""
 
-#: lib/page-access/analytics/export-func.php:342
+#: lib/page-access/analytics/export-func.php:356
 msgid "対象が不正です。"
 msgstr ""
 
