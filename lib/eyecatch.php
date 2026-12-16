@@ -454,6 +454,10 @@ add_action('admin_footer-post.php', 'add_custom_checkbox_below_featured_image_me
 add_action('admin_footer-post-new.php', 'add_custom_checkbox_below_featured_image_meta_box');
 if ( !function_exists( 'add_custom_checkbox_below_featured_image_meta_box' ) ):
 function add_custom_checkbox_below_featured_image_meta_box() {
+  if ( use_gutenberg_editor() ) {
+    return;
+  }
+
   // GDライブラリがインストールされていない場合は処理を終了
   if (!extension_loaded('gd')) {
     return;
@@ -544,95 +548,27 @@ function add_custom_checkbox_below_featured_image_meta_box() {
 }
 endif;
 
-/* 「アイキャッチ画像」メタボックスにチェックボックスを追加 */
-add_action('admin_footer-post.php', 'add_custom_checkbox_below_featured_image');
-add_action('admin_footer-post-new.php', 'add_custom_checkbox_below_featured_image');
-if ( !function_exists( 'add_custom_checkbox_below_featured_image' ) ):
-function add_custom_checkbox_below_featured_image() {
-  // GDライブラリがインストールされていない場合は処理を終了
-  if (!extension_loaded('gd')) {
+// 投稿編集画面のブロックエディター用スクリプトの読み込み
+add_action( 'enqueue_block_editor_assets', 'cocoon_enqueue_featured_image_from_title_script' );
+if ( ! function_exists( 'cocoon_enqueue_featured_image_from_title_script' ) ):
+function cocoon_enqueue_featured_image_from_title_script() {
+  $screen = get_current_screen();
+  if ( ! $screen || 'post' !== $screen->base || ! extension_loaded( 'gd' ) || ! is_featured_image_from_title_enable() ) {
     return;
   }
 
-  // Gutenbergエディターを使用していない場合は処理を終了
-  if (!use_gutenberg_editor()) {
-    return;
-  }
-
-  // タイトルアイキャッチが有効でない時
-  if (!is_featured_image_from_title_enable()) {
-    return;
-  }
-  ?>
-  <script>
-    document.addEventListener('DOMContentLoaded', function () {
-      /* チェックボックスのHTMLを作成 */
-      var checkboxHtml = `
-        <?php generate_featured_image_from_title_custom_checkbox(); ?>
-      `;
-
-      /* チェックボックスを挿入または削除する関数 */
-      function manageCustomCheckbox() {
-      var featuredImagePanel = document.querySelector('.editor-post-featured-image'); /* ブロックエディターのアイキャッチエリア */
-      var actionsPanel = document.querySelector('.editor-post-featured-image__actions');
-      var customCheckbox = document.querySelector('#featured-image-from-title');
-
-      if (featuredImagePanel) {
-        if (actionsPanel) {
-        /* アクションパネルが存在する場合、チェックボックスを削除 */
-        if (customCheckbox) {
-          customCheckbox.remove();
-        }
-        } else {
-        /* アクションパネルが存在しない場合、チェックボックスを追加 */
-        if (!customCheckbox) {
-          featuredImagePanel.insertAdjacentHTML('beforeend', checkboxHtml);
-
-          /* チェックボックスの状態に応じてvalueを変更 */
-          var checkbox = document.querySelector('#generate_featured_image_from_title');
-          var hiddenInput = document.querySelector('#generate_featured_image_from_title_hide');
-          if (checkbox && hiddenInput) {
-          checkbox.addEventListener('change', function () {
-            hiddenInput.value = checkbox.checked ? '1' : '0';
-            toggleFeaturedImageContainer(checkbox.checked);
-          });
-          }
-        }
-        }
-      }
-      }
-
-      /* .editor-post-featured-image__containerの表示を切り替える関数 */
-      function toggleFeaturedImageContainer(isChecked) {
-        var featuredImageContainer = document.querySelector('.editor-post-featured-image__container');
-        if (featuredImageContainer) {
-          if (isChecked) {
-            featuredImageContainer.style.pointerEvents = 'none';
-            featuredImageContainer.style.opacity = '0.3';
-          } else {
-            featuredImageContainer.style.pointerEvents = 'auto';
-            featuredImageContainer.style.opacity = '1';
-          }
-        }
-      }
-
-      /* 初期表示時にチェックボックスを管理 */
-      manageCustomCheckbox();
-
-      /* 初期表示時にチェックボックスの状態に応じて表示を切り替え */
-      var initialCheckbox = document.querySelector('#generate_featured_image_from_title');
-      if (initialCheckbox) {
-        toggleFeaturedImageContainer(initialCheckbox.checked);
-      }
-
-      /* 常に#featured-image-from-titleの存在を監視してチェックボックスを管理 */
-      setInterval(function () {
-        manageCustomCheckbox();
-      }, 500); /* 500msごとにチェック */
-    });
-  </script>
-  <?php
-
+  $handle = THEME_NAME . '-featured-image-from-title';
+  $script = '/js/featured-image-from-title.js';
+  wp_enqueue_script(
+    $handle,
+    get_cocoon_template_directory_uri() . $script,
+    array( 'wp-element', 'wp-hooks' ),
+    filemtime( get_cocoon_template_directory() . $script ),
+    true
+  );
+  wp_localize_script( $handle, 'cocoonFeaturedImageFromTitle', array(
+    'label' => __( 'タイトルからアイキャッチを生成する', THEME_NAME ),
+  ) );
 }
 endif;
 

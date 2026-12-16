@@ -173,6 +173,9 @@ endif;
 if (!function_exists('cocoon_analytics_export_ranking_row')):
 function cocoon_analytics_export_ranking_row($record){
   global $wpdb;
+  $post_id = (int) $record['post_id'];
+  wp_cache_get($post_id, 'posts', false, $post_cached);
+  $term_cache_misses = array();
   $cache_suspended = wp_suspend_cache_addition();
   wp_suspend_cache_addition(true);
   $uncached_terms = static function($args){
@@ -185,12 +188,17 @@ function cocoon_analytics_export_ranking_row($record){
     if (empty(trim($clauses['limits'] ?? ''))) $clauses['limits'] = 'LIMIT 18446744073709551615';
     return $clauses;
   };
-  // 親・既定カテゴリーにも対応する、WordPress標準の数値ID検索だけの補完
+  // 親・既定カテゴリーにも対応する、WordPress標準の数値ID検索の補完と追跡
   $term_lookup = '/^\s*SELECT\s+t\.\*,\s*tt\.\*\s+FROM\s+`?' . preg_quote($wpdb->terms, '/')
     . '`?\s+AS\s+t\s+INNER\s+JOIN\s+`?' . preg_quote($wpdb->term_taxonomy, '/')
-    . '`?\s+AS\s+tt\s+ON\s+t\.term_id\s*=\s*tt\.term_id\s+WHERE\s+t\.term_id\s*(?:=\s*[0-9]+|IN\s*\([0-9,\s]+\))\s*;?\s*$/i';
-  $unlimited_term_lookup = static function($query) use ($term_lookup){
-    if (!preg_match($term_lookup, $query)) return $query;
+    . '`?\s+AS\s+tt\s+ON\s+t\.term_id\s*=\s*tt\.term_id\s+WHERE\s+t\.term_id\s*(?:=\s*([0-9]+)|IN\s*\(([0-9,\s]+)\))\s*;?\s*$/i';
+  $unlimited_term_lookup = static function($query) use ($term_lookup, &$term_cache_misses){
+    if (!preg_match($term_lookup, $query, $matches)) return $query;
+    foreach (explode(',', $matches[2] ?? $matches[1]) as $id) {
+      $term_id = (int) $id;
+      wp_cache_get($term_id, 'terms', false, $term_cached);
+      if (!$term_cached) $term_cache_misses[$term_id] = true;
+    }
     return rtrim($query, " \t\n\r\0\x0B;") . ' LIMIT 18446744073709551615';
   };
   add_filter('get_terms_args', $uncached_terms, PHP_INT_MAX);
@@ -205,6 +213,12 @@ function cocoon_analytics_export_ranking_row($record){
     remove_filter('terms_clauses', $unlimited_term_queries, PHP_INT_MAX);
     remove_filter('get_terms_args', $uncached_terms, PHP_INT_MAX);
     wp_suspend_cache_addition($cache_suspended);
+
+    // 追加停止中でも作成される、書き出し前に存在しなかった投稿とタームのキャッシュの解放
+    if (!$post_cached) wp_cache_delete($post_id, 'posts');
+    foreach (array_keys($term_cache_misses) as $term_id) {
+      wp_cache_delete($term_id, 'terms');
+    }
   }
 }
 endif;

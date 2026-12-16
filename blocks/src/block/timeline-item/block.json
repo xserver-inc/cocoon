@@ -8,11 +8,17 @@
   "attributes": {
     "label": {
       "type": "string",
+      "role": "content",
       "default": "ラベル"
     },
     "title": {
       "type": "string",
+      "role": "content",
       "default": "タイトル"
+    },
+    "lock": {
+      "type": "object",
+      "default": { "remove": false }
     }
   },
   "example": {},

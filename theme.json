@@ -42,7 +42,8 @@
 			"sticky": true
 		},
 		"dimensions": {
-			"minHeight": true
+			"minHeight": true,
+			"minWidth": true
 		}
 	}
 }

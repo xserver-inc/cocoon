@@ -181,6 +181,11 @@
   overflow-wrap: normal;
 }
 
+/* データ行がない場合の見出し下線と表の外枠の重複防止 */
+#cocoon-click-links:not(:has(tbody tr)) thead th {
+  border-bottom: 0;
+}
+
 .cocoon-click-table th:not(.cocoon-click-cell-source, .cocoon-click-cell-link, .cocoon-click-cell-location),
 .cocoon-click-table .cocoon-click-number {
   text-align: right;

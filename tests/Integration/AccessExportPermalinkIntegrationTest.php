@@ -31,6 +31,7 @@ class AccessExportPermalinkIntegrationTest extends IntegrationTestCase
         $expected = home_url('/export-root/export-parent/export-child/' . $author->user_nicename . '/export-category-post/');
         $this->assertSame($expected, get_permalink($postId));
         $record = array('post_id' => $postId, 'post_type' => 'post', 'pv' => 7);
+        $termIds = array($root, $parent, $child, $other);
         try {
             foreach (array(0, 1, 10) as $limit) {
                 foreach (array(false, true) as $warm) {
@@ -40,14 +41,17 @@ class AccessExportPermalinkIntegrationTest extends IntegrationTestCase
                         wp_suspend_cache_addition(false);
                         clean_post_cache($postId);
                         // 階層の再構築による再キャッシュを避けた、個別タームキャッシュだけの削除
-                        clean_term_cache(array($root, $parent, $child, $other), 'category', false);
+                        clean_term_cache($termIds, 'category', false);
                         clean_user_cache($authorId);
-                        if ($warm) $this->assertSame($expected, get_permalink($postId));
-                        if (!$warm) {
-                            $this->assertFalse(wp_cache_get($postId, 'posts'));
-                            foreach (array($root, $parent, $child, $other) as $termId) {
-                                $this->assertFalse(wp_cache_get($termId, 'terms'));
+                        if ($warm) {
+                            $this->assertSame($expected, get_permalink($postId));
+                            foreach ($termIds as $termId) {
+                                $this->assertInstanceOf(\WP_Term::class, get_term($termId));
                             }
+                        }
+                        $this->assertSame($warm, wp_cache_get($postId, 'posts') !== false);
+                        foreach ($termIds as $termId) {
+                            $this->assertSame($warm, wp_cache_get($termId, 'terms') !== false);
                         }
                         wp_suspend_cache_addition($suspended);
                         $termsFilters = $this->filterCallbacks('get_terms_args');
@@ -62,12 +66,10 @@ class AccessExportPermalinkIntegrationTest extends IntegrationTestCase
                         $this->assertSame($termsFilters, $this->filterCallbacks('get_terms_args'), $context);
                         $this->assertSame($clausesFilters, $this->filterCallbacks('terms_clauses'), $context);
                         $this->assertSame($queryFilters, $this->filterCallbacks('query'), $context);
-                        if (!$warm) {
-                            // 全記事の反復後にも蓄積させない、投稿本文とターム検索結果のキャッシュ抑制
-                            $this->assertFalse(wp_cache_get($postId, 'posts'), $context);
-                            foreach (array($root, $parent, $child, $other) as $termId) {
-                                $this->assertFalse(wp_cache_get($termId, 'terms'), $context);
-                            }
+                        // 書き出し前から存在した投稿とタームのキャッシュの保持
+                        $this->assertSame($warm, wp_cache_get($postId, 'posts') !== false, $context);
+                        foreach ($termIds as $termId) {
+                            $this->assertSame($warm, wp_cache_get($termId, 'terms') !== false, $context);
                         }
                         $this->assertSame('', $wpdb->last_error, $context);
                     }

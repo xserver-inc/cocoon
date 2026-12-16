@@ -373,6 +373,7 @@ class AccessExportIntegrationTest extends IntegrationTestCase
             } catch (\RuntimeException $e) {
                 $this->assertSame('タイトル処理の検証例外', $e->getMessage());
                 $this->assertFalse(wp_suspend_cache_addition());
+                $this->assertFalse(wp_cache_get($id, 'posts'));
                 $this->assertSame($originalTermFilterCount, $this->termQueryFilterCount());
                 $this->assertSame(array(), $activeSnapshots);
             } finally {
