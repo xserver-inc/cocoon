@@ -40,6 +40,7 @@ class PagerPostNaviTest extends TestCase
         Functions\when('get_post_navi_exclude_category_ids')->justReturn([]);
         Functions\when('get_post_type')->justReturn('post');
         Functions\when('get_object_taxonomies')->justReturn(['category', 'post_tag']);
+        Functions\when('is_taxonomy_hierarchical')->alias(static fn($taxonomy) => in_array($taxonomy, ['category', 'book_genre', 'book_series'], true));
         Functions\when('get_post_navi_type')->justReturn('default');
         Functions\when('is_post_navi_border_visible')->justReturn(true);
         Functions\when('is_post_navi_type_spuare')->justReturn(false);
@@ -179,6 +180,53 @@ class PagerPostNaviTest extends TestCase
         $this->assertSame('', trim($this->renderNavigation()));
     }
 
+    /**
+     * 分類のない投稿タイプと除外設定が空文字の場合の既定値の確認
+     */
+    public function test_分類がない場合は標準カテゴリーと空の除外リストで前後記事を取得する(): void
+    {
+        Functions\when('get_post_type')->justReturn('book');
+        Functions\when('get_object_taxonomies')->justReturn([]);
+        Functions\when('get_post_navi_exclude_category_ids')->justReturn('');
+        $this->mockAdjacentPosts(null, null);
+
+        $this->assertSame('', trim($this->renderNavigation()));
+    }
+
+    /**
+     * 同一カテゴリーの判定に使う分類の優先順位と階層型分類がない場合の従来動作の確認
+     */
+    #[DataProvider('navigationTaxonomyProvider')]
+    public function test_同一カテゴリーの判定には最初の階層型分類を優先する(array $taxonomies, string $expected): void
+    {
+        Functions\when('get_post_type')->justReturn('book');
+        Functions\when('get_object_taxonomies')->justReturn($taxonomies);
+        Functions\when('is_post_navi_same_category_enable')->justReturn(true);
+        Functions\expect('get_adjacent_post')->once()->with(true, [], true, $expected)->andReturn('');
+
+        $this->assertSame('', get_post_navi_adjacent_post(true));
+    }
+
+    public static function navigationTaxonomyProvider(): array
+    {
+        return [
+            'タグの後に複数の階層型分類' => [['post_tag', 'book_genre', 'book_series'], 'book_genre'],
+            'タグ型の分類のみ' => [['book_tag', 'post_tag'], 'book_tag'],
+            '分類なし' => [[], 'category'],
+        ];
+    }
+
+    /**
+     * 個別投稿以外でのモバイルボタンの非表示と不要な検索の防止
+     */
+    public function test_個別投稿以外ではモバイルボタン用の前後記事を取得しない(): void
+    {
+        Functions\expect('get_adjacent_post')->never();
+
+        $this->assertSame('', trim($this->renderNavigation('mobile-prev-button')));
+        $this->assertSame('', trim($this->renderNavigation('mobile-next-button')));
+    }
+
     private function mockAdjacentPosts(?int $previousId, ?int $nextId): void
     {
         Functions\expect('get_adjacent_post')->once()->with(false, [], true, 'category')
@@ -187,12 +235,12 @@ class PagerPostNaviTest extends TestCase
             ->andReturn($nextId === null ? null : (object) ['ID' => $nextId]);
     }
 
-    private function renderNavigation(): string
+    private function renderNavigation(string $template = 'pager-post-navi'): string
     {
         // 実テンプレートの出力取得と例外時を含む出力バッファーの解放
         ob_start();
         try {
-            include dirname(__DIR__, 2) . '/tmp/pager-post-navi.php';
+            include dirname(__DIR__, 2) . '/tmp/' . $template . '.php';
             return (string) ob_get_contents();
         } finally {
             ob_end_clean();

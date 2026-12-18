@@ -1,6 +1,6 @@
 <?php
 /**
- * 前後記事のカテゴリー識別クラスのWordPress統合テスト
+ * 前後記事のリンク先とカテゴリー識別クラスのWordPress統合テスト
  */
 
 namespace Cocoon\Tests\Integration;
@@ -275,6 +275,144 @@ class PostNaviCategoryIntegrationTest extends IntegrationTestCase
         } finally {
             remove_filter('get_object_terms', $filter, 10);
         }
+    }
+
+    /**
+     * 独自分類での絞り込みと、先頭・末尾の記事での片側だけの表示の確認
+     */
+    public function test_通常ナビとモバイルボタンが同じ独自分類の前後記事に移動する(): void
+    {
+        [$postType, $taxonomy] = $this->registerCategorizedPostType();
+        $a = $this->createCustomTerm($taxonomy, '分類A');
+        $b = $this->createCustomTerm($taxonomy, '分類B');
+        [$first, $second, $current, $fourth, $last] = $this->createNavigationPosts($postType, $taxonomy, [$a, $b, $a, $b, $a]);
+
+        $this->assertNavigationLinks($current, $first, $last, true);
+        $this->assertNavigationLinks($first, null, $current, true);
+        $this->assertNavigationLinks($last, $current, null, true);
+        $this->assertNavigationLinks($current, $second, $fourth, false);
+    }
+
+    /**
+     * 標準タグと独自カテゴリーを併用する投稿タイプでのカテゴリーによる絞り込みの確認
+     */
+    public function test_通常ナビとモバイルボタンがタグよりも独自カテゴリーを優先する(): void
+    {
+        [$postType, $taxonomy] = $this->registerCategorizedPostType();
+        // WordPressが独自カテゴリーより先に登録する標準タグの追加
+        $this->assertTrue(register_taxonomy_for_object_type('post_tag', $postType));
+        $a = $this->createCustomTerm($taxonomy, '分類A');
+        $b = $this->createCustomTerm($taxonomy, '分類B');
+        $posts = $this->createNavigationPosts($postType, $taxonomy, [$a, $b, $a, $b, $a]);
+        [$first, , $current, , $last] = $posts;
+
+        $this->assertNavigationLinks($current, $first, $last, true);
+
+        // 別カテゴリーの記事にも同じタグが付いている場合のリンク先の確認
+        $tag = $this->createTag(['name' => '共通タグ-' . wp_generate_uuid4()]);
+        foreach ($posts as $id) {
+            $this->assertNotInstanceOf(\WP_Error::class, wp_set_object_terms($id, [$tag], 'post_tag'));
+        }
+        $this->assertNavigationLinks($current, $first, $last, true);
+    }
+
+    /**
+     * 複数の階層型分類がある場合の先頭の分類とフィルターによる指定の優先順位の確認
+     */
+    public function test_通常ナビとモバイルボタンがフィルターで指定した分類を使う(): void
+    {
+        [$postType] = $this->registerCategorizedPostType();
+        // 先頭の分類にはタームを割り当てず、2番目の分類だけに属する記事の用意
+        $taxonomy = $this->registerTestTaxonomy($postType);
+        $term = $this->createCustomTerm($taxonomy, '共通の分類');
+        [$previous, $current, $next] = $this->createNavigationPosts($postType, $taxonomy, [$term, $term, $term]);
+        $this->assertNavigationLinks($current, null, null, true);
+
+        $selectTaxonomy = static fn () => $taxonomy;
+        add_filter('post_navi_taxonomy', $selectTaxonomy);
+        try {
+            $this->assertNavigationLinks($current, $previous, $next, true);
+        } finally {
+            remove_filter('post_navi_taxonomy', $selectTaxonomy);
+        }
+    }
+
+    /**
+     * 同一カテゴリー設定にかかわらず、除外カテゴリーにも属する記事を飛ばすことの確認
+     */
+    public function test_通常ナビとモバイルボタンが前後の除外カテゴリーを飛ばす(): void
+    {
+        $category = $this->createCategory(['name' => '表示-' . wp_generate_uuid4()]);
+        $excluded = $this->createCategory(['name' => '除外-' . wp_generate_uuid4()]);
+        $both = [$category, $excluded];
+        [$first, $second, $current, $fourth, $last] = $this->createNavigationPosts('post', 'category', [$category, $both, $category, $both, $category]);
+
+        $this->assertNavigationLinks($current, $second, $fourth, true);
+        $this->assertNavigationLinks($current, $first, $last, true, [$excluded]);
+        $this->assertNavigationLinks($current, $first, $last, false, [$excluded]);
+        // 設定画面から保存した文字列のIDで現在のカテゴリーをすべて除外した場合の非表示
+        $this->assertNavigationLinks($current, null, null, true, [(string) $category, (string) $excluded]);
+    }
+
+    private function createNavigationPosts(string $postType, string $taxonomy, array $termsByPost): array
+    {
+        $ids = [];
+        foreach ($termsByPost as $index => $terms) {
+            // 同一秒の投稿順や実行時刻に左右されない公開日時の指定
+            $id = $this->createPost([
+                'post_type' => $postType,
+                'post_title' => 'ページ送り検証 ' . $index,
+                'post_status' => 'publish',
+                'post_date' => sprintf('2000-01-01 12:00:%02d', $index),
+            ]);
+            $this->assertNotInstanceOf(\WP_Error::class, wp_set_object_terms($id, (array) $terms, $taxonomy));
+            $ids[] = $id;
+        }
+        return $ids;
+    }
+
+    private function assertNavigationLinks(int $currentId, ?int $previousId, ?int $nextId, bool $sameCategory, array $excluded = []): void
+    {
+        $originalQuery = $GLOBALS['wp_query'];
+        // データベースに保存せずに今回の表示だけに適用するナビ設定
+        $settings = [
+            OP_POST_NAVI_VISIBLE => true,
+            OP_POST_NAVI_TYPE => 'default',
+            OP_POST_NAVI_SAME_CATEGORY_ENABLE => $sameCategory,
+            OP_POST_NAVI_EXCLUDE_CATEGORY_IDS => $excluded,
+        ];
+        $filters = [];
+        try {
+            foreach ($settings as $option => $value) {
+                $filters[$option] = static fn () => $value;
+                add_filter('theme_mod_' . $option, $filters[$option]);
+            }
+            // モバイルボタンの投稿ページ判定に必要な個別記事のクエリー
+            $GLOBALS['wp_query'] = new \WP_Query(['post_type' => get_post_type($currentId), 'p' => $currentId]);
+            $GLOBALS['post'] = get_post($currentId);
+            $this->assertTrue(is_single($currentId));
+
+            $previous = $previousId ? [get_permalink($previousId)] : [];
+            $next = $nextId ? [get_permalink($nextId)] : [];
+            $this->assertSame(array_merge($previous, $next), $this->navigationUrls(get_template_part_tag('tmp/pager-post-navi')));
+            $this->assertSame($previous, $this->navigationUrls(get_mobile_prev_button_tag()));
+            $this->assertSame($next, $this->navigationUrls(get_mobile_next_button_tag()));
+        } finally {
+            $GLOBALS['wp_query'] = $originalQuery;
+            foreach ($filters as $option => $filter) {
+                remove_filter('theme_mod_' . $option, $filter);
+            }
+        }
+    }
+
+    private function navigationUrls(string $html): array
+    {
+        $urls = [];
+        // リンクのない空のボタンも解析できるようにするための外枠
+        foreach ($this->getHtmlElementsByXPath('<div>' . $html . '</div>', '//a') as $link) {
+            $urls[] = $link->getAttribute('href');
+        }
+        return $urls;
     }
 
     private function createCategorizedPost(): array

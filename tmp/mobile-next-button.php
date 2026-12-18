@@ -6,11 +6,12 @@
  * @license: http://www.gnu.org/licenses/gpl-2.0.html GPL v2 or later
  */
 if ( !defined( 'ABSPATH' ) ) exit;
+if ( !is_single() ) return;
 global $_MENU_CAPTION;
 global $_MENU_ICON;
 $icon_class = $_MENU_ICON ? $_MENU_ICON : 'fa fa-arrow-right';
-$nextpost = get_adjacent_post(is_post_navi_same_category_enable(), '', false); //次の記事 ?>
-<?php if (is_single() && $nextpost): ?>
+$nextpost = get_post_navi_adjacent_post(false);
+if ($nextpost): ?>
 <!-- 次へボタン -->
 <li class="next-menu-button menu-button">
   <a href="<?php echo esc_url(get_the_permalink($nextpost->ID)); ?>" title="<?php echo esc_attr(wp_strip_all_tags(get_the_title($nextpost->ID))); //HTMLタグを除去してツールチップにコードが表示されないようにする ?>" class="menu-button-in">

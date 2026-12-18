@@ -1174,6 +1174,33 @@ function get_latest_posts($count = 1){
 endif;
 
 
+// 通常ナビとモバイルボタンで共通の前後記事の取得
+if ( !function_exists( 'get_post_navi_adjacent_post' ) ):
+function get_post_navi_adjacent_post($previous){
+  $in_same_term = is_post_navi_same_category_enable();
+  $post_type = get_post_type();
+  // 階層型分類がない場合に使う先頭の分類と、分類未登録時の標準カテゴリー
+  $taxonomies = $post_type ? get_object_taxonomies($post_type) : array();
+  $taxonomy = $taxonomies[0] ?? 'category';
+
+  // 同一カテゴリーの判定では、タグよりもカテゴリーラベルと同じ最初の階層型分類を優先
+  if ($in_same_term && count($taxonomies) > 1) {
+    foreach ($taxonomies as $candidate) {
+      if (is_taxonomy_hierarchical($candidate)) {
+        $taxonomy = $candidate;
+        break;
+      }
+    }
+  }
+
+  return get_adjacent_post(
+    $in_same_term,
+    sanitize_array(get_post_navi_exclude_category_ids()),
+    $previous,
+    apply_filters('post_navi_taxonomy', $taxonomy)
+  );
+}
+endif;
 
 //更新日の取得（更新日がない場合はnullを返す）
 if ( !function_exists( 'get_update_time' ) ):
