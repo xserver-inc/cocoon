@@ -1408,7 +1408,8 @@ div.editor-styles-wrapper .edit-post-visual-editor__post-title-wrapper {
   }
 }
 
-.editor-post-title::after {
+// 文字数が設定されたタイトルだけに表示するカウンター
+.editor-post-title[data-title-count]::after {
   color: rgb(51, 51, 51);
   content: attr(data-title-prefix) attr(data-title-count);
   display: inline-block;
@@ -1422,14 +1423,11 @@ div.editor-styles-wrapper .edit-post-visual-editor__post-title-wrapper {
   padding: 1px 8px;
   border-radius: 5px;
   border: 1px solid var(--cocoon-basic-border-color);
+  pointer-events: none;
 }
-
 
 .components-range-control .components-base-control__label{
   margin: 0.2em 0 1em;
-}
-.block-editor-iframe__body .editor-post-title::after{
-  display: none;
 }
 
 .body .wp-block:not(.wp-block-group) li{

@@ -37,80 +37,73 @@ if (is_admin_editor_counter_visible()) {
 if ( !function_exists( 'seo_settings_admin_script' ) ):
 function seo_settings_admin_script() {?>
 <script type="text/javascript">
-jQuery(document).ready(function($){
-  //in_selの文字数をカウントしてout_selに出力する
-  function count_characters(in_sel, out_sel) {
-    var val = $(in_sel).val();
-    if ( val ) {
-      $(out_sel).html(val.length);
+jQuery(function($) {
+  var label = '<?php echo esc_js( __( '文字数', THEME_NAME ) ); ?>:';
+
+  // 投稿一覧のmb_strlenに合わせた、全角空白や「𠮷」も1文字と数える処理
+  function countCharacters(text) {
+    return Array.from(text).length;
+  }
+
+  // 入力欄とカウンターの対応付け
+  function bindCounter(inputSelector, counterSelector) {
+    var input = $(inputSelector);
+    var counter = $(counterSelector);
+    if (!input.length || !counter.length) return;
+
+    // 全削除時の0を含む初期値と入力後の文字数の表示
+    function update() {
+      counter.text(countCharacters(input.val()));
     }
-  }
-  //SEOタイトルの文字数取得
-  $("#the_page_seo_title").bind("keydown keyup keypress change",function(){
-    count_characters("#the_page_seo_title", ".seo-title-count");
-  });
-  count_characters("#the_page_seo_title", ".seo-title-count");
-
-  //SEOメタディスクリプションの文字数取得
-  $("#the_page_meta_description").bind("keydown keyup keypress change",function(){
-    count_characters("#the_page_meta_description", ".meta-description-count");
-  });
-  count_characters("#the_page_meta_description", ".meta-description-count");
-
-  //WordPressタイトルの文字数（クラシックエディター）
-  if ($('#titlewrap')) {
-    $('#titlewrap').after('<div class="str-wp-title-count"><?php _e( '文字数', THEME_NAME ); ?>:<span class="wp-title-count">0</span></div>');
-    $('#title').bind("keydown keyup keypress change",function(){
-      count_characters('#title', '.wp-title-count');
-    });
-    count_characters('#title', '.wp-title-count');
+    input.on('input change', update);
+    update();
   }
 
+  bindCounter('#the_page_seo_title', '.seo-title-count');
+  bindCounter('#the_page_meta_description', '.meta-description-count');
 
-});
+  // クラシックエディターのタイトル欄の右上に置くカウンター
+  if ($('#titlewrap #title').length) {
+    $('<div class="str-wp-title-count">').text(label)
+      .append('<span class="wp-title-count"></span>').insertAfter('#titlewrap');
+    bindCounter('#title', '.wp-title-count');
+    return;
+  }
 
-//ブロックエディタータイトルのカウント
-!function($) {
-  var tryCount = 0;
-  var intervalId = setInterval(function() {
-    var editorCanvas = document.querySelector('iframe[name="editor-canvas"]');
-    var doc = editorCanvas && editorCanvas.contentDocument ? editorCanvas.contentDocument : document;
-    
-    // Gutenberg Editor
-    var postTitle = $(doc).find(".editor-post-title");
-    if (postTitle.length > 0) {
-      var h1 = "H1" === postTitle.get(0).tagName ? postTitle : postTitle.find("textarea");
-      if (h1.length > 0) {
-        var text = "H1" === postTitle.get(0).tagName ? h1.text() : h1.val();
-        var count = text.trim().length;
-        if (postTitle.attr("data-title-count") != count) {
-          postTitle.attr("data-title-count", count);
-          postTitle.attr("data-title-prefix", "<?php echo esc_js( __( '文字数', THEME_NAME ) ); ?>: ");
-        }
-      }
+  // ブロックエディターの画面切り替えで作り直されるタイトル欄の取得
+  if (!document.body.classList.contains('block-editor-page')) return;
+  setInterval(function() {
+    var canvas = document.querySelector('iframe[name="editor-canvas"]');
+    var doc = canvas ? canvas.contentDocument : document;
+    var title = doc && doc.querySelector('.editor-post-title');
+    if (!title) return;
+
+    // 通常編集でも使われるiframeと端末プレビューの区別
+    var select = window.wp?.data?.select;
+    var editor = select?.('core/editor');
+    var device = editor?.getDeviceType
+      ? editor.getDeviceType()
+      : select?.('core/edit-post')?.__experimentalGetPreviewDeviceType?.();
+    if (device === 'Tablet' || device === 'Mobile') {
+      title.removeAttribute('data-title-count');
       return;
     }
 
-    // Classic Editor
-    var classicTitleWrap = $("#titlewrap");
-    if (classicTitleWrap.length > 0) {
-      var classicInput = classicTitleWrap.find("input");
-      if (classicInput.length > 0) {
-        var count = classicInput.val().trim().length;
-        if (classicTitleWrap.attr("data-title-count") != count) {
-          classicTitleWrap.attr("data-title-count", count);
-        }
-      }
-      return;
-    }
+    // 見出し形式と旧エディターのテキストエリア形式への対応
+    var text = title.tagName === 'H1' ? title.textContent : title.querySelector('textarea')?.value;
+    if (text == null) return;
 
-    // 要素が見つからない状態が60秒(120回)続いたら監視を終了
-    tryCount++;
-    if (tryCount > 120) {
-      clearInterval(intervalId);
+    // 空のタイトルにWordPressが置くプレースホルダー用の不可視文字だけを除外
+    if (title.tagName === 'H1' && text === '\uFEFF' && title.querySelector('[data-rich-text-placeholder]')) {
+      text = '';
+    }
+    var count = String(countCharacters(text));
+    if (title.dataset.titleCount !== count) {
+      title.dataset.titlePrefix = label + ' ';
+      title.dataset.titleCount = count;
     }
   }, 500);
-}(window.jQuery);
+});
 </script><?php
 }
 endif;

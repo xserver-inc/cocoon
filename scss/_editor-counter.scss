@@ -1,0 +1,27 @@
+// 管理画面と編集画面で共通の文字数カウンター
+.str-count{
+  margin-left: 10px;
+  background-color: #f7f7f7;
+  padding: 1px 8px;
+  border-radius: 5px;
+  border: 1px solid var(--cocoon-basic-border-color);
+  font-weight: normal;
+}
+
+.seo-title-count,
+.meta-description-count,
+.wp-title-count{
+  margin-left: 5px;
+}
+
+// クラシックエディターのタイトル欄の右上への配置
+.str-wp-title-count{
+  position: absolute;
+  top: -23px;
+  right: 0;
+  color: #666;
+  background-color: #f7f7f7;
+  padding: 1px 2px;
+  border-radius: 5px;
+  border: 1px solid var(--cocoon-basic-border-color);
+}
