@@ -8098,7 +8098,6 @@ div.fb-like-mobile {
 @supports (-moz-appearance: none) {
   .mobile-footer-menu-buttons {
     padding-bottom: 0;
-    bottom: var(--cocoon--mobile-footer-bottom-inset, 0px);
   }
   body:not(.scrollable-mobile-buttons) .mobile-footer-menu-buttons {
     transition-property: opacity, transform;
@@ -11761,19 +11760,6 @@ _:-ms-lang(x), .mc-circle {
   .mblt-footer-mobile-buttons,
   .mblt-header-and-footer-mobile-buttons {
     margin-bottom: 50px;
-  }
-  @supports (-moz-appearance: none) and (bottom: env(safe-area-inset-bottom, 0px)) {
-    :is(.mblt-footer-mobile-buttons, .mblt-header-and-footer-mobile-buttons):not(:where([data-cocoon-mobile-footer-screen=large] *)):where([data-cocoon-mobile-footer-screen=compact] *, .scrollable-mobile-buttons) {
-      --cocoon--mobile-footer-bottom-inset: env(safe-area-inset-bottom, 0px);
-    }
-    @media screen and (max-width: 1023px) and (width < 600px) {
-      :is(.mblt-footer-mobile-buttons, .mblt-header-and-footer-mobile-buttons):not(:where([data-cocoon-mobile-footer-screen=large] *)) {
-        --cocoon--mobile-footer-bottom-inset: env(safe-area-inset-bottom, 0px);
-      }
-    }
-    :is(.mblt-footer-mobile-buttons, .mblt-header-and-footer-mobile-buttons):not(.scrollable-mobile-buttons) {
-      margin-bottom: calc(50px + var(--cocoon--mobile-footer-bottom-inset, 0px));
-    }
   }
   .scrollable-mobile-buttons {
     margin-bottom: 0;
