@@ -43,7 +43,7 @@ if ( !defined( 'ABSPATH' ) ) exit;
                 '1440' => __('24時間', THEME_NAME),
               );
               generate_selectbox_tag(OP_ACCESS_ANALYTICS_CACHE_TTL, $ttl_options, get_access_analytics_cache_ttl());
-              generate_tips_tag(__('ダッシュボード集計結果のキャッシュ時間。新規アクセス記録時は自動的に無効化されます。', THEME_NAME));
+              generate_tips_tag(__('ダッシュボードには、設定した時間が経過するまで前回の集計結果が表示されます。新しいアクセスをすぐに反映するには「ダッシュボードのキャッシュをクリア」を押してください。', THEME_NAME));
               ?>
             </td>
           </tr>

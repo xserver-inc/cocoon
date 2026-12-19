@@ -430,8 +430,8 @@ module.exports = {
   'キャッシュTTL（分）': 'Cache-TTL (Minuten)',
   '5分': '5 Minuten',
   '15分': '15 Minuten',
-  'ダッシュボード集計結果のキャッシュ時間。新規アクセス記録時は自動的に無効化されます。':
-    'Cache-Dauer für die Dashboard-Erfassungsergebnisse. Wird bei neuer Zugriffserfassung automatisch ungültig.',
+  'ダッシュボードには、設定した時間が経過するまで前回の集計結果が表示されます。新しいアクセスをすぐに反映するには「ダッシュボードのキャッシュをクリア」を押してください。':
+    'Das Dashboard zeigt die zwischengespeicherten Statistiken für die gewählte Dauer an. Klicken Sie auf „Dashboard-Cache leeren“, um neue Aufrufe sofort zu berücksichtigen.',
   既定の集計期間: 'Standard-Erfassungszeitraum',
   'CSV/JSONエクスポートを有効にする': 'CSV/JSON-Export aktivieren',
   キャッシュのクリア: 'Cache leeren',

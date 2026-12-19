@@ -436,8 +436,8 @@ module.exports = {
   'キャッシュTTL（分）': 'TTL du cache (minutes)',
   '5分': '5 minutes',
   '15分': '15 minutes',
-  'ダッシュボード集計結果のキャッシュ時間。新規アクセス記録時は自動的に無効化されます。':
-    "Durée du cache des résultats d'agrégation du tableau de bord. Invalidé automatiquement lors de l'enregistrement d'un nouvel accès.",
+  'ダッシュボードには、設定した時間が経過するまで前回の集計結果が表示されます。新しいアクセスをすぐに反映するには「ダッシュボードのキャッシュをクリア」を押してください。':
+    'Le tableau de bord affiche les statistiques mises en cache pendant la durée choisie. Pour voir immédiatement les nouvelles visites, cliquez sur « Vider le cache du tableau de bord ».',
   既定の集計期間: "Période d'agrégation par défaut",
   'CSV/JSONエクスポートを有効にする': "Activer l'exportation CSV/JSON",
   キャッシュのクリア: 'Vider le cache',

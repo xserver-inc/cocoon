@@ -430,8 +430,8 @@ module.exports = {
   'キャッシュTTL（分）': 'TTL da cache (minutos)',
   '5分': '5 minutos',
   '15分': '15 minutos',
-  'ダッシュボード集計結果のキャッシュ時間。新規アクセス記録時は自動的に無効化されます。':
-    'Duração da cache dos resultados de agregação do painel. É invalidada automaticamente quando é registado um novo acesso.',
+  'ダッシュボードには、設定した時間が経過するまで前回の集計結果が表示されます。新しいアクセスをすぐに反映するには「ダッシュボードのキャッシュをクリア」を押してください。':
+    'O painel apresenta as estatísticas em cache durante o período selecionado. Para ver de imediato as novas visitas, clique em «Limpar cache do painel».',
   既定の集計期間: 'Período de agregação predefinido',
   'CSV/JSONエクスポートを有効にする': 'Ativar exportação CSV/JSON',
   キャッシュのクリア: 'Limpar cache',

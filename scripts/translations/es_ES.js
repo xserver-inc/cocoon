@@ -429,8 +429,8 @@ module.exports = {
   'キャッシュTTL（分）': 'TTL de la caché (minutos)',
   '5分': '5 minutos',
   '15分': '15 minutos',
-  'ダッシュボード集計結果のキャッシュ時間。新規アクセス記録時は自動的に無効化されます。':
-    'Duración de la caché de los resultados de agregación del panel. Se invalida automáticamente al registrarse un nuevo acceso.',
+  'ダッシュボードには、設定した時間が経過するまで前回の集計結果が表示されます。新しいアクセスをすぐに反映するには「ダッシュボードのキャッシュをクリア」を押してください。':
+    'El panel muestra las estadísticas guardadas en caché durante el tiempo seleccionado. Para ver las nuevas visitas de inmediato, haz clic en «Vaciar caché del panel».',
   既定の集計期間: 'Periodo de agregación predeterminado',
   'CSV/JSONエクスポートを有効にする': 'Activar exportación CSV/JSON',
   キャッシュのクリア: 'Vaciar caché',

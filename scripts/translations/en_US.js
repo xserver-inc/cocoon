@@ -429,8 +429,8 @@ module.exports = {
   'キャッシュTTL（分）': 'Cache TTL (Minutes)',
   '5分': '5 Minutes',
   '15分': '15 Minutes',
-  'ダッシュボード集計結果のキャッシュ時間。新規アクセス記録時は自動的に無効化されます。':
-    'Cache duration for dashboard aggregation results. Automatically invalidated when new access is recorded.',
+  'ダッシュボードには、設定した時間が経過するまで前回の集計結果が表示されます。新しいアクセスをすぐに反映するには「ダッシュボードのキャッシュをクリア」を押してください。':
+    'The dashboard shows cached results for the selected duration. Click “Clear Dashboard Cache” to include new visits right away.',
   既定の集計期間: 'Default Aggregation Period',
   'CSV/JSONエクスポートを有効にする': 'Enable CSV/JSON export',
   キャッシュのクリア: 'Clear Cache',
