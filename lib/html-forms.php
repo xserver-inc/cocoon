@@ -1558,7 +1558,7 @@ function get_widget_entry_card_link_tag($atts){
   // クラス未指定時の配列化と空のクラス名の除去
   $classes = array_filter((array)$classes, 'strlen');
   if ($classes) {
-    $class_text = ' '.implode(' ', $classes);
+    $class_text = ' ' . esc_attr( implode( ' ', $classes ) );
   }
 
   //リボンタグの取得
@@ -1746,6 +1746,14 @@ endif;
 //リボンタグ取得関数
 if ( !function_exists( 'get_navi_card_ribbon_tag' ) ):
 function get_navi_card_ribbon_tag($ribbon_no){
+  // 番号のない記事カードや通常のCSSクラスを除く、正の整数だけの受付
+  if ( ! is_string( $ribbon_no ) && ! is_int( $ribbon_no ) ) {
+    return '';
+  }
+  if ( ! preg_match( '/\A[1-9][0-9]*\z/', (string) $ribbon_no ) ) {
+    return '';
+  }
+
   $caption = null;
   // おすすめ・新着記事　名称を変えれば何にでも使える（注目・必見・お得etc）
   switch ($ribbon_no) {
@@ -1765,12 +1773,25 @@ function get_navi_card_ribbon_tag($ribbon_no){
       $caption = __( 'お得', THEME_NAME );
       break;
   }
-  $tag = '';
-  $caption = apply_filters('get_navi_card_ribbon_caption', $caption, $ribbon_no);
-  if ($caption){
-    $tag = '<div class="ribbon ribbon-top-left ribbon-color-'.$ribbon_no.'"><span>'.$caption.'</span></div>';
+  // 既存フィルターとの互換性のための独自番号の初期値（null）の維持
+  $caption = apply_filters( 'get_navi_card_ribbon_caption', $caption, $ribbon_no );
+  // 数値と文字列のゼロを残し、許可されたHTMLを含む見出しだけを出力
+  $caption = is_scalar( $caption ) ? (string) $caption : '';
+  // 古いWordPressでコメント内の画像が残らないよう、HTMLの検査前にコメントを除去
+  $caption = wp_kses_post( preg_replace( '/<!--.*?-->/s', '', $caption ) );
+  if ( '' === trim( $caption ) ) {
+    return '';
   }
-  return $tag;
+  // 装飾や文字参照の除去後に残る文字の確認と、出力用HTMLの保持
+  $text = html_entity_decode( wp_strip_all_tags( $caption ), ENT_QUOTES | ENT_HTML5, 'UTF-8' );
+  if ( ! preg_match( '/[^\s\p{Z}\x{200B}\x{FEFF}]/u', $text ) ) {
+    // 文字を持たない画像やCSSアイコンを使った見出しの保護
+    if ( ! preg_match( '/<(?:img|video|audio)\b|<(?:i|span)\b[^>]*\s(?:class|style)\s*=/i', $caption ) ) {
+      return '';
+    }
+  }
+  return '<div class="ribbon ribbon-top-left ribbon-color-' . esc_attr( $ribbon_no ) . '">'
+    . '<span>' . $caption . '</span></div>';
 }
 endif;
 
