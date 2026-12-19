@@ -37,7 +37,7 @@ export default function save( { attributes } ) {
 
   const className = classnames( {
     'timeline-box': true,
-    'cf': true,// eslint-disable-line prettier/prettier
+    cf: true,
     'block-box': true,
     'has-text-color': textColor || customTextColor,
     'has-background': backgroundColor || customBackgroundColor,

@@ -1,3 +1,4 @@
+import { afterEach, describe, expect, test } from '@jest/globals';
 import {
   createBlock,
   parse,
@@ -5,9 +6,6 @@ import {
   serialize,
   unregisterBlockType,
 } from '@wordpress/blocks';
-
-// ボタンの旧定義が読み込むWordPressのグローバル変数
-global.wp = { blocks: { createBlock } };
 
 const cases = [
   [
@@ -112,19 +110,51 @@ describe.each( cases )( '%s', ( path, english, settings ) => {
     expect( reopened.attributes ).toEqual( block.attributes );
   } );
 
-  test.each( [ '', '0', '変更した値', '<em>見出し</em><br>本文' ] )(
-    '明示値「%s」と現行の保存形式を維持',
-    ( content ) => {
-      register( english );
-      const raw = serialize( [
-        createBlock( name, { ...settings, content } ),
-      ] );
-      const [ block ] = parse( raw );
-      expect( block.isValid ).toBe( true );
-      expect( block.attributes.content ).toBe( content );
-      expect( serialize( [ block ] ) ).toBe( raw );
-    }
-  );
+  test.each( [
+    '',
+    '0',
+    '変更した値',
+    '<em>見出し</em><br>本文',
+    '🌱 &amp; <strong>春</strong><br>花',
+  ] )( '明示値「%s」と現行の保存形式を維持', ( content ) => {
+    register( english );
+    const raw = serialize( [ createBlock( name, { ...settings, content } ) ] );
+    const [ block ] = parse( raw );
+    expect( block.isValid ).toBe( true );
+    expect( block.attributes.content ).toBe( content );
+    expect( serialize( [ block ] ) ).toBe( raw );
+  } );
+
+  test( '英語の初期値を日本語で保存して英語に戻したときの完全一致', () => {
+    register( english );
+    // 検索ボタンの文言を含めた英語での新規保存
+    const initial =
+      path === 'block/search-box'
+        ? { ...settings, searchLabel: 'Search' }
+        : settings;
+    const original = serialize( [ createBlock( name, initial ) ] );
+    expect( original.split( '-->' )[ 0 ] ).not.toContain( '"content"' );
+
+    unregisterBlockType( name );
+    register( japanese );
+    const [ restored ] = parse( original );
+    expect( console ).toHaveInformed();
+    expect( restored.isValid ).toBe( true );
+    expect( restored.attributes ).toMatchObject( {
+      ...initial,
+      content: english,
+    } );
+    const saved = serialize( [ restored ] );
+    expect( saved.split( '-->' )[ 0 ] ).not.toMatch(
+      /"(?:contentHtml|searchLabel)"/
+    );
+
+    unregisterBlockType( name );
+    register( english );
+    const [ reopened ] = parse( saved );
+    expect( reopened.isValid ).toBe( true );
+    expect( serialize( [ reopened ] ) ).toBe( original );
+  } );
 
   test( '明示した空文字と保存HTMLの不一致は無効', () => {
     register( japanese );

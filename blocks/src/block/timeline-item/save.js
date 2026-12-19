@@ -1,11 +1,4 @@
-import {
-  InnerBlocks,
-  RichText,
-  getColorClassName,
-  getFontSizeClass,
-  useBlockProps,
-} from '@wordpress/block-editor';
-import classnames from 'classnames';
+import { InnerBlocks, RichText, useBlockProps } from '@wordpress/block-editor';
 
 export default function save( { attributes } ) {
   const { title, label } = attributes;

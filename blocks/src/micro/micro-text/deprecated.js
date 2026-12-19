@@ -1,13 +1,12 @@
 /**
  * Cocoon Blocks
- * @author: yhira
- * @link: https://wp-cocoon.com/
- * @license: http://www.gnu.org/licenses/gpl-2.0.html GPL v2 or later
+ * @author yhira
+ * @see https://wp-cocoon.com/
+ * @license http://www.gnu.org/licenses/gpl-2.0.html GPL v2 or later
  */
 import metadata from './block.json';
 import save from './save';
 import { withSavedMicroContent } from '../../localized-content';
-import { THEME_NAME, BUTTON_BLOCK, colorValueToSlug } from '../../helpers';
 import classnames from 'classnames';
 
 import {
@@ -17,7 +16,7 @@ import {
 } from '@wordpress/block-editor';
 import { __ } from '@wordpress/i18n';
 
-const DEFAULT_MSG = __( 'マイクロコピーテキスト', THEME_NAME );
+const DEFAULT_MSG = __( 'マイクロコピーテキスト', 'cocoon' );
 const MICRO_COPY_CLASS = 'micro-copy';
 
 const v1 = {
@@ -43,9 +42,9 @@ const v1 = {
     const { content, style, align } = attributes;
 
     return {
-      content: content,
+      content,
       type: style,
-      align: align,
+      align,
       backgroundColor: undefined,
       customBackgroundColor: undefined,
       textColor: undefined,
@@ -58,11 +57,11 @@ const v1 = {
   },
 
   save( { attributes } ) {
-    const { content, style, align } = attributes;
+    const { content, style } = attributes;
     const classes = classnames( {
       [ MICRO_COPY_CLASS ]: true,
       [ style ]: !! style,
-      [ 'block-box' ]: true,
+      'block-box': true,
     } );
     return (
       <div className={ classes }>
@@ -79,14 +78,14 @@ const v2 = {
     const textClass = getColorClassName( 'color', textColor );
 
     const className = classnames( {
-      [ 'micro-text' ]: true,
+      'micro-text': true,
       [ MICRO_COPY_CLASS ]: true,
       [ type ]: !! type,
       'has-text-color': textColor,
       [ textClass ]: textClass,
     } );
     const blockProps = useBlockProps.save( {
-      className: className,
+      className,
     } );
 
     return (

@@ -1,13 +1,13 @@
 /**
  * Cocoon Blocks
- * @author: yhira
- * @link: https://wp-cocoon.com/
- * @license: http://www.gnu.org/licenses/gpl-2.0.html GPL v2 or later
+ * @author yhira
+ * @see https://wp-cocoon.com/
+ * @license http://www.gnu.org/licenses/gpl-2.0.html GPL v2 or later
  */
 import metadata from './block.json';
 import save from './save';
 import { withSavedMicroContent } from '../../localized-content';
-import { THEME_NAME, BUTTON_BLOCK, colorValueToSlug } from '../../helpers';
+import { colorValueToSlug } from '../../helpers';
 import classnames from 'classnames';
 
 import {
@@ -18,7 +18,7 @@ import {
 } from '@wordpress/block-editor';
 import { __ } from '@wordpress/i18n';
 
-const DEFAULT_MSG = __( 'マイクロコピーバルーン', THEME_NAME );
+const DEFAULT_MSG = __( 'マイクロコピーバルーン', 'cocoon' );
 const MICRO_COPY_CLASS = 'micro-copy';
 
 const v1 = {
@@ -52,10 +52,10 @@ const v1 = {
     const { content, style, color, isCircle, align } = attributes;
 
     return {
-      content: content,
+      content,
       type: style,
-      isCircle: isCircle,
-      align: align,
+      isCircle,
+      align,
       backgroundColor: colorValueToSlug( color ),
       customBackgroundColor: undefined,
       textColor: undefined,
@@ -68,14 +68,14 @@ const v1 = {
   },
 
   save( { attributes } ) {
-    const { content, style, color, isCircle, align } = attributes;
+    const { content, style, color, isCircle } = attributes;
     const classes = classnames( {
-      [ 'micro-balloon' ]: true,
+      'micro-balloon': true,
       [ style ]: !! style,
       [ `mc-${ colorValueToSlug( color ) }` ]: !! colorValueToSlug( color ),
-      [ 'mc-circle' ]: !! isCircle,
+      'mc-circle': !! isCircle,
       [ MICRO_COPY_CLASS ]: true,
-      [ 'block-box' ]: true,
+      'block-box': true,
     } );
     return (
       <div className={ classes }>
@@ -110,9 +110,9 @@ const v2 = {
     const fontSizeClass = getFontSizeClass( fontSize );
 
     const className = classnames( {
-      [ 'micro-balloon' ]: true,
+      'micro-balloon': true,
       [ type ]: !! type,
-      [ 'mc-circle' ]: !! isCircle,
+      'mc-circle': !! isCircle,
       [ MICRO_COPY_CLASS ]: true,
       'has-text-color': textColor || customTextColor,
       'has-background': backgroundColor || customBackgroundColor,
@@ -123,7 +123,7 @@ const v2 = {
       [ fontSizeClass ]: fontSizeClass,
     } );
     const blockProps = useBlockProps.save( {
-      className: className,
+      className,
     } );
 
     return (

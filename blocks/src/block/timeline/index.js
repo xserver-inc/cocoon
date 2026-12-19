@@ -5,7 +5,6 @@
  * @license http://www.gnu.org/licenses/gpl-2.0.html GPL v2 or later
  */
 
-import { THEME_NAME } from '../../helpers';
 import { __ } from '@wordpress/i18n';
 
 import { ITEM_NAME } from './item-count';
@@ -20,7 +19,7 @@ export { metadata, name };
 export const settings = {
   // WordPress 7.2以降で挿入と同時に作成する初期アイテム
   template: [ [ ITEM_NAME ] ],
-  title: __( 'タイムライン', THEME_NAME ),
+  title: __( 'タイムライン', 'cocoon' ),
   icon: (
     <svg
       id="Capa_1"
@@ -34,7 +33,7 @@ export const settings = {
       <path d="m235.5 83.118h-27.706v144.265l87.176 87.176 19.589-19.589-79.059-79.059z" />
     </svg>
   ),
-  description: __( '時系列を表現するためのブロックです。', THEME_NAME ),
+  description: __( '時系列を表現するためのブロックです。', 'cocoon' ),
 
   edit,
   save,

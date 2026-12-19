@@ -1,14 +1,13 @@
 /**
  * Cocoon Blocks
- * @author: yhira
- * @link: https://wp-cocoon.com/
- * @license: http://www.gnu.org/licenses/gpl-2.0.html GPL v2 or later
+ * @author yhira
+ * @see https://wp-cocoon.com/
+ * @license http://www.gnu.org/licenses/gpl-2.0.html GPL v2 or later
  */
 
 import metadata from './block.json';
 import save from './save';
 import { withSavedContent } from '../../localized-content';
-import { THEME_NAME } from '../../helpers';
 import classnames from 'classnames';
 
 import { __ } from '@wordpress/i18n';
@@ -16,7 +15,7 @@ import { __ } from '@wordpress/i18n';
 // deprecated 版 save 評価時にクラッシュするため block-editor から明示 import する。
 import { RichText } from '@wordpress/block-editor';
 import { Fragment } from '@wordpress/element';
-const DEFAULT_MSG = __( 'キーワード', THEME_NAME );
+const DEFAULT_MSG = __( 'キーワード', 'cocoon' );
 
 //classの取得
 function getClasses() {
@@ -51,7 +50,7 @@ const versions = [
               />
             </div>
             <div className="sbtn">
-              { attributes.searchLabel || __( '検索', THEME_NAME ) }
+              { attributes.searchLabel || __( '検索', 'cocoon' ) }
             </div>
           </div>
         </Fragment>
@@ -66,7 +65,7 @@ const versions = [
             <RichText.Content value={ content } />
           </div>
           <div className="sbtn">
-            { attributes.searchLabel || __( '検索', THEME_NAME ) }
+            { attributes.searchLabel || __( '検索', 'cocoon' ) }
           </div>
         </div>
       );

@@ -1,13 +1,13 @@
 /**
  * Cocoon Blocks
- * @author: yhira
- * @link: https://wp-cocoon.com/
- * @license: http://www.gnu.org/licenses/gpl-2.0.html GPL v2 or later
+ * @author yhira
+ * @see https://wp-cocoon.com/
+ * @license http://www.gnu.org/licenses/gpl-2.0.html GPL v2 or later
  */
 import metadata from './block.json';
 import save from './save';
 import { withSavedContent } from '../../localized-content';
-import { THEME_NAME, colorValueToSlug } from '../../helpers';
+import { colorValueToSlug } from '../../helpers';
 import classnames from 'classnames';
 
 import {
@@ -19,7 +19,7 @@ import {
 } from '@wordpress/block-editor';
 import { __ } from '@wordpress/i18n';
 
-const DEFAULT_MSG = __( 'トグルボックス見出し', THEME_NAME );
+const DEFAULT_MSG = __( 'トグルボックス見出し', 'cocoon' );
 
 const v1 = {
   attributes: {

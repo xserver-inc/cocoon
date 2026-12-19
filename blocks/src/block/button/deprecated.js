@@ -1,18 +1,13 @@
 /**
  * Cocoon Blocks
- * @author: yhira
- * @link: https://wp-cocoon.com/
- * @license: http://www.gnu.org/licenses/gpl-2.0.html GPL v2 or later
+ * @author yhira
+ * @see https://wp-cocoon.com/
+ * @license http://www.gnu.org/licenses/gpl-2.0.html GPL v2 or later
  */
 import metadata from './block.json';
 import save from './save';
 import { withSavedContent } from '../../localized-content';
-import {
-  THEME_NAME,
-  BUTTON_BLOCK,
-  colorValueToSlug,
-  keyColor,
-} from '../../helpers';
+import { BUTTON_BLOCK, colorValueToSlug, keyColor } from '../../helpers';
 import classnames from 'classnames';
 
 import {
@@ -23,13 +18,11 @@ import {
 } from '@wordpress/block-editor';
 import { __ } from '@wordpress/i18n';
 
-const { createBlock } = wp.blocks;
-
 const v1 = {
   attributes: {
     content: {
       type: 'string',
-      default: __( 'ボタン', THEME_NAME ),
+      default: __( 'ボタン', 'cocoon' ),
     },
     url: {
       type: 'string',
@@ -69,13 +62,13 @@ const v1 = {
       attributes;
 
     return {
-      content: content,
-      size: size,
-      url: url,
-      target: target,
-      isCircle: isCircle,
-      isShine: isShine,
-      align: align,
+      content,
+      size,
+      url,
+      target,
+      isCircle,
+      isShine,
+      align,
       backgroundColor: colorValueToSlug( color ),
       customBackgroundColor: undefined,
       textColor: undefined,
@@ -93,8 +86,8 @@ const v1 = {
       btn: true,
       [ `btn-${ colorValueToSlug( color ) }` ]: !! colorValueToSlug( color ),
       [ size ]: size,
-      [ 'btn-circle' ]: !! isCircle,
-      [ 'btn-shine' ]: !! isShine,
+      'btn-circle': !! isCircle,
+      'btn-shine': !! isShine,
     } );
     return (
       <div className={ BUTTON_BLOCK }>
@@ -145,8 +138,8 @@ const v2 = {
           className={ classnames( {
             btn: true,
             [ size ]: size,
-            [ 'btn-circle' ]: !! isCircle,
-            [ 'btn-shine' ]: !! isShine,
+            'btn-circle': !! isCircle,
+            'btn-shine': !! isShine,
             'has-text-color': textColor,
             'has-background': backgroundColor,
             'has-border-color': borderColor || customBorderColor,

@@ -1,4 +1,3 @@
-import { THEME_NAME } from '../../helpers';
 import { __ } from '@wordpress/i18n';
 import {
   InspectorControls,
@@ -116,9 +115,9 @@ export function TimelineEdit( props ) {
       );
       if ( hasContent ) {
         const message =
-          __( '以下の内容を削除しますか？', THEME_NAME ) +
+          __( '以下の内容を削除しますか？', 'cocoon' ) +
           '\n' +
-          __( 'アイテム数', THEME_NAME ) +
+          __( 'アイテム数', 'cocoon' ) +
           ` ${ ids.length } → ${ value }`;
         // フォーカス移動でサイドバーが閉じる前の同期的な削除確認
         // eslint-disable-next-line no-alert
@@ -255,7 +254,7 @@ export function TimelineEdit( props ) {
   return (
     <Fragment>
       <InspectorControls>
-        <PanelBody title={ __( 'スタイル設定', THEME_NAME ) }>
+        <PanelBody title={ __( 'スタイル設定', 'cocoon' ) }>
           <div style={ { display: 'flex', alignItems: 'end', gap: '8px' } }>
             <div
               style={ { flex: 1 } }
@@ -272,7 +271,7 @@ export function TimelineEdit( props ) {
               } }
             >
               <RangeControl
-                label={ __( 'アイテム数', THEME_NAME ) }
+                label={ __( 'アイテム数', 'cocoon' ) }
                 value={
                   parseItemCount( draft ) ??
                   Math.min( itemCount || 1, MAX_ITEMS )
@@ -293,7 +292,7 @@ export function TimelineEdit( props ) {
             </div>
             <input
               className="timeline-item-count"
-              aria-label={ __( 'アイテム数', THEME_NAME ) }
+              aria-label={ __( 'アイテム数', 'cocoon' ) }
               style={ { width: '64px' } }
               type="text"
               inputMode="numeric"
@@ -306,26 +305,26 @@ export function TimelineEdit( props ) {
         </PanelBody>
 
         <PanelColorSettings
-          title={ __( '色設定', THEME_NAME ) }
+          title={ __( '色設定', 'cocoon' ) }
           enableAlpha={ true }
           colorSettings={ [
             {
-              label: __( 'ポイント色', THEME_NAME ),
+              label: __( 'ポイント色', 'cocoon' ),
               onChange: setPointColor,
               value: pointColor.color,
             },
             {
-              label: __( '背景色', THEME_NAME ),
+              label: __( '背景色', 'cocoon' ),
               onChange: setBackgroundColor,
               value: backgroundColor.color,
             },
             {
-              label: __( '文字色', THEME_NAME ),
+              label: __( '文字色', 'cocoon' ),
               onChange: setTextColor,
               value: textColor.color,
             },
             {
-              label: __( 'ボーダー色', THEME_NAME ),
+              label: __( 'ボーダー色', 'cocoon' ),
               onChange: setBorderColor,
               value: borderColor.color,
             },
@@ -339,7 +338,7 @@ export function TimelineEdit( props ) {
           <RichText
             value={ title }
             onChange={ ( value ) => setAttributes( { title: value } ) }
-            placeholder={ __( 'タイトル', THEME_NAME ) }
+            placeholder={ __( 'タイトル', 'cocoon' ) }
           />
         </div>
         <ul className="timeline">

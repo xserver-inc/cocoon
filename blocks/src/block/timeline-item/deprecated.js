@@ -1,11 +1,9 @@
 /**
  * Cocoon Blocks
- * @author: yhira
- * @link: https://wp-cocoon.com/
- * @license: http://www.gnu.org/licenses/gpl-2.0.html GPL v2 or later
+ * @author yhira
+ * @see https://wp-cocoon.com/
+ * @license http://www.gnu.org/licenses/gpl-2.0.html GPL v2 or later
  */
-
-import { THEME_NAME } from '../../helpers';
 
 import { __ } from '@wordpress/i18n';
 // WordPress 7.0の旧形式検証にも必要なブロックエディターからの直接読み込み
@@ -21,11 +19,11 @@ const versions = [
     attributes: {
       label: {
         type: 'string',
-        default: __( 'ラベル', THEME_NAME ),
+        default: __( 'ラベル', 'cocoon' ),
       },
       title: {
         type: 'string',
-        default: __( 'タイトル', THEME_NAME ),
+        default: __( 'タイトル', 'cocoon' ),
       },
     },
     supports: {
@@ -41,7 +39,7 @@ const versions = [
               <RichText
                 value={ label }
                 onChange={ ( value ) => setAttributes( { label: value } ) }
-                placeholder={ __( 'ラベル', THEME_NAME ) }
+                placeholder={ __( 'ラベル', 'cocoon' ) }
               />
             </div>
             <div className="timeline-item-content cf">
@@ -49,7 +47,7 @@ const versions = [
                 <RichText
                   value={ title }
                   onChange={ ( value ) => setAttributes( { title: value } ) }
-                  placeholder={ __( 'タイトル', THEME_NAME ) }
+                  placeholder={ __( 'タイトル', 'cocoon' ) }
                 />
               </div>
               <div className="timeline-item-snippet">

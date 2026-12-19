@@ -1,9 +1,8 @@
-import { THEME_NAME } from '../../helpers';
 import { __ } from '@wordpress/i18n';
 import { InnerBlocks, RichText, useBlockProps } from '@wordpress/block-editor';
 import { Fragment } from '@wordpress/element';
 
-export default function edit( { attributes, setAttributes } ) {
+export default function Edit( { attributes, setAttributes } ) {
   const { title, label } = attributes;
 
   const blockProps = useBlockProps( {
@@ -17,7 +16,7 @@ export default function edit( { attributes, setAttributes } ) {
           <RichText
             value={ label }
             onChange={ ( value ) => setAttributes( { label: value } ) }
-            placeholder={ __( 'ラベル', THEME_NAME ) }
+            placeholder={ __( 'ラベル', 'cocoon' ) }
           />
         </div>
         <div className="timeline-item-content cf">
@@ -25,7 +24,7 @@ export default function edit( { attributes, setAttributes } ) {
             <RichText
               value={ title }
               onChange={ ( value ) => setAttributes( { title: value } ) }
-              placeholder={ __( 'タイトル', THEME_NAME ) }
+              placeholder={ __( 'タイトル', 'cocoon' ) }
             />
           </div>
           <div className="timeline-item-snippet">

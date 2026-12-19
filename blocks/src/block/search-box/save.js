@@ -1,4 +1,3 @@
-import { THEME_NAME } from '../../helpers';
 import { __ } from '@wordpress/i18n';
 import { RichText, useBlockProps } from '@wordpress/block-editor';
 import classnames from 'classnames';
@@ -17,7 +16,7 @@ export default function save( { attributes } ) {
         <RichText.Content value={ content } />
       </div>
       <div className="sbtn">
-        { attributes.searchLabel || __( '検索', THEME_NAME ) }
+        { attributes.searchLabel || __( '検索', 'cocoon' ) }
       </div>
     </div>
   );

@@ -1,8 +1,8 @@
 /**
  * Cocoon Blocks
- * @author: yhira
- * @link: https://wp-cocoon.com/
- * @license: http://www.gnu.org/licenses/gpl-2.0.html GPL v2 or later
+ * @author yhira
+ * @see https://wp-cocoon.com/
+ * @license http://www.gnu.org/licenses/gpl-2.0.html GPL v2 or later
  */
 import { colorValueToSlug } from '../../helpers';
 import classnames from 'classnames';
@@ -103,7 +103,7 @@ const v2 = {
 
     const className = classnames( {
       'timeline-box': true,
-      'cf': true,// eslint-disable-line prettier/prettier
+      cf: true,
       'block-box': true,
       'has-text-color': textColor,
       'has-background': backgroundColor,
@@ -217,7 +217,7 @@ const v3 = {
 
     const className = classnames( {
       'timeline-box': true,
-      'cf': true,// eslint-disable-line prettier/prettier
+      cf: true,
       'block-box': true,
       'has-text-color': textColor || customTextColor,
       'has-background': backgroundColor || customBackgroundColor,
