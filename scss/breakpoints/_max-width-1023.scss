@@ -132,11 +132,21 @@ div.sidebar {
 
 .mblt-footer-mobile-buttons,
 .mblt-header-and-footer-mobile-buttons {
-  margin-bottom: 50px;
+  margin-bottom: var(--cocoon--mobile-footer-menu-buttons--height, 50px);
+
+  // ボタンの実寸を計測するまでの、安全領域を含む下余白
+  @supports (padding-bottom: env(safe-area-inset-bottom)) and (not (-moz-appearance: none)) {
+    --cocoon--mobile-footer-menu-buttons--height: calc(50px + env(safe-area-inset-bottom));
+  }
 }
 
 .scrollable-mobile-buttons {
   margin-bottom: 0;
+
+  // 安全領域を含むメニュー全体と影の非表示
+  .mobile-footer-menu-buttons.is-scroll-hidden {
+    bottom: calc(-5px - var(--cocoon--mobile-footer-menu-buttons--height, 50px));
+  }
 }
 
 .navi-footer-in>.menu-footer {

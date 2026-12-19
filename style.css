@@ -11759,10 +11759,19 @@ _:-ms-lang(x), .mc-circle {
   }
   .mblt-footer-mobile-buttons,
   .mblt-header-and-footer-mobile-buttons {
-    margin-bottom: 50px;
+    margin-bottom: var(--cocoon--mobile-footer-menu-buttons--height, 50px);
+  }
+  @supports (padding-bottom: env(safe-area-inset-bottom)) and (not (-moz-appearance: none)) {
+    .mblt-footer-mobile-buttons,
+    .mblt-header-and-footer-mobile-buttons {
+      --cocoon--mobile-footer-menu-buttons--height: calc(50px + env(safe-area-inset-bottom));
+    }
   }
   .scrollable-mobile-buttons {
     margin-bottom: 0;
+  }
+  .scrollable-mobile-buttons .mobile-footer-menu-buttons.is-scroll-hidden {
+    bottom: calc(-5px - var(--cocoon--mobile-footer-menu-buttons--height, 50px));
   }
   .navi-footer-in > .menu-footer {
     justify-content: center;

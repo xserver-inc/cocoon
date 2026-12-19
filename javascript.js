@@ -332,32 +332,6 @@
       headerStartPos = headerCurrentPos;
     } );
 
-    //フッターモバイルメニュー
-    const footerMenu = $( '.mobile-footer-menu-buttons' );
-    let footerStartPos = 0;
-    $window.on( 'scroll', function () {
-      const footerCurrentPos = $( this ).scrollTop();
-      // メニュー名の折り返しで高さが変わるため、隠す直前に都度高さを取得する。
-      // box-shadowはouterHeightに含まれないため、影の残り対策として余裕を加える。
-      const footerHeight = footerMenu.outerHeight() + 5;
-
-      if ( footerCurrentPos > footerStartPos ) {
-        if ( footerCurrentPos >= 100 ) {
-          footerMenu.css(
-            'bottom',
-            'calc( -1 * (env(safe-area-inset-bottom) + ' +
-              footerHeight +
-              'px) )'
-          );
-        }
-      } else if ( footerCurrentPos - footerStartPos < -8 ) {
-        // スタイルシート側の安全領域の位置への復帰
-        footerMenu.css( 'bottom', '' );
-      }
-
-      footerStartPos = footerCurrentPos;
-    } );
-
     const headerButtons = $( '.mobile-header-menu-buttons' );
     const footerButtons = $( '.mobile-footer-menu-buttons' );
     headerButtons.on( 'click', () => {
@@ -487,8 +461,8 @@
   }
 } )();
 
-// ヘッダーの位置オフセットを更新
-( function () {
+// ヘッダーとモバイルメニューの表示位置と本文余白の調整
+( function cocoonMobileMenuOffsets() {
   function updateHeaderOffset() {
     const header = document.getElementById( 'header-container' );
 
@@ -512,12 +486,10 @@
         // topが0以上（表示中）の場合は、sticky用オフセットに高さを反映
         offset += height;
       }
-      // 本文余白用には高さのみを常時設定する。
-      // スクロールで隠れている最中（topが負）でも高さは変わらないため、
-      // 位置(top)に依存せず余白が安定する。
+      // PC幅の0pxを引き継がず、モバイル幅に戻った直後からCSSの初期値で確保する上余白
       document.documentElement.style.setProperty(
         '--cocoon--mobile-header-menu-buttons--height',
-        height + 'px'
+        height ? height + 'px' : ''
       );
     }
 
@@ -527,8 +499,89 @@
     );
   }
 
-  function initHeaderOffset() {
+  function initMobileFooter() {
+    const footer = document.querySelector( '.mobile-footer-menu-buttons' );
+    if ( ! footer ) {
+      return;
+    }
+
+    const scrollable = document.body.classList.contains( 'scrollable-mobile-buttons' );
+    const heightProperty = '--cocoon--mobile-footer-menu-buttons--height';
+    let height = 0;
+
+    function updateHeight() {
+      // 安全領域の内側の余白と折り返したボタン名を含む実寸
+      const nextHeight = Math.ceil( footer.getBoundingClientRect().height );
+      if ( nextHeight === height ) {
+        return;
+      }
+      const appeared = height === 0;
+      height = nextHeight;
+      if ( ! height ) {
+        document.body.style.removeProperty( heightProperty );
+        footer.classList.remove( 'is-scroll-hidden' );
+        return;
+      }
+
+      // 最下部を読んでいた場合だけ、余白の増加後も末尾のリンクを見せるための位置補正
+      const root = document.documentElement;
+      const atBottom = ! scrollable && window.scrollY > 0 &&
+        Math.abs( root.scrollHeight - root.clientHeight - window.scrollY ) <= 1;
+      document.body.style.setProperty( heightProperty, height + 'px' );
+      if ( atBottom ) {
+        const alignBottom = () => window.scrollTo( { top: root.scrollHeight, behavior: 'instant' } );
+        alignBottom();
+        if ( appeared && 'ResizeObserver' in window ) {
+          // モバイル表示への切り替え直後だけ、数回に分かれて伸びる本文にも追従
+          let bottomY = window.scrollY;
+          const observer = new ResizeObserver( () => {
+            // 上へ戻る操作やPC幅への切り替えを優先した追従の終了
+            if ( ! height || window.scrollY < bottomY ) {
+              observer.disconnect();
+              return;
+            }
+            alignBottom();
+            bottomY = window.scrollY;
+          } );
+          observer.observe( document.body );
+          // その後の記事の読み込みなどによる意図しないスクロールの防止
+          window.setTimeout( () => observer.disconnect(), 500 );
+        }
+      }
+    }
+
+    updateHeight();
+    if ( 'ResizeObserver' in window ) {
+      // ボタンの中身が同じでも安全領域の変化を拾える外枠の監視
+      new ResizeObserver( updateHeight ).observe( footer, { box: 'border-box' } );
+    } else {
+      window.addEventListener( 'resize', updateHeight );
+      window.addEventListener( 'load', updateHeight, { once: true } );
+    }
+    if ( ! scrollable ) {
+      return;
+    }
+
+    let previous = window.scrollY;
+    let start = previous;
+    window.addEventListener( 'scroll', () => {
+      const current = Math.max( 0, window.scrollY );
+      if ( current > previous ) {
+        // 上方向への小さな移動を合算するための、最後に下へ動いた位置の記録
+        start = current;
+        if ( height && current >= 100 ) {
+          footer.classList.add( 'is-scroll-hidden' );
+        }
+      } else if ( current === 0 || start - current > 8 ) {
+        footer.classList.remove( 'is-scroll-hidden' );
+      }
+      previous = current;
+    }, { passive: true } );
+  }
+
+  function initMenuOffsets() {
     updateHeaderOffset();
+    initMobileFooter();
 
     // モバイルヘッダーボタンのサイズ変化（遅延表示・ラベルの折り返し）を監視する。
     // スクロールに依存しないため、初期表示時に高さが0pxになる問題を解消できる。
@@ -539,9 +592,9 @@
   }
 
   if ( document.readyState !== 'loading' ) {
-    initHeaderOffset();
+    initMenuOffsets();
   } else {
-    document.addEventListener( 'DOMContentLoaded', initHeaderOffset );
+    document.addEventListener( 'DOMContentLoaded', initMenuOffsets );
   }
 
   // ブラウザサイズ変更時に更新（リサイズ処理が完了してから実行するため、少し遅延させる）
