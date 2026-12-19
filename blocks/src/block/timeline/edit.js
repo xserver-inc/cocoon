@@ -10,17 +10,27 @@ import {
   useBlockProps,
 } from '@wordpress/block-editor';
 import { PanelBody, RangeControl } from '@wordpress/components';
-import { Fragment, useEffect } from '@wordpress/element';
+import {
+  Fragment,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+} from '@wordpress/element';
 import { compose } from '@wordpress/compose';
-import { useDispatch, useSelect } from '@wordpress/data';
+import { useDispatch, useRegistry, useSelect } from '@wordpress/data';
 import { createBlock } from '@wordpress/blocks';
 import classnames from 'classnames';
 
-const ITEM_NAME = 'cocoon-blocks/timeline-item';
+import {
+  ITEM_NAME,
+  MAX_ITEMS,
+  parseItemCount,
+  watchTimeline,
+} from './item-count';
+
 const ALLOWED_BLOCKS = [ ITEM_NAME ];
 const DEFAULT_BLOCK = { name: ITEM_NAME };
-const INITIAL_TEMPLATE = [ [ ITEM_NAME ] ];
-const MAX_ITEMS = 50;
 
 export function TimelineEdit( props ) {
   const {
@@ -41,7 +51,6 @@ export function TimelineEdit( props ) {
 
   const {
     title,
-    items,
     customBackgroundColor,
     customTextColor,
     customBorderColor,
@@ -58,40 +67,34 @@ export function TimelineEdit( props ) {
     ( select ) => select( 'core/block-editor' ).getBlockCount( clientId ),
     [ clientId ]
   );
-  const { getBlockOrder, canRemoveBlocks, getBlockCount, getBlockName } =
+  const { getBlockOrder, canRemoveBlocks, getBlocksByClientId } =
     useSelect( 'core/block-editor' );
   const {
     insertBlocks,
     removeBlocks,
-    replaceInnerBlocks,
-    __unstableMarkNextChangeAsNotPersistent: ignoreNextHistory,
+    __unstableMarkNextChangeAsNotPersistent: markNextChange,
   } = useDispatch( 'core/block-editor' );
+  const registry = useRegistry();
+  useLayoutEffect(
+    () => watchTimeline( registry, clientId ),
+    [ registry, clientId ]
+  );
 
-  // 追加・複製・削除と同じ履歴での旧バージョン用の件数属性の同期
-  useEffect( () => {
-    // 初期テンプレートの挿入直後や親ブロックの削除後の二重更新の防止
-    if ( ! getBlockName( clientId ) || getBlockCount( clientId ) !== itemCount ) {
-      return;
-    }
-    if ( itemCount === 0 ) {
-      // 全件削除後も編集を続けられるように空のアイテムを1件補充
-      ignoreNextHistory?.( { history: 'ignore' } );
-      replaceInnerBlocks( clientId, [ createBlock( ITEM_NAME ) ], false );
-    } else if ( items !== itemCount ) {
-      ignoreNextHistory?.( { history: 'ignore' } );
-      setAttributes( { items: itemCount } );
-    }
-  }, [
-    clientId, itemCount, items, getBlockCount, getBlockName,
-    ignoreNextHistory, replaceInnerBlocks, setAttributes,
-  ] );
+  // 確定前の入力と、実際に保存するアイテム数の分離
+  const [ draft, setDraft ] = useState( null );
+  const dragging = useRef( false );
+  useEffect( () => setDraft( null ), [ itemCount ] );
 
   // 入力済みのアイテムとその本文を保つための末尾だけの増減
   function changeItemCount( value ) {
+    setDraft( null );
     if ( ! Number.isInteger( value ) || value < 1 || value > MAX_ITEMS ) {
       return;
     }
     const ids = getBlockOrder( clientId );
+    if ( ids.length !== itemCount ) {
+      return;
+    }
     if ( value > ids.length ) {
       const added = Array.from( { length: value - ids.length }, () =>
         createBlock( ITEM_NAME )
@@ -100,10 +103,57 @@ export function TimelineEdit( props ) {
     } else if ( value < ids.length ) {
       const removed = ids.slice( value );
       // 利用者が削除をロックしたアイテムの保護
-      if ( canRemoveBlocks( removed ) ) {
-        removeBlocks( removed, false );
+      if ( ! canRemoveBlocks( removed ) ) {
+        return;
       }
+      // 入力済みのラベル・タイトルや画像を含む本文を削除する前の確認
+      const defaults = createBlock( ITEM_NAME ).attributes;
+      const hasContent = getBlocksByClientId( removed ).some(
+        ( block ) =>
+          block.innerBlocks.length ||
+          block.attributes.title !== defaults.title ||
+          block.attributes.label !== defaults.label
+      );
+      if ( hasContent ) {
+        const message =
+          __( '以下の内容を削除しますか？', THEME_NAME ) +
+          '\n' +
+          __( 'アイテム数', THEME_NAME ) +
+          ` ${ ids.length } → ${ value }`;
+        // フォーカス移動でサイドバーが閉じる前の同期的な削除確認
+        // eslint-disable-next-line no-alert
+        if ( ! window.confirm( message ) ) {
+          return;
+        }
+      }
+      removeBlocks( removed, false );
     }
+  }
+
+  function handleCountKey( event ) {
+    if ( event.nativeEvent.isComposing ) {
+      return;
+    }
+    const count = parseItemCount( event.currentTarget.value );
+    switch ( event.key ) {
+      case 'Escape':
+        setDraft( null );
+        break;
+      case 'Enter':
+        changeItemCount( count );
+        break;
+      case 'ArrowUp':
+      case 'ArrowDown':
+        if ( count !== null ) {
+          const next = count + ( event.key === 'ArrowUp' ? 1 : -1 );
+          setDraft( String( Math.min( MAX_ITEMS, Math.max( 1, next ) ) ) );
+        }
+        break;
+      default:
+        return;
+    }
+    event.preventDefault();
+    event.stopPropagation();
   }
 
   // 親ブロックのnotNestedStyleがfalseかどうかを判定
@@ -123,21 +173,52 @@ export function TimelineEdit( props ) {
     return false;
   } );
 
-  // 親ブロックのnotNestedStyleがfalseの場合はnotNestedStyleをfalseにする
-  if ( isParentNestedStyle && notNestedStyle ) {
-    setAttributes( { notNestedStyle: false } );
-  }
+  const background = backgroundColor.color;
+  const text = textColor.color;
+  const border = borderColor.color;
+  const point = pointColor.color;
 
   useEffect( () => {
-    setAttributes( { backgroundColorValue: backgroundColor.color } );
-    setAttributes( { textColorValue: textColor.color } );
-    setAttributes( { borderColorValue: borderColor.color } );
-    setAttributes( { pointColorValue: pointColor.color } );
-  }, [ backgroundColor, textColor, borderColor, pointColor ] );
+    // 親の設定と選択色から変化した属性だけをまとめた更新内容
+    const changes = {};
+    if ( isParentNestedStyle && notNestedStyle ) {
+      changes.notNestedStyle = false;
+    }
+    if ( backgroundColorValue !== background ) {
+      changes.backgroundColorValue = background;
+    }
+    if ( textColorValue !== text ) {
+      changes.textColorValue = text;
+    }
+    if ( borderColorValue !== border ) {
+      changes.borderColorValue = border;
+    }
+    if ( pointColorValue !== point ) {
+      changes.pointColorValue = point;
+    }
+    if ( Object.keys( changes ).length ) {
+      // 色を選んだ操作と別の取り消し履歴を作らないための自動更新の指定
+      markNextChange?.( { history: 'ignore' } );
+      setAttributes( changes );
+    }
+  }, [
+    isParentNestedStyle,
+    notNestedStyle,
+    background,
+    backgroundColorValue,
+    text,
+    textColorValue,
+    border,
+    borderColorValue,
+    point,
+    pointColorValue,
+    markNextChange,
+    setAttributes,
+  ] );
 
   const classes = classnames( className, {
     'timeline-box': true,
-    'cf': true,// eslint-disable-line prettier/prettier
+    cf: true,
     'block-box': true,
     'has-text-color': textColor.color,
     'has-background': backgroundColor.color,
@@ -175,15 +256,53 @@ export function TimelineEdit( props ) {
     <Fragment>
       <InspectorControls>
         <PanelBody title={ __( 'スタイル設定', THEME_NAME ) }>
-          <RangeControl
-            label={ __( 'アイテム数', THEME_NAME ) }
-            value={ itemCount || 1 }
-            onChange={ changeItemCount }
-            min={ 1 }
-            max={ MAX_ITEMS }
-            __nextHasNoMarginBottom={ true }
-            __next40pxDefaultSize={ true }
-          />
+          <div style={ { display: 'flex', alignItems: 'end', gap: '8px' } }>
+            <div
+              style={ { flex: 1 } }
+              onPointerDown={ () => {
+                dragging.current = true;
+              } }
+              onPointerUp={ () => {
+                dragging.current = false;
+                changeItemCount( parseItemCount( draft ) );
+              } }
+              onPointerCancel={ () => {
+                dragging.current = false;
+                setDraft( null );
+              } }
+            >
+              <RangeControl
+                label={ __( 'アイテム数', THEME_NAME ) }
+                value={
+                  parseItemCount( draft ) ??
+                  Math.min( itemCount || 1, MAX_ITEMS )
+                }
+                onChange={ ( value ) => {
+                  if ( dragging.current ) {
+                    setDraft( String( value ) );
+                  } else {
+                    changeItemCount( value );
+                  }
+                } }
+                withInputField={ false }
+                min={ 1 }
+                max={ MAX_ITEMS }
+                __nextHasNoMarginBottom={ true }
+                __next40pxDefaultSize={ true }
+              />
+            </div>
+            <input
+              className="timeline-item-count"
+              aria-label={ __( 'アイテム数', THEME_NAME ) }
+              style={ { width: '64px' } }
+              type="text"
+              inputMode="numeric"
+              value={ draft ?? String( itemCount || 1 ) }
+              onChange={ ( event ) => setDraft( event.target.value ) }
+              onKeyDown={ handleCountKey }
+              onBlur={ () => changeItemCount( parseItemCount( draft ) ) }
+            />
+          </div>
         </PanelBody>
 
         <PanelColorSettings
@@ -225,7 +344,6 @@ export function TimelineEdit( props ) {
         </div>
         <ul className="timeline">
           <InnerBlocks
-            template={ INITIAL_TEMPLATE }
             templateLock={ itemCount >= MAX_ITEMS ? 'insert' : undefined }
             allowedBlocks={ ALLOWED_BLOCKS }
             defaultBlock={ DEFAULT_BLOCK }

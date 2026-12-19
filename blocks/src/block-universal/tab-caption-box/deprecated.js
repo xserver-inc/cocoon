@@ -4,6 +4,9 @@
  * @link: https://wp-cocoon.com/
  * @license: http://www.gnu.org/licenses/gpl-2.0.html GPL v2 or later
  */
+import metadata from './block.json';
+import save from './save';
+import { withSavedContent } from '../../localized-content';
 import {
   THEME_NAME,
   BUTTON_BLOCK,
@@ -274,4 +277,8 @@ const v3 = {
   },
 };
 
-export default [ v3, v2, v1 ];
+export default withSavedContent( metadata, save, '.block-box-label-text', [
+  v3,
+  v2,
+  v1,
+] );

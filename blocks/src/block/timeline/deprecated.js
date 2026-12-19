@@ -6,6 +6,9 @@
  */
 import { colorValueToSlug } from '../../helpers';
 import classnames from 'classnames';
+import metadata from './block.json';
+import save from './save';
+import { withSavedText } from './saved-text';
 
 import {
   InnerBlocks,
@@ -134,7 +137,6 @@ const v3 = {
   attributes: {
     title: {
       type: 'string',
-      default: 'タイムラインのタイトル',
     },
     items: {
       type: 'number',
@@ -253,4 +255,15 @@ const v3 = {
   },
 };
 
-export default [ v3, v2, v1 ];
+const titleSelector = { title: '.timeline-title' };
+
+// 現行形式の言語変更では入れ子設定を維持し、旧形式では従来のスタイルへ移行
+export default [
+  withSavedText(
+    { attributes: metadata.attributes, supports: metadata.supports, save },
+    titleSelector
+  ),
+  withSavedText( v3, titleSelector ),
+  withSavedText( { ...v3, save: v2.save }, titleSelector ),
+  v1,
+];

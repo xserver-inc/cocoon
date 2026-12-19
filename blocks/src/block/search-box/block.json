@@ -10,6 +10,11 @@
     "content": {
       "type": "string",
       "default": "キーワード"
+    },
+    "searchLabel": {
+      "type": "string",
+      "source": "text",
+      "selector": ".sbtn"
     }
   },
   "example": {

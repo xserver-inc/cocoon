@@ -16,7 +16,9 @@ export default function save( { attributes } ) {
       <div className="sform">
         <RichText.Content value={ content } />
       </div>
-      <div className="sbtn">{ __( '検索', THEME_NAME ) }</div>
+      <div className="sbtn">
+        { attributes.searchLabel || __( '検索', THEME_NAME ) }
+      </div>
     </div>
   );
 }

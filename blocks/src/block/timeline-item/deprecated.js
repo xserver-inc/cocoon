@@ -8,13 +8,15 @@
 import { THEME_NAME } from '../../helpers';
 
 import { __ } from '@wordpress/i18n';
-// wp.editor 経由だと WP7.0 で InnerBlocks/RichText の提供が外れ、
-// deprecated 版 save 評価時にクラッシュするため block-editor から明示 import する。
+// WordPress 7.0の旧形式検証にも必要なブロックエディターからの直接読み込み
 import { InnerBlocks, RichText } from '@wordpress/block-editor';
 
-const { Fragment } = wp.element;
+import metadata from './block.json';
+import save from './save';
+import { withSavedText } from '../timeline/saved-text';
 
-export default [
+const versions = [
+  { attributes: metadata.attributes, supports: metadata.supports, save },
   {
     attributes: {
       label: {
@@ -33,7 +35,7 @@ export default [
     edit( { attributes, setAttributes } ) {
       const { title, label } = attributes;
       return (
-        <Fragment>
+        <>
           <li className="timeline-item cf">
             <div className="timeline-item-label">
               <RichText
@@ -55,7 +57,7 @@ export default [
               </div>
             </div>
           </li>
-        </Fragment>
+        </>
       );
     },
 
@@ -79,3 +81,11 @@ export default [
     },
   },
 ];
+
+// ラベルと見出しはそれぞれ独立して省略可能な保存属性
+export default versions.map( ( version ) =>
+  withSavedText( version, {
+    label: '.timeline-item-label',
+    title: '.timeline-item-title',
+  } )
+);

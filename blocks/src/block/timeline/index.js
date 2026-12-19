@@ -1,13 +1,14 @@
 /**
  * Cocoon Blocks
- * @author: yhira
- * @link: https://wp-cocoon.com/
- * @license: http://www.gnu.org/licenses/gpl-2.0.html GPL v2 or later
+ * @author yhira
+ * @see https://wp-cocoon.com/
+ * @license http://www.gnu.org/licenses/gpl-2.0.html GPL v2 or later
  */
 
 import { THEME_NAME } from '../../helpers';
 import { __ } from '@wordpress/i18n';
 
+import { ITEM_NAME } from './item-count';
 import edit from './edit';
 import save from './save';
 import deprecated from './deprecated';
@@ -17,11 +18,13 @@ const { name } = metadata;
 export { metadata, name };
 
 export const settings = {
+  // WordPress 7.2以降で挿入と同時に作成する初期アイテム
+  template: [ [ ITEM_NAME ] ],
   title: __( 'タイムライン', THEME_NAME ),
   icon: (
     <svg
       id="Capa_1"
-      enable-background="new 0 0 443.294 443.294"
+      enableBackground="new 0 0 443.294 443.294"
       height="512"
       viewBox="0 0 443.294 443.294"
       width="512"

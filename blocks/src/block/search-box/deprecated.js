@@ -5,6 +5,9 @@
  * @license: http://www.gnu.org/licenses/gpl-2.0.html GPL v2 or later
  */
 
+import metadata from './block.json';
+import save from './save';
+import { withSavedContent } from '../../localized-content';
 import { THEME_NAME } from '../../helpers';
 import classnames from 'classnames';
 
@@ -24,9 +27,10 @@ function getClasses() {
   return classes;
 }
 
-export default [
+const versions = [
   {
     attributes: {
+      searchLabel: metadata.attributes.searchLabel,
       content: {
         type: 'string',
         default: DEFAULT_MSG,
@@ -46,7 +50,9 @@ export default [
                 placeholder={ DEFAULT_MSG }
               />
             </div>
-            <div className="sbtn">{ __( '検索', THEME_NAME ) }</div>
+            <div className="sbtn">
+              { attributes.searchLabel || __( '検索', THEME_NAME ) }
+            </div>
           </div>
         </Fragment>
       );
@@ -59,9 +65,13 @@ export default [
           <div className="sform">
             <RichText.Content value={ content } />
           </div>
-          <div className="sbtn">{ __( '検索', THEME_NAME ) }</div>
+          <div className="sbtn">
+            { attributes.searchLabel || __( '検索', THEME_NAME ) }
+          </div>
         </div>
       );
     },
   },
 ];
+
+export default withSavedContent( metadata, save, '.sform', versions );
