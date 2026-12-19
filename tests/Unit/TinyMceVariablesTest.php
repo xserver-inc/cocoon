@@ -21,24 +21,15 @@ class TinyMceVariablesTest extends TestCase
         parent::setUp();
         Monkey\setUp();
 
-        // speech-balloons.php 等の require 時や関連モック経由で DEBUG_MODE を参照する
-        if (!defined('DEBUG_MODE')) {
-            define('DEBUG_MODE', false);
+        // 実際のDBを読み込まない出力テスト用のテーブル名.
+        foreach ( array( 'speech_balloons', 'affiliate_tags', 'function_texts', 'item_rankings' ) as $table ) {
+            $constant = strtoupper( $table ) . '_TABLE_NAME';
+            if ( ! defined( $constant ) ) {
+                define( $constant, 'wp_cocoon_' . $table );
+            }
         }
-
-        // speech-balloons.php が require 時に is_speech_balloons_record_empty() などを呼び出し、
-        // そこで $wpdb->prefix が参照されるためダミーをセット
-        global $wpdb;
-        $wpdb = new \stdClass();
-        $wpdb->prefix = 'wp_';
-
-        // TinyMCEファイルが require 時にトップレベルで呼び出す関数群
         Monkey\Functions\when('get_cocoon_template_directory_uri')
             ->justReturn('http://example.com');
-        Monkey\Functions\when('is_speech_balloons_record_empty')->justReturn(false);
-        Monkey\Functions\when('is_affiliate_tags_record_empty')->justReturn(false);
-        Monkey\Functions\when('is_function_texts_record_empty')->justReturn(false);
-        Monkey\Functions\when('is_item_rankings_record_empty')->justReturn(false);
 
         // テスト対象の関数定義を読み込む
         require_once dirname(__DIR__, 2) . '/lib/tinymce/speech-balloons.php';
@@ -72,8 +63,8 @@ class TinyMceVariablesTest extends TestCase
         $mock_record->title   = 'テスト吹き出し';
         $mock_record->visible = 1;
 
-        Monkey\Functions\when('get_speech_balloons')
-            ->justReturn([$mock_record]);
+        Monkey\Functions\expect( 'cocoon_get_editor_records' )
+            ->once()->with( SPEECH_BALLOONS_TABLE_NAME )->andReturn( array( $mock_record ) );
 
         // generate_speech_balloon_tag() は echo で HTML を直接出力する関数
         Monkey\Functions\when('generate_speech_balloon_tag')
@@ -111,8 +102,8 @@ class TinyMceVariablesTest extends TestCase
         $mock_record->title   = 'テストタグ';
         $mock_record->visible = 1;
 
-        Monkey\Functions\when('get_affiliate_tags')
-            ->justReturn([$mock_record]);
+        Monkey\Functions\expect( 'cocoon_get_editor_records' )
+            ->once()->with( AFFILIATE_TAGS_TABLE_NAME )->andReturn( array( $mock_record ) );
 
         // ダブルクォーテーションを含むショートコード
         Monkey\Functions\when('get_affiliate_tag_shortcode')
@@ -143,8 +134,8 @@ class TinyMceVariablesTest extends TestCase
         $mock_record->title   = 'テストテンプレート';
         $mock_record->visible = 1;
 
-        Monkey\Functions\when('get_function_texts')
-            ->justReturn([$mock_record]);
+        Monkey\Functions\expect( 'cocoon_get_editor_records' )
+            ->once()->with( FUNCTION_TEXTS_TABLE_NAME )->andReturn( array( $mock_record ) );
 
         Monkey\Functions\when('get_function_text_shortcode')
             ->justReturn('[temp id="1"]');
@@ -172,8 +163,8 @@ class TinyMceVariablesTest extends TestCase
         $mock_record->title   = 'テストランキング';
         $mock_record->visible = 1;
 
-        Monkey\Functions\when('get_item_rankings')
-            ->justReturn([$mock_record]);
+        Monkey\Functions\expect( 'cocoon_get_editor_records' )
+            ->once()->with( ITEM_RANKINGS_TABLE_NAME )->andReturn( array( $mock_record ) );
 
         Monkey\Functions\when('get_item_ranking_shortcode')
             ->justReturn('[rank id="1"]');

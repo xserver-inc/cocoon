@@ -153,11 +153,11 @@ function cocoon_blocks_cgb_editor_assets()
 	);
 
 	//ショートコードオブジェクトの取得
-	$balloons = get_speech_balloons(null, 'title');
+	$balloons   = cocoon_get_editor_records( SPEECH_BALLOONS_TABLE_NAME );
 	$colors = ['keyColor' => get_editor_key_color()];
-	$templates = get_function_texts(null, 'title');
-	$affiliates = get_affiliate_tags(null, 'title');
-	$rankings = get_item_rankings(null, 'title');
+	$templates  = cocoon_get_editor_records( FUNCTION_TEXTS_TABLE_NAME );
+	$affiliates = cocoon_get_editor_records( AFFILIATE_TAGS_TABLE_NAME );
+	$rankings   = cocoon_get_editor_records( ITEM_RANKINGS_TABLE_NAME );
 
 	$is_templates_visible =
 		has_valid_shortcode_item($templates) &&

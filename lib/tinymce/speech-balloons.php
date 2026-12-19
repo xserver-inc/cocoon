@@ -7,12 +7,16 @@
  */
 if ( !defined( 'ABSPATH' ) ) exit;
 
-//テーブル内にレコードが存在するとき
-if (!is_speech_balloons_record_empty() && is_admin_post_page()) {
-  add_action('admin_init', 'add_speech_balloons_dropdown');
-  add_action('admin_head', 'generate_speech_balloons_js');
-}
-
+// テーブル更新後の投稿画面に限ったドロップダウンの登録.
+add_action(
+	'admin_init',
+	function () {
+		if ( is_admin_post_page() && cocoon_get_editor_records( SPEECH_BALLOONS_TABLE_NAME ) ) {
+			add_speech_balloons_dropdown();
+			add_action( 'admin_head', 'generate_speech_balloons_js' );
+		}
+	}
+);
 
 if ( !function_exists( 'add_speech_balloons_dropdown' ) ):
 function add_speech_balloons_dropdown(){
@@ -44,7 +48,7 @@ endif;
 //吹き出しの値渡し用のJavaScriptを生成
 if ( !function_exists( 'generate_speech_balloons_js' ) ):
 function generate_speech_balloons_js($value){
-  $records = get_speech_balloons(null, 'title');
+  $records = cocoon_get_editor_records( SPEECH_BALLOONS_TABLE_NAME );
 
   // esc_js()はHTMLの<>を&lt;&gt;に変換してしまい、吹き出しHTMLがテキストとして
   // 出力される不具合を引き起こすため、wp_json_encodeでJSONエンコードして安全に渡す

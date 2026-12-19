@@ -7,11 +7,16 @@
  */
 if ( !defined( 'ABSPATH' ) ) exit;
 
-//テーブル内にレコードが存在するとき
-if (!is_affiliate_tags_record_empty() && is_admin_post_page()) {
-  add_action('admin_init', 'add_affiliate_tags_dropdown');
-  add_action('admin_head', 'generate_affiliate_tags');
-}
+// テーブル更新後の投稿画面に限ったドロップダウンの登録.
+add_action(
+	'admin_init',
+	function () {
+		if ( is_admin_post_page() && cocoon_get_editor_records( AFFILIATE_TAGS_TABLE_NAME ) ) {
+			add_affiliate_tags_dropdown();
+			add_action( 'admin_head', 'generate_affiliate_tags' );
+		}
+	}
+);
 
 if ( !function_exists( 'add_affiliate_tags_dropdown' ) ):
 function add_affiliate_tags_dropdown(){
@@ -42,7 +47,7 @@ endif;
 //値渡し用のJavaScriptを生成
 if ( !function_exists( 'generate_affiliate_tags' ) ):
 function generate_affiliate_tags($value){
-  $records = get_affiliate_tags(null, 'title');
+  $records = cocoon_get_editor_records( AFFILIATE_TAGS_TABLE_NAME );
 
   // esc_js()はHTMLの<>を&lt;&gt;に変換してしまうため、wp_json_encodeで安全にJS変数へ渡す
   $json_flags = JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT;

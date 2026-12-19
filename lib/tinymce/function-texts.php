@@ -7,11 +7,16 @@
  */
 if ( !defined( 'ABSPATH' ) ) exit;
 
-//テーブル内にレコードが存在するとき
-if (!is_function_texts_record_empty() && is_admin_post_page()) {
-  add_action('admin_init', 'add_function_texts_dropdown');
-  add_action('admin_head', 'generate_function_texts_is');
-}
+// テーブル更新後の投稿画面に限ったドロップダウンの登録.
+add_action(
+	'admin_init',
+	function () {
+		if ( is_admin_post_page() && cocoon_get_editor_records( FUNCTION_TEXTS_TABLE_NAME ) ) {
+			add_function_texts_dropdown();
+			add_action( 'admin_head', 'generate_function_texts_is' );
+		}
+	}
+);
 
 if ( !function_exists( 'add_function_texts_dropdown' ) ):
 function add_function_texts_dropdown(){
@@ -43,7 +48,7 @@ endif;
 //吹き出しの値渡し用のJavaScriptを生成
 if ( !function_exists( 'generate_function_texts_is' ) ):
 function generate_function_texts_is($value){
-  $records = get_function_texts(null, 'title');
+  $records = cocoon_get_editor_records( FUNCTION_TEXTS_TABLE_NAME );
 
   // esc_js()はHTMLの<>を&lt;&gt;に変換してしまうため、wp_json_encodeで安全にJS変数へ渡す
   $json_flags = JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT;

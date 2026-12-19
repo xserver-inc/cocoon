@@ -7,23 +7,86 @@
  */
 if ( !defined( 'ABSPATH' ) ) exit;
 
-// wp-admin以下の全てのページが表示されたらDBのアップデートチェックをする
-add_action('admin_head', 'update_db_tables');
-if ( !function_exists( 'update_db_tables' ) ):
-function update_db_tables(){
-  if (is_admin()) {
-    //アクセス数テーブル
-    update_accesses_table();
-    //吹き出しテーブル
-    update_speech_balloons_table();
-    //アフィリエイトタグテーブル
-    update_affiliate_tags_table();
-    //テンプレートテーブル
-    update_function_texts_table();
-    //アイテムランキングテーブル
-    update_item_rankings_table();
-  }
-}
+// 有効化直後と、エディター用データの読み込みより前のバージョン確認.
+add_action( 'after_switch_theme', 'cocoon_update_editor_tables' );
+add_action( 'admin_init', 'update_db_tables', 1 );
+if ( ! function_exists( 'update_db_tables' ) ) :
+	/**
+	 * アクセス統計とエディター用の各表を、必要な場合に限り更新します。
+	 */
+	function update_db_tables() {
+		if ( is_admin() && ! wp_doing_ajax() ) {
+			update_accesses_table();
+			// テーマ切り替えと同じリクエストでの二重更新の防止.
+			if ( ! did_action( 'after_switch_theme' ) ) {
+				cocoon_update_editor_tables();
+			}
+		}
+	}
+endif;
+
+if ( ! function_exists( 'cocoon_update_editor_tables' ) ) :
+	/**
+	 * 既存のバージョン判定に従って、エディターで使う4表を準備します。
+	 */
+	function cocoon_update_editor_tables() {
+		update_speech_balloons_table();
+		update_affiliate_tags_table();
+		update_function_texts_table();
+		update_item_rankings_table();
+	}
+endif;
+
+if ( ! function_exists( 'cocoon_get_editor_records' ) ) :
+	/**
+	 * TinyMCEとブロックエディターで、現在のリクエスト内だけ一覧を共有します。
+	 *
+	 * @param string $table 接頭辞を含むテーブル名。
+	 * @return array タイトル順のレコード。利用できない場合は空配列。
+	 */
+	function cocoon_get_editor_records( $table ) {
+		global $wpdb;
+		static $available = null;
+		static $records   = array();
+		if ( isset( $records[ $table ] ) ) {
+			return $records[ $table ];
+		}
+
+		$sources = array(
+			SPEECH_BALLOONS_TABLE_NAME => array( 'create_speech_balloons_table', 'get_speech_balloons' ),
+			AFFILIATE_TAGS_TABLE_NAME  => array( 'create_affiliate_tags_table', 'get_affiliate_tags' ),
+			FUNCTION_TEXTS_TABLE_NAME  => array( 'create_function_texts_table', 'get_function_texts' ),
+			ITEM_RANKINGS_TABLE_NAME   => array( 'create_item_rankings_table', 'get_item_rankings' ),
+		);
+		if ( ! isset( $sources[ $table ] ) ) {
+			return array();
+		}
+		// バージョン情報だけが残った場合に備え、一覧が必要な画面でのみ4表を一括確認.
+		if ( null === $available ) {
+			$pattern   = $wpdb->esc_like( $wpdb->prefix . THEME_NAME . '_' ) . '%';
+			$available = $wpdb->get_col( $wpdb->prepare( 'SHOW TABLES LIKE %s', $pattern ) );
+			if ( $wpdb->last_error ) {
+				$available = false;
+			}
+		}
+		if ( false === $available ) {
+			return array();
+		}
+		list($create, $get) = $sources[ $table ];
+		if ( ! in_array( $table, $available, true ) ) {
+			$records[ $table ] = array();
+			// 欠けている表だけを既存の初期化処理で復元し、作成失敗時の参照を回避.
+			if ( ! is_admin() || wp_doing_ajax() || ! current_user_can( 'manage_options' ) ) {
+				return array();
+			}
+			$create();
+			if ( ! is_db_table_exist( $table ) ) {
+				return array();
+			}
+		}
+		$records[ $table ] = $get( null, 'title' );
+		return $records[ $table ];
+	}
 endif;
 
 //テーブル作成関数

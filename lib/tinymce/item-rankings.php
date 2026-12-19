@@ -7,12 +7,16 @@
  */
 if ( !defined( 'ABSPATH' ) ) exit;
 
-//テーブル内にレコードが存在するとき
-if (!is_item_rankings_record_empty() && is_admin_post_page()) {
-  add_action('admin_init', 'add_item_rankings_dropdown');
-  add_action('admin_head', 'generate_item_rankings');
-}
-
+// テーブル更新後の投稿画面に限ったドロップダウンの登録.
+add_action(
+	'admin_init',
+	function () {
+		if ( is_admin_post_page() && cocoon_get_editor_records( ITEM_RANKINGS_TABLE_NAME ) ) {
+			add_item_rankings_dropdown();
+			add_action( 'admin_head', 'generate_item_rankings' );
+		}
+	}
+);
 
 if ( !function_exists( 'add_item_rankings_dropdown' ) ):
 function add_item_rankings_dropdown(){
@@ -44,7 +48,7 @@ endif;
 //値渡し用のJavaScriptを生成
 if ( !function_exists( 'generate_item_rankings' ) ):
 function generate_item_rankings($value){
-  $records = get_item_rankings(null, 'title');
+  $records = cocoon_get_editor_records( ITEM_RANKINGS_TABLE_NAME );
   //_v($records);
   if ($records) {
     // esc_js()はHTMLの<>を&lt;&gt;に変換してしまうため、wp_json_encodeで安全にJS変数へ渡す
