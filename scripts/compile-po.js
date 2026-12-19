@@ -56,6 +56,13 @@ for ( const poFile of poFiles ) {
     const parsed = gettextParser.po.parse( poContent );
     // パース結果を .mo バイナリ形式にコンパイルする
     const moBuffer = gettextParser.mo.compile( parsed );
+    // gettext-parser 1.1.0のハッシュ表なしのMOで、WordPressが翻訳索引の末尾とみなす位置の補正
+    if ( moBuffer.readUInt32LE( 20 ) === 0 ) {
+      const count = moBuffer.readUInt32LE( 8 );
+      const translations = moBuffer.readUInt32LE( 16 );
+      // 長さと開始位置の組（各4バイト）を全件分足した文字列領域の先頭
+      moBuffer.writeUInt32LE( translations + count * 8, 24 );
+    }
     // .mo ファイルとして書き出す
     fs.writeFileSync( moPath, moBuffer );
 

@@ -165,6 +165,31 @@ const analyticsEntries = Object.entries( analyticsCatalog.translations ).flatMap
     .map( ( entry ) => ( { context, msgid: entry.msgid } ) )
 );
 
+// WordPressの新旧リーダーが使う索引の境界と各文字列の終端の検査
+const assertMoLayout = ( buffer, locale ) => {
+  assert.strictEqual( buffer.readUInt32LE( 0 ), 0x950412de, locale );
+  assert.strictEqual( buffer.readUInt32LE( 4 ), 0, locale );
+  const count = buffer.readUInt32LE( 8 );
+  const originals = buffer.readUInt32LE( 12 );
+  const translations = buffer.readUInt32LE( 16 );
+  const hashSize = buffer.readUInt32LE( 20 );
+  const hashOffset = buffer.readUInt32LE( 24 );
+  const strings = hashOffset + hashSize * 4;
+  assert.ok( count > 1 && originals >= 28 && strings < buffer.length, locale );
+  // 各項目の長さと開始位置がそれぞれ4バイトのため、1件あたり8バイト
+  assert.strictEqual( translations - originals, count * 8, locale );
+  assert.strictEqual( hashOffset - translations, count * 8, locale );
+
+  for ( const table of [ originals, translations ] ) {
+    for ( let i = 0; i < count; i++ ) {
+      const length = buffer.readUInt32LE( table + i * 8 );
+      const offset = buffer.readUInt32LE( table + i * 8 + 4 );
+      assert.ok( offset >= strings && offset + length < buffer.length, locale );
+      assert.strictEqual( buffer[ offset + length ], 0, locale );
+    }
+  }
+};
+
 for ( const locale of LOCALES ) {
   const dictionary = additions( locale );
   const skinDictionary = skinMetadata( locale );
@@ -374,7 +399,23 @@ for ( const locale of LOCALES ) {
 
   const managedDictionary = { ...dictionary, ...skinDictionary };
   const moPath = path.join( THEME_ROOT, 'languages', `${ locale }.mo` );
-  const mo = gettextParser.mo.parse( fs.readFileSync( moPath ) );
+  const moBuffer = fs.readFileSync( moPath );
+  assertMoLayout( moBuffer, locale );
+  const mo = gettextParser.mo.parse( moBuffer );
+  // コンテキストと複数形を含む全訳文の照合（メタデータは対象外）
+  let expectedCount = 1;
+  for ( const [ context, entries ] of Object.entries( parsed.translations ) ) {
+    for ( const [ id, entry ] of Object.entries( entries ) ) {
+      if ( ! id ) {
+        continue;
+      }
+      const translation = mo.translations[ context ]?.[ id ];
+      assert.deepStrictEqual( translation?.msgstr, entry.msgstr, locale + id );
+      assert.strictEqual( translation.msgid_plural, entry.msgid_plural, locale + id );
+      expectedCount++;
+    }
+  }
+  assert.strictEqual( moBuffer.readUInt32LE( 8 ), expectedCount, locale );
   const moEntries = mo.translations[ '' ];
   const l10nPath = path.join( THEME_ROOT, 'languages', `${ locale }.l10n.php` );
   const l10nMessages = readL10nMessages( l10nPath );

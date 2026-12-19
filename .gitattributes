@@ -39,3 +39,6 @@
 
 # Dockerコンテナ内で実行するシェルスクリプトはWindowsでもLFを維持する
 *.sh text eol=lf
+
+# 複数行の翻訳キーと訳文をMOの改行に揃えるためのLF固定
+/languages/*.l10n.php text eol=lf
