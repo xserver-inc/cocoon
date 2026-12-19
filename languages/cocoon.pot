@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"Project-Id-Version: Cocoon 2.9.7.3\n"
+"Project-Id-Version: Cocoon 2.9.7.4\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/theme/cocoon\n"
 "X-Generator: WP-CLI 3.0.1\n"
 
@@ -86,7 +86,7 @@ msgstr ""
 
 #: comments.php:39
 #: skins/skin-made-in-heaven/lib/hook-cocoon.php:637
-#: tmp/mobile-prev-button.php:20
+#: tmp/mobile-prev-button.php:21
 #: tmp/pager-page-links.php:16
 #: tmp/pagination.php:86
 #: blocks/src/block/amazon-product-link/components/SearchResults.js:143
@@ -96,7 +96,7 @@ msgstr ""
 
 #: comments.php:40
 #: skins/skin-made-in-heaven/lib/hook-cocoon.php:660
-#: tmp/mobile-next-button.php:20
+#: tmp/mobile-next-button.php:21
 #: tmp/pager-page-links.php:17
 #: tmp/pagination.php:87
 #: blocks/src/block/amazon-product-link/components/SearchResults.js:154
@@ -861,7 +861,7 @@ msgstr ""
 #: lib/admin-tinymce-qtag.php:993
 #: lib/page-settings/editor-forms.php:139
 #: lib/page-settings/settings-tabs.php:38
-#: blocks/src/block/button/deprecated.js:29
+#: blocks/src/block/button/deprecated.js:25
 #: blocks/src/block/button/index.js:20
 #: blocks/src/blocks.js:110
 #: blocks/src/old/button-1/block.js:43
@@ -1330,10 +1330,9 @@ msgid "ID"
 msgstr ""
 
 #: lib/admin.php:357
-#: lib/custom-fields/seo-field.php:62
-#: lib/custom-fields/seo-field.php:88
-#: lib/custom-fields/seo-field.php:132
-#: lib/custom-fields/seo-field.php:142
+#: lib/custom-fields/seo-field.php:41
+#: lib/custom-fields/seo-field.php:125
+#: lib/custom-fields/seo-field.php:135
 #: skins/skin-made-in-heaven/lib/hook-wp.php:174
 msgid "文字数"
 msgstr ""
@@ -1658,7 +1657,7 @@ msgstr ""
 #: blocks/src/block/icon-list/edit.js:128
 #: blocks/src/block/radar/edit.js:307
 #: blocks/src/block/tab-box/edit.js:149
-#: blocks/src/block/timeline/edit.js:164
+#: blocks/src/block/timeline/edit.js:317
 #: blocks/src/block/toggle-box/edit.js:122
 #: blocks/src/micro/micro-balloon/edit.js:131
 msgid "背景色"
@@ -1774,7 +1773,7 @@ msgstr ""
 #: blocks/src/block/icon-list/edit.js:133
 #: blocks/src/block/radar/edit.js:313
 #: blocks/src/block/tab-box/edit.js:154
-#: blocks/src/block/timeline/edit.js:169
+#: blocks/src/block/timeline/edit.js:322
 #: blocks/src/block/toggle-box/edit.js:127
 #: blocks/src/micro/micro-balloon/edit.js:136
 #: blocks/src/micro/micro-text/edit.js:99
@@ -1788,7 +1787,7 @@ msgstr ""
 
 #: lib/content-category.php:247
 #: lib/content-tag.php:223
-#: lib/custom-fields/seo-field.php:134
+#: lib/custom-fields/seo-field.php:127
 msgid "SEOタイトル"
 msgstr ""
 
@@ -1799,7 +1798,7 @@ msgstr ""
 
 #: lib/content-category.php:253
 #: lib/content-tag.php:229
-#: lib/custom-fields/seo-field.php:136
+#: lib/custom-fields/seo-field.php:129
 msgid "検索エンジンに表示させたいタイトルを入力してください。記事のタイトルより、こちらに入力したテキストが優先的にタイトルタグ(&lt;title&gt;)に挿入されます。"
 msgstr ""
 
@@ -1821,7 +1820,7 @@ msgstr ""
 
 #: lib/content-category.php:275
 #: lib/content-tag.php:251
-#: lib/custom-fields/seo-field.php:144
+#: lib/custom-fields/seo-field.php:137
 #: lib/page-settings/title-forms.php:158
 #: lib/page-settings/title-forms.php:253
 #: skins/skin-made-in-heaven/lib/hook-wp.php:76
@@ -1839,7 +1838,7 @@ msgstr ""
 
 #: lib/content-category.php:285
 #: lib/content-tag.php:261
-#: lib/custom-fields/seo-field.php:150
+#: lib/custom-fields/seo-field.php:143
 #: lib/page-settings/title-forms.php:75
 #: lib/page-settings/title-forms.php:171
 #: lib/page-settings/title-forms.php:266
@@ -1863,13 +1862,13 @@ msgstr ""
 
 #: lib/content-category.php:301
 #: lib/content-tag.php:277
-#: lib/custom-fields/seo-field.php:155
+#: lib/custom-fields/seo-field.php:148
 msgid "インデックスしない（noindex）"
 msgstr ""
 
 #: lib/content-category.php:302
 #: lib/content-tag.php:278
-#: lib/custom-fields/seo-field.php:156
+#: lib/custom-fields/seo-field.php:149
 msgid "このページが検索エンジンにインデックスされないようにメタタグを設定します。"
 msgstr ""
 
@@ -2257,51 +2256,51 @@ msgstr ""
 msgid "SEO"
 msgstr ""
 
-#: lib/custom-fields/seo-field.php:135
+#: lib/custom-fields/seo-field.php:128
 msgid "タイトルを入力してください。"
 msgstr ""
 
-#: lib/custom-fields/seo-field.php:136
+#: lib/custom-fields/seo-field.php:129
 msgid "一般的に日本語の場合は、32文字以内が最適とされています。（※ページやインデックスの見出し部分には「記事のタイトル」が利用されます）"
 msgstr ""
 
-#: lib/custom-fields/seo-field.php:146
+#: lib/custom-fields/seo-field.php:139
 msgid "記事の説明文を入力してください。"
 msgstr ""
 
-#: lib/custom-fields/seo-field.php:147
+#: lib/custom-fields/seo-field.php:140
 msgid "記事の説明を入力してください。日本語では、およそ120文字前後の入力をおすすめします。スマートフォンではそのうちの約50文字が表示されます。こちらに入力したメタディスクリプションはブログカードのスニペット（抜粋文部分）にも利用されます。こちらに入力しない場合は、「抜粋」に入力したものがメタディスクリプションとして挿入されます。"
 msgstr ""
 
-#: lib/custom-fields/seo-field.php:151
+#: lib/custom-fields/seo-field.php:144
 msgid "記事の関連キーワードを半角カンマ区切りで入力してください。"
 msgstr ""
 
-#: lib/custom-fields/seo-field.php:152
+#: lib/custom-fields/seo-field.php:145
 msgid "記事に関連するキーワードを,（カンマ）区切りで入力してください。入力しない場合は、カテゴリー名などから自動で設定されます。"
 msgstr ""
 
-#: lib/custom-fields/seo-field.php:159
+#: lib/custom-fields/seo-field.php:152
 msgid "リンクをフォローしない（nofollow）"
 msgstr ""
 
-#: lib/custom-fields/seo-field.php:160
+#: lib/custom-fields/seo-field.php:153
 msgid "検索エンジンがこのページ上のリンクをフォローしないようにメタタグを設定します。"
 msgstr ""
 
-#: lib/custom-fields/seo-field.php:163
+#: lib/custom-fields/seo-field.php:156
 msgid "canonical"
 msgstr ""
 
-#: lib/custom-fields/seo-field.php:164
+#: lib/custom-fields/seo-field.php:157
 msgid "canonical URLの入力"
 msgstr ""
 
-#: lib/custom-fields/seo-field.php:165
+#: lib/custom-fields/seo-field.php:158
 msgid "ページ内容が類似もしくは重複しているURLが複数存在する場合に、検索エンジンからのページ評価が分散されないよう、正規のURLがどれなのかを検索エンジンに示すために用いる記述です。コンテンツが重複している場合は、正規ページのURLを入力してください。"
 msgstr ""
 
-#: lib/custom-fields/seo-field.php:166
+#: lib/custom-fields/seo-field.php:159
 #: lib/html-forms.php:555
 #: lib/html-forms.php:621
 #: lib/page-settings/skin-forms.php:67
@@ -2870,7 +2869,7 @@ msgid "人気記事は見つかりませんでした。"
 msgstr ""
 
 #: lib/html-forms.php:1351
-#: lib/html-forms.php:1897
+#: lib/html-forms.php:1918
 msgid "記事は見つかりませんでした。"
 msgstr ""
 
@@ -2888,27 +2887,27 @@ msgstr ""
 msgid "管理者用エラーメッセージ"
 msgstr ""
 
-#: lib/html-forms.php:1753
+#: lib/html-forms.php:1761
 msgid "おすすめ"
 msgstr ""
 
-#: lib/html-forms.php:1756
+#: lib/html-forms.php:1764
 msgid "新着"
 msgstr ""
 
-#: lib/html-forms.php:1759
+#: lib/html-forms.php:1767
 msgid "注目"
 msgstr ""
 
-#: lib/html-forms.php:1762
+#: lib/html-forms.php:1770
 msgid "必見"
 msgstr ""
 
-#: lib/html-forms.php:1765
+#: lib/html-forms.php:1773
 msgid "お得"
 msgstr ""
 
-#: lib/html-forms.php:1808
+#: lib/html-forms.php:1829
 #: lib/shortcodes.php:1074
 #: lib/widgets/info-list.php:19
 #: lib/widgets/info-list.php:96
@@ -2978,7 +2977,7 @@ msgstr ""
 
 #: lib/original-menu.php:15
 #: lib/page-speech-balloon/_top-page.php:37
-#: lib/tinymce/speech-balloons.php:54
+#: lib/tinymce/speech-balloons.php:58
 #: blocks/src/block/balloon/index.js:21
 #: blocks/src/old/balloon-1/block.js:63
 #: blocks/src/old/balloon-2/block.js:178
@@ -2988,7 +2987,7 @@ msgstr ""
 
 #: lib/original-menu.php:16
 #: lib/page-func-text/_top-page.php:37
-#: lib/tinymce/function-texts.php:52
+#: lib/tinymce/function-texts.php:57
 #: blocks/src/block/template/edit.js:111
 #: blocks/src/block/template/index.js:21
 #: blocks/src/toolbutton/dropdown-templates.js:57
@@ -2999,7 +2998,7 @@ msgstr ""
 
 #: lib/original-menu.php:17
 #: lib/page-affiliate-tag/_top-page.php:37
-#: lib/tinymce/affiliate-tags.php:51
+#: lib/tinymce/affiliate-tags.php:56
 #: blocks/src/shortcode/affi/block.js:18
 #: blocks/src/shortcode/affi/block.js:21
 #: blocks/src/toolbutton/dropdown-affiliates.js:70
@@ -3011,7 +3010,7 @@ msgstr ""
 #: lib/original-menu.php:18
 #: lib/page-access/analytics/render-func.php:230
 #: lib/page-item-ranking/_top-page.php:37
-#: lib/tinymce/item-rankings.php:54
+#: lib/tinymce/item-rankings.php:58
 #: lib/utils.php:1102
 #: lib/widgets/item-ranking.php:19
 #: lib/widgets/item-ranking.php:72
@@ -3490,8 +3489,8 @@ msgstr ""
 #: blocks/src/block/radar/edit.js:378
 #: blocks/src/block/timeline-item/deprecated.js:26
 #: blocks/src/block/timeline-item/deprecated.js:50
-#: blocks/src/block/timeline-item/edit.js:28
-#: blocks/src/block/timeline/edit.js:188
+#: blocks/src/block/timeline-item/edit.js:27
+#: blocks/src/block/timeline/edit.js:341
 #: blocks/src/blocks.js:120
 msgid "タイトル"
 msgstr ""
@@ -4932,6 +4931,7 @@ msgstr ""
 #: lib/page-func-text/form-delete.php:29
 #: lib/page-item-ranking/form-delete.php:30
 #: lib/page-speech-balloon/form-delete.php:28
+#: blocks/src/block/timeline/edit.js:118
 msgid "以下の内容を削除しますか？"
 msgstr ""
 
@@ -8560,7 +8560,7 @@ msgstr ""
 #: blocks/src/block/faq/edit.js:175
 #: blocks/src/block/icon-list/edit.js:123
 #: blocks/src/block/tab-box/edit.js:144
-#: blocks/src/block/timeline/edit.js:174
+#: blocks/src/block/timeline/edit.js:327
 #: blocks/src/block/toggle-box/edit.js:117
 #: blocks/src/micro/micro-balloon/edit.js:141
 msgid "ボーダー色"
@@ -11153,11 +11153,11 @@ msgstr ""
 #: lib/page-settings/single-forms.php:133
 #: lib/shortcodes.php:1241
 #: lib/widgets/cta-box.php:117
-#: blocks/src/block-universal/caption-box/deprecated.js:25
+#: blocks/src/block-universal/caption-box/deprecated.js:23
 #: blocks/src/block-universal/caption-box/edit.js:20
-#: blocks/src/block-universal/label-box/deprecated.js:25
+#: blocks/src/block-universal/label-box/deprecated.js:23
 #: blocks/src/block-universal/label-box/edit.js:20
-#: blocks/src/block-universal/tab-caption-box/deprecated.js:25
+#: blocks/src/block-universal/tab-caption-box/deprecated.js:23
 #: blocks/src/block-universal/tab-caption-box/edit.js:20
 #: blocks/src/block/cta/edit.js:85
 #: blocks/src/blocks.js:126
@@ -14260,7 +14260,7 @@ msgid "このCocoonへの更新にはWordPress %1$s以上・PHP %2$s以上が必
 msgstr ""
 
 #: lib/tinymce/html-tags.php:49
-#: lib/tinymce/speech-balloons.php:55
+#: lib/tinymce/speech-balloons.php:59
 msgid "内容を入力してください。"
 msgstr ""
 
@@ -14285,8 +14285,8 @@ msgstr ""
 
 #: lib/tinymce/html-tags.php:54
 #: lib/tinymce/shortcodes.php:106
-#: blocks/src/block/search-box/deprecated.js:16
-#: blocks/src/block/search-box/edit.js:7
+#: blocks/src/block/search-box/deprecated.js:18
+#: blocks/src/block/search-box/edit.js:6
 #: blocks/src/blocks.js:113
 #: blocks/src/toolbutton/dropdown-shortcodes.js:150
 #: blocks/src/toolbutton/dropdown-shortcodes.js:160
@@ -14332,8 +14332,8 @@ msgstr ""
 #: tmp/mobile-search-button.php:22
 #: blocks/src/block/amazon-product-link/components/SearchModal.js:127
 #: blocks/src/block/rakuten-product-link/components/SearchModal.js:137
-#: blocks/src/block/search-box/deprecated.js:49
-#: blocks/src/block/search-box/deprecated.js:62
+#: blocks/src/block/search-box/deprecated.js:53
+#: blocks/src/block/search-box/deprecated.js:68
 #: blocks/src/block/search-box/edit.js:26
 #: blocks/src/block/search-box/save.js:19
 msgid "検索"
@@ -14456,12 +14456,12 @@ msgid "楽天商品リンク（全ボタン非表示）"
 msgstr ""
 
 #: lib/tinymce/shortcodes.php:171
-#: blocks/src/block/timeline/index.js:20
+#: blocks/src/block/timeline/index.js:22
 msgid "タイムライン"
 msgstr ""
 
 #: lib/tinymce/shortcodes.php:181
-#: blocks/src/block/timeline-item/index.js:22
+#: blocks/src/block/timeline-item/index.js:21
 msgid "タイムラインアイテム"
 msgstr ""
 
@@ -14557,82 +14557,82 @@ msgstr ""
 msgid "スキン制御"
 msgstr ""
 
-#: lib/utils.php:2662
+#: lib/utils.php:2689
 msgid "Cocoon："
 msgstr ""
 
-#: lib/utils.php:2663
+#: lib/utils.php:2690
 msgid "「ホームページの表示」が「固定ページ」になっていますが、表示するページが選択されていません。このままでは設定が正常に反映されない場合があります。"
 msgstr ""
 
-#: lib/utils.php:2665
+#: lib/utils.php:2692
 msgid "表示設定を開く"
 msgstr ""
 
-#: lib/utils.php:2789
+#: lib/utils.php:2816
 #, php-format
 msgid "%s min"
 msgid_plural "%s mins"
 msgstr[0] ""
 msgstr[1] ""
 
-#: lib/utils.php:2797
+#: lib/utils.php:2824
 #, php-format
 msgid "%s hour"
 msgid_plural "%s hours"
 msgstr[0] ""
 msgstr[1] ""
 
-#: lib/utils.php:2805
+#: lib/utils.php:2832
 #, php-format
 msgid "%s day"
 msgid_plural "%s days"
 msgstr[0] ""
 msgstr[1] ""
 
-#: lib/utils.php:2813
+#: lib/utils.php:2840
 #, php-format
 msgid "%s週間"
 msgid_plural "%s週間"
 msgstr[0] ""
 msgstr[1] ""
 
-#: lib/utils.php:2821
-#: lib/utils.php:2836
+#: lib/utils.php:2848
+#: lib/utils.php:2863
 #, php-format
 msgid "%sヶ月"
 msgid_plural "%sヶ月"
 msgstr[0] ""
 msgstr[1] ""
 
-#: lib/utils.php:2832
-#: lib/utils.php:2835
+#: lib/utils.php:2859
+#: lib/utils.php:2862
 #, php-format
 msgid "%s年"
 msgid_plural "%s年"
 msgstr[0] ""
 msgstr[1] ""
 
-#: lib/utils.php:2837
+#: lib/utils.php:2864
 #, php-format
 msgid "%1$s%2$s"
 msgstr ""
 
-#: lib/utils.php:4471
+#: lib/utils.php:4498
 msgid "<div class=\"blank-box bb-red\">誹謗中傷は予告なく削除します</div>"
 msgstr ""
 
-#: lib/utils.php:4472
+#: lib/utils.php:4499
 #: skins/skin-demo-php/functions.php:45
 msgid "スキンから入力したタイトル"
 msgstr ""
 
-#: lib/utils.php:4473
+#: lib/utils.php:4500
 #: skins/skin-demo-php/functions.php:46
 msgid "スキンから入力したアピールエリアメッセージです。"
 msgstr ""
 
-#: lib/utils.php:4474
+#: lib/utils.php:4501
 #: skins/skin-demo-php/functions.php:47
 msgid "スキンボタンキャプション"
 msgstr ""
@@ -14910,7 +14910,7 @@ msgstr ""
 #: blocks/src/block/tab-box/edit.js:65
 #: blocks/src/block/timeline-item/deprecated.js:22
 #: blocks/src/block/timeline-item/deprecated.js:42
-#: blocks/src/block/timeline-item/edit.js:20
+#: blocks/src/block/timeline-item/edit.js:19
 #: blocks/src/blocks.js:119
 #: blocks/src/old/blogcard-class/block.js:61
 msgid "ラベル"
@@ -18381,7 +18381,7 @@ msgstr ""
 #: blocks/src/block/sticky-box/edit.js:25
 #: blocks/src/block/tab-box/edit.js:63
 #: blocks/src/block/test-box/deprecated.js:78
-#: blocks/src/block/timeline/edit.js:142
+#: blocks/src/block/timeline/edit.js:257
 #: blocks/src/layout/column-2/block.js:103
 #: blocks/src/micro/micro-balloon/edit.js:77
 #: blocks/src/micro/micro-text/edit.js:51
@@ -18413,7 +18413,7 @@ msgstr ""
 #: blocks/src/block/icon-list/edit.js:114
 #: blocks/src/block/radar/edit.js:296
 #: blocks/src/block/tab-box/edit.js:140
-#: blocks/src/block/timeline/edit.js:155
+#: blocks/src/block/timeline/edit.js:308
 #: blocks/src/block/toggle-box/edit.js:113
 #: blocks/src/micro/micro-balloon/edit.js:128
 #: blocks/src/micro/micro-text/edit.js:95
@@ -19452,24 +19452,26 @@ msgstr ""
 msgid "登録されているテンプレートを表示します。"
 msgstr ""
 
-#: blocks/src/block/timeline-item/index.js:24
+#: blocks/src/block/timeline-item/index.js:23
 #: blocks/src/layout/column-children/block.js:25
 msgid "カラム左側に表示される内容内容を入力。"
 msgstr ""
 
-#: blocks/src/block/timeline/edit.js:144
+#: blocks/src/block/timeline/edit.js:120
+#: blocks/src/block/timeline/edit.js:274
+#: blocks/src/block/timeline/edit.js:295
 msgid "アイテム数"
 msgstr ""
 
-#: blocks/src/block/timeline/edit.js:159
+#: blocks/src/block/timeline/edit.js:312
 msgid "ポイント色"
 msgstr ""
 
-#: blocks/src/block/timeline/index.js:34
+#: blocks/src/block/timeline/index.js:36
 msgid "時系列を表現するためのブロックです。"
 msgstr ""
 
-#: blocks/src/block/toggle-box/deprecated.js:19
+#: blocks/src/block/toggle-box/deprecated.js:22
 #: blocks/src/old/toggle-box/block.js:20
 msgid "トグルボックス見出し"
 msgstr ""
@@ -19491,14 +19493,14 @@ msgid "アコーディオン見出し"
 msgstr ""
 
 #: blocks/src/blocks.js:135
-#: blocks/src/micro/micro-balloon/deprecated.js:18
+#: blocks/src/micro/micro-balloon/deprecated.js:21
 #: blocks/src/old/micro-balloon-1/block.js:20
 #: blocks/src/old/micro-balloon/block.js:20
 msgid "マイクロコピーバルーン"
 msgstr ""
 
 #: blocks/src/blocks.js:138
-#: blocks/src/micro/micro-text/deprecated.js:17
+#: blocks/src/micro/micro-text/deprecated.js:19
 msgid "マイクロコピーテキスト"
 msgstr ""
 
