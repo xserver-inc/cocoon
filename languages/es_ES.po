@@ -19162,10 +19162,13 @@ msgid "15分"
 msgstr "15 minutos"
 
 #: lib/page-access/analytics/settings-forms.php:46
-msgid "ダッシュボードには、設定した時間が経過するまで前回の集計結果が表示されます。新しいアクセスをすぐに反映するには「ダッシュボードのキャッシュをクリア」を押してください。"
+msgid ""
+"ダッシュボードには、設定した時間が経過するまで前回の集計結果が表示されます。新しいアクセスをすぐに反映するには「ダッシュボードのキャッシュをクリア」を押"
+"してください。"
 msgstr ""
-"El panel muestra las estadísticas guardadas en caché durante el tiempo seleccionado. "
-"Para ver las nuevas visitas de inmediato, haz clic en «Vaciar caché del panel»."
+"El panel muestra las estadísticas guardadas en caché durante el tiempo "
+"seleccionado. Para ver las nuevas visitas de inmediato, haz clic en «Vaciar "
+"caché del panel»."
 
 #: lib/page-access/analytics/settings-forms.php:51
 msgid "既定の集計期間"
