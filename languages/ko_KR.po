@@ -4566,9 +4566,9 @@ msgstr "액세스 집계 방법"
 msgid "※テーマのアクセス集計が有効になっていません。"
 msgstr "※테마 액세스 집계를 사용할 수 없습니다."
 
-#: lib/page-settings/admin-forms.php:338
-msgid "※Jetpackの統計機能が有効になっていません。"
-msgstr "※Jetpack의 통계 기능을 사용할 수 없습니다."
+#: lib/page-settings/admin-forms.php:339
+msgid "※Jetpackの統計機能を利用できません。"
+msgstr "Jetpack 통계 기능을 사용할 수 없습니다."
 
 #: lib/page-settings/admin-forms.php:341
 msgid "テーマ独自"
@@ -4578,9 +4578,13 @@ msgstr "오리지널 테마"
 msgid "Jetpack"
 msgstr "Jetpack"
 
-#: lib/page-settings/admin-forms.php:345
-msgid "管理者パネルで表示するPVの取得方法を選択します。"
-msgstr "관리 패널에 표시되는 PV를 가져오는 방법을 선택합니다."
+#: lib/page-settings/admin-forms.php:349
+msgid "投稿一覧・固定ページ一覧、管理者パネル、インデックスのエントリーカードに表示するPVの取得元を選択します。アクセス集計ダッシュボードでは常にテーマ独自のデータを使用します。"
+msgstr "글 목록, 페이지 목록, 관리자 패널 및 인덱스의 글 카드에 표시할 조회수의 출처를 선택합니다. 액세스 집계 대시보드는 항상 테마 자체 데이터를 사용합니다."
+
+#: lib/page-settings/admin-funcs.php:167
+msgid "JetpackからPVを取得できません。「アクセス集計方法」を「テーマ独自」に変更するか、Jetpackの統計機能を有効にしてください。"
+msgstr "Jetpack에서 조회수를 가져올 수 없습니다. “액세스 집계 방법”을 “오리지널 테마”로 변경하거나 Jetpack 통계 기능을 활성화하세요."
 
 #: lib/page-settings/ads-forms.php:11
 msgid "広告設定"

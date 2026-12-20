@@ -11,10 +11,18 @@ require_once __DIR__ . '/request-exclusion.php';
 require_once __DIR__ . '/record-func.php';
 require_once __DIR__ . '/schema-lock-func.php';
 
+// サイト切り替え後も現在のWordPressサイトを参照するための集計テーブル名
+if ( !function_exists( 'cocoon_get_accesses_table_name' ) ):
+function cocoon_get_accesses_table_name(){
+  global $wpdb;
+  return $wpdb->prefix . THEME_NAME . '_accesses';
+}
+endif;
+
 //関数テキストテーブルのバージョン
 global $wpdb;
 define('ACCESSES_TABLE_VERSION', DEBUG_MODE ? rand(0, 99) : '0.0.6');
-define('ACCESSES_TABLE_NAME',  $wpdb->prefix . THEME_NAME . '_accesses');
+define('ACCESSES_TABLE_NAME', cocoon_get_accesses_table_name());
 
 define('INDEX_ACCESSES_PID_PTYPE_DATE', 'index_pid_ptype_date');
 define('INDEX_ACCESSES_RECORD_KEY', 'index_record_key');
@@ -270,19 +278,43 @@ function uninstall_accesses_table() {
 }
 endif;
 
+// 整数と十進数字の文字列だけを対象にした、0以上の整数への変換
+if ( !function_exists( 'cocoon_parse_pv_integer' ) ):
+function cocoon_parse_pv_integer($value){
+  if (is_int($value)) {
+    return $value >= 0 ? $value : false;
+  }
+  if (!is_string($value)) return false;
+  $digits = trim($value, " \t\r\n");
+  if (!preg_match('/^[0-9]+$/D', $digits)) return false;
+  // 先頭の0を除き、PHPの整数上限を超える文字列を変換前に除外するための検証
+  $digits = ltrim($digits, '0');
+  return $digits === '' ? 0 : filter_var($digits, FILTER_VALIDATE_INT);
+}
+endif;
+
+// 同じ記事IDでもサイト・投稿タイプ・集計期間ごとに区別するためのキー
+if ( !function_exists( 'cocoon_get_pv_cache_key' ) ):
+function cocoon_get_pv_cache_key($post_id, $post_type, $days){
+  return cocoon_get_accesses_table_name().'|'.$post_id.'|'.$post_type.'|'.$days;
+}
+endif;
+
+// 一覧に必要な全期間の先読みの完了判定（取得失敗を表すfalseも保存済み）
+if ( !function_exists( 'cocoon_has_cached_pv_counts' ) ):
+function cocoon_has_cached_pv_counts($post_id, $post_type, $days_list = array(1, 7, 30, 'all')){
+  foreach ($days_list as $days) {
+    $key = cocoon_get_pv_cache_key($post_id, $post_type, $days);
+    if (!isset($GLOBALS['cocoon_access_count_cache'][$key])) return false;
+  }
+  return true;
+}
+endif;
+
 //今日のアクセス数を取得
 if ( !function_exists( 'get_todays_access_count' ) ):
 function get_todays_access_count($post_id = null){
-  $res = 0;
-  global $post;
-  if (isset($post->ID)) {
-    if (!$post_id) {
-      $post_id = $post->ID;
-    }
-
-    $res = get_several_access_count($post_id, 1);
-  }
-  return $res;
+  return get_several_access_count($post_id, 1);
 }
 endif;
 
@@ -293,7 +325,7 @@ function prime_several_access_count_cache($post_ids, $post_type, $days_list = ar
   if (!is_access_count_enable()) {
     return;
   }
-  $post_ids = array_values(array_unique(array_filter(array_map('intval', (array) $post_ids))));
+  $post_ids = array_values(array_unique(array_filter(array_map('cocoon_parse_pv_integer', (array) $post_ids))));
   if (empty($post_ids) || !$post_type) {
     return;
   }
@@ -308,10 +340,10 @@ function prime_several_access_count_cache($post_ids, $post_type, $days_list = ar
     return;
   }
 
-  //既に先読み済みの記事を除外
+  // 未取得の期間が残っている記事の抽出
   $targets = array();
   foreach ($post_ids as $pid) {
-    if (!isset($cache[$pid.'|'.$post_type.'|'.$days_list[0]])) {
+    if (!cocoon_has_cached_pv_counts($pid, $post_type, $days_list)) {
       $targets[] = $pid;
     }
   }
@@ -338,23 +370,27 @@ function prime_several_access_count_cache($post_ids, $post_type, $days_list = ar
     }
   }
 
-  $table_name = ACCESSES_TABLE_NAME;
-  $ids = implode(',', $targets); //intval済みの整数のみのため直接埋め込み
+  $table_name = cocoon_get_accesses_table_name();
+  // 正の整数に絞り込んだ記事IDの一覧
+  $ids = implode(',', $targets);
   $args[] = $post_type;
+  // DB接続ごとの行数制限による取得漏れを防ぐための最大記事数
+  $args[] = count($targets);
   $sql = "SELECT post_id, ".implode(', ', $selects)."
           FROM `{$table_name}`
           WHERE post_id IN ({$ids}) AND post_type = %s
-          GROUP BY post_id";
+          GROUP BY post_id LIMIT %d";
   $rows = $wpdb->get_results($wpdb->prepare($sql, $args), ARRAY_A);
 
-  $found = array();
-  foreach ((array) $rows as $row) {
-    $found[(int) $row['post_id']] = $row;
-  }
-  //アクセス記録が無い記事も0で埋め、キャッシュミスによる再クエリを防ぐ
+  // 検索失敗とアクセス記録のない記事を区別するための初期値
+  $success = is_array($rows) && empty($wpdb->last_error);
+  $found = $success ? array_column($rows, null, 'post_id') : array();
+  // 取得失敗時も記事ごとの再問い合わせを防ぐための保存
   foreach ($targets as $pid) {
     foreach ($aliases as $alias => $days) {
-      $cache[$pid.'|'.$post_type.'|'.$days] = isset($found[$pid]) ? (int) $found[$pid][$alias] : 0;
+      $cache[cocoon_get_pv_cache_key($pid, $post_type, $days)] = isset($found[$pid])
+        ? cocoon_parse_pv_integer($found[$pid][$alias] ?? null)
+        : ($success ? 0 : false);
     }
   }
 }
@@ -363,48 +399,35 @@ endif;
 //アクセス取得関数（$daysに取得する日数を入力、もしくはallで全取得）
 if ( !function_exists( 'get_several_access_count' ) ):
 function get_several_access_count($post_id = null, $days = 'all'){
-  $res = 0;
-  global $post;
-  global $wpdb;
-  if (is_access_count_enable() && isset($post->ID)) {;
-    if (!$post_id) {
-      $post_id = $post->ID;
-    }
+  global $post, $wpdb;
+  $post_id = cocoon_parse_pv_integer($post_id ?? $post->ID ?? null);
+  if (!$post_id || !is_access_count_enable()) return false;
 
-    $date = get_current_db_date();
-
-    $date_before = get_current_db_date_before($days);
-    $table_name = ACCESSES_TABLE_NAME;
-    $post_type = get_accesses_post_type();
-
-    //一覧表示用に先読み済みの値があれば再クエリしない
-    $cache_key = $post_id.'|'.$post_type.'|'.$days;
-    if (isset($GLOBALS['cocoon_access_count_cache'][$cache_key])) {
-      return $GLOBALS['cocoon_access_count_cache'][$cache_key];
-    }
-
-    $add_where = '';
-    switch ($days) {
-      case 'all':
-        $args = array($post_id, $post_type);
-        break;
-      case 1:
-        $add_where = " AND date = %s";
-        $args = array($post_id, $post_type, $date);
-        break;
-      default:
-        $add_where = " AND date BETWEEN %s AND %s";
-        $args = array($post_id, $post_type, $date_before, $date);
-        break;
-    }
-    //_v($days);
-
-    $query = $wpdb->prepare("SELECT SUM(count) FROM `{$table_name}` WHERE post_id = %d AND post_type = %s".$add_where, $args);
-
-    $res = $wpdb->get_var( $query );
-    //_v($query );
+  // 別のループで表示中の記事に左右されない、対象IDからの投稿タイプの取得
+  $post_type = get_post_type($post_id);
+  if (!$post_type) return false;
+  $key = cocoon_get_pv_cache_key($post_id, $post_type, $days);
+  if (isset($GLOBALS['cocoon_access_count_cache'][$key])) {
+    return $GLOBALS['cocoon_access_count_cache'][$key];
   }
-  return $res;
+
+  $table_name = cocoon_get_accesses_table_name();
+  $args = array($post_id, $post_type);
+  $add_where = '';
+  if ($days !== 'all') {
+    if ((int) $days === 1) {
+      $add_where = " AND date = %s";
+    } else {
+      $add_where = " AND date BETWEEN %s AND %s";
+      $args[] = get_current_db_date_before($days);
+    }
+    $args[] = get_current_db_date();
+  }
+
+  // 記録がない場合は0、問い合わせに失敗した場合はfalseの返却
+  $query = $wpdb->prepare("SELECT COALESCE(SUM(count),0) FROM `{$table_name}` WHERE post_id = %d AND post_type = %s".$add_where." LIMIT 1", $args);
+  $count = $wpdb->get_var($query);
+  return empty($wpdb->last_error) ? cocoon_parse_pv_integer($count) : false;
 }
 endif;
 
@@ -583,31 +606,39 @@ function get_access_ranking_records($days = 'all', $limit = 5, $type = ET_DEFAUL
 endif;
 
 
-//Jetpackがインストールされているかどうか
+// Jetpackの統計モジュールの有効状態
 if ( !function_exists( 'is_jetpack_stats_module_active' ) ):
 function is_jetpack_stats_module_active(){
-  return class_exists( 'jetpack' ) &&
+  return is_callable(array('Jetpack', 'is_module_active')) &&
     Jetpack::is_module_active( 'stats' );
+}
+endif;
+
+// 統計モジュールとPV取得用関数の両方の確認
+if ( !function_exists( 'cocoon_can_get_jetpack_pv' ) ):
+function cocoon_can_get_jetpack_pv(){
+  return is_jetpack_stats_module_active() && function_exists('stats_get_csv');
 }
 endif;
 
 //Jetpackアクセス数取得関数
 if ( !function_exists( 'get_several_jetpack_access_count' ) ):
 function get_several_jetpack_access_count($post_id = null, $days = -1){
-  $views = 0;
   global $post;
-  if (is_jetpack_stats_module_active() && isset($post->ID)) {
-    if (!$post_id) {
-      $post_id = $post->ID;
-    }
-    if (function_exists('stats_get_csv')) {
-      $jetpack_views = stats_get_csv('postviews', array('days' => $days, 'limit' => 1, 'post_id' => $post_id ));
-      if (isset($jetpack_views[0]['views'])) {
-        $views = $jetpack_views[0]['views'];
-      }
-    }
+  $post_id = cocoon_parse_pv_integer($post_id ?? $post->ID ?? null);
+  if (!$post_id || !cocoon_can_get_jetpack_pv()) {
+    return false;
   }
-  return $views;
+  $rows = stats_get_csv('postviews', array('days' => $days, 'limit' => 1, 'post_id' => $post_id));
+  // 通信エラーや空の応答と、正常に取得できた0件との区別
+  if (!is_array($rows) || !is_array($rows[0] ?? null)) {
+    return false;
+  }
+  // 記事IDを含む応答での、別の記事の閲覧数の混入防止
+  if (array_key_exists('post_id', $rows[0]) && cocoon_parse_pv_integer($rows[0]['post_id']) !== $post_id) {
+    return false;
+  }
+  return cocoon_parse_pv_integer($rows[0]['views'] ?? null);
 }
 endif;
 
@@ -639,6 +670,14 @@ function get_all_jetpack_access_count($post_id = null){
 }
 endif;
 
+// 投稿一覧・固定ページ一覧・管理者パネル・エントリーカードに共通のPV表記
+if ( !function_exists( 'cocoon_format_pv' ) ):
+function cocoon_format_pv($views){
+  $count = cocoon_parse_pv_integer($views);
+  return $count === false ? '―' : (string) $count;
+}
+endif;
+
 //今日のアクセス数取得
 if ( !function_exists( 'get_todays_pv' ) ):
 function get_todays_pv($post_id = null){
@@ -648,7 +687,7 @@ function get_todays_pv($post_id = null){
       $res = get_todays_jetpack_access_count($post_id);
       break;
     default:
-      $res = intval(get_todays_access_count($post_id));
+      $res = get_todays_access_count($post_id);
       break;
   }
   return $res;
@@ -664,7 +703,7 @@ function get_last_7days_pv($post_id = null){
       $res = get_last_7days_jetpack_access_count($post_id);
       break;
     default:
-      $res = intval(get_last_7days_access_count($post_id));
+      $res = get_last_7days_access_count($post_id);
       break;
   }
   return $res;
@@ -680,7 +719,7 @@ function get_last_30days_pv($post_id = null){
       $res = get_last_30days_jetpack_access_count($post_id);
       break;
     default:
-      $res = intval(get_last_30days_access_count($post_id));
+      $res = get_last_30days_access_count($post_id);
       break;
   }
   return $res;
@@ -696,7 +735,7 @@ function get_all_pv($post_id = null){
       $res = get_all_jetpack_access_count($post_id);
       break;
     default:
-      $res = intval(get_all_access_count($post_id));
+      $res = get_all_access_count($post_id);
       break;
   }
   return $res;

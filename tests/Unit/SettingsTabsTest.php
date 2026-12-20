@@ -279,6 +279,28 @@ final class SettingsTabsTest extends TestCase
         $this->assertNull(cocoon_get_selected_settings_tab([]));
     }
 
+    /** 登録済みタブへのリンクと、保存時の選択タブの優先順位の確認 */
+    public function test_案内リンクのタブ指定より保存時の選択を優先する(): void
+    {
+        $tabs = ['all' => [], 'admin' => [], 'skin' => []];
+        $previousGet = $_GET;
+        $previousPost = $_POST;
+        try {
+            $_POST = [];
+            foreach (['missing', ['admin']] as $invalid) {
+                $_GET['cocoon-tab'] = $invalid;
+                $this->assertSame('all', cocoon_get_selected_settings_tab($tabs));
+            }
+            $_GET['cocoon-tab'] = 'admin';
+            $this->assertSame('admin', cocoon_get_selected_settings_tab($tabs));
+            $_POST['tab-input'] = 'tab-skin-input';
+            $this->assertSame('skin', cocoon_get_selected_settings_tab($tabs));
+        } finally {
+            $_GET = $previousGet;
+            $_POST = $previousPost;
+        }
+    }
+
     public function test_管理者権限と正しい設定nonceを確認する(): void
     {
         // 基底クラスで作成済みの権限スタブを置き換えて、確認する権限も検証する。

@@ -59,8 +59,11 @@ update_theme_option(OP_ADMIN_PANEL_DISPLAY_TYPE);
 //管理者パネルのPVを表示
 update_theme_option(OP_ADMIN_PANEL_PV_AREA_VISIBLE);
 
-//管理者パネルのPV取得方法
-update_theme_option(OP_ADMIN_PANEL_PV_TYPE);
+// 無効な選択肢は送信されないため、利用可能な取得元が明示された場合だけの更新
+$pv_type = $_POST[OP_ADMIN_PANEL_PV_TYPE] ?? null;
+if ($pv_type === THEME_NAME || ($pv_type === 'jetpack' && cocoon_can_get_jetpack_pv())) {
+  update_theme_option(OP_ADMIN_PANEL_PV_TYPE);
+}
 
 //管理者パネル編集エリアの表示
 update_theme_option(OP_ADMIN_PANEL_EDIT_AREA_VISIBLE);

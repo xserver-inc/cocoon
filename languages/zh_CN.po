@@ -4546,9 +4546,9 @@ msgstr "访问统计方法"
 msgid "※テーマのアクセス集計が有効になっていません。"
 msgstr "※主题的访问统计未启用。"
 
-#: lib/page-settings/admin-forms.php:338
-msgid "※Jetpackの統計機能が有効になっていません。"
-msgstr "※Jetpack的统计功能未启用。"
+#: lib/page-settings/admin-forms.php:339
+msgid "※Jetpackの統計機能を利用できません。"
+msgstr "Jetpack 统计功能不可用。"
 
 #: lib/page-settings/admin-forms.php:341
 msgid "テーマ独自"
@@ -4558,9 +4558,13 @@ msgstr "主题自带"
 msgid "Jetpack"
 msgstr "Jetpack"
 
-#: lib/page-settings/admin-forms.php:345
-msgid "管理者パネルで表示するPVの取得方法を選択します。"
-msgstr "选择在管理员面板中显示的PV的获取方法。"
+#: lib/page-settings/admin-forms.php:349
+msgid "投稿一覧・固定ページ一覧、管理者パネル、インデックスのエントリーカードに表示するPVの取得元を選択します。アクセス集計ダッシュボードでは常にテーマ独自のデータを使用します。"
+msgstr "选择文章列表、页面列表、管理面板和索引页文章卡片中显示的浏览量来源。访问统计仪表盘始终使用主题自身的统计数据。"
+
+#: lib/page-settings/admin-funcs.php:167
+msgid "JetpackからPVを取得できません。「アクセス集計方法」を「テーマ独自」に変更するか、Jetpackの統計機能を有効にしてください。"
+msgstr "无法从 Jetpack 获取浏览量。请将“访问统计方法”改为“主题自带”，或启用 Jetpack 统计功能。"
 
 #: lib/page-settings/ads-forms.php:11
 msgid "広告設定"

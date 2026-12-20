@@ -112,6 +112,23 @@ class HtmlFormsTest extends TestCase
         $this->assertStringContainsString('value="rose"', $html);
     }
 
+    /** 選択済みの無効な候補と、操作できる他の候補との区別 */
+    public function test_無効なラジオボタンだけを選択済みのまま操作不可にする(): void
+    {
+        $options = [
+            'theme' => 'テーマ独自',
+            'jetpack' => ['label' => 'Jetpack', 'disabled' => true],
+            'other' => ['label' => 'その他', 'disabled' => false],
+        ];
+        ob_start();
+        generate_radiobox_tag('admin_panel_pv_type', $options, 'jetpack');
+        $html = ob_get_clean();
+
+        $this->assertSame(1, substr_count($html, ' disabled='));
+        $this->assertStringContainsString('value="jetpack" checked="checked" disabled="disabled"', $html);
+        $this->assertStringContainsString('value="theme">', $html);
+    }
+
     public function test_generate_radiobox_tag_共通の作者とラベルから独立した操作を表示する(): void
     {
         $options = [

@@ -4705,9 +4705,9 @@ msgstr "Zugriffsstatistikmethode"
 msgid "※テーマのアクセス集計が有効になっていません。"
 msgstr "*Die Zugriffsstatistik des Themes ist nicht aktiviert."
 
-#: lib/page-settings/admin-forms.php:338
-msgid "※Jetpackの統計機能が有効になっていません。"
-msgstr "*Die Statistikfunktion von Jetpack ist nicht aktiviert."
+#: lib/page-settings/admin-forms.php:339
+msgid "※Jetpackの統計機能を利用できません。"
+msgstr "Jetpack-Statistiken sind nicht verfügbar."
 
 #: lib/page-settings/admin-forms.php:341
 msgid "テーマ独自"
@@ -4717,11 +4717,13 @@ msgstr "Theme-eigene"
 msgid "Jetpack"
 msgstr "Jetpack"
 
-#: lib/page-settings/admin-forms.php:345
-msgid "管理者パネルで表示するPVの取得方法を選択します。"
-msgstr ""
-"Wählen Sie die Methode zum Abrufen von PVs aus, die im Admin-Panel "
-"angezeigt werden."
+#: lib/page-settings/admin-forms.php:349
+msgid "投稿一覧・固定ページ一覧、管理者パネル、インデックスのエントリーカードに表示するPVの取得元を選択します。アクセス集計ダッシュボードでは常にテーマ独自のデータを使用します。"
+msgstr "Wähle die Quelle für die Seitenaufrufe in den Beitrags- und Seitenlisten, im Administrationsbereich und auf den Beitragskarten der Übersichtsseiten. Das Analyse-Dashboard verwendet immer die Daten des Themes."
+
+#: lib/page-settings/admin-funcs.php:167
+msgid "JetpackからPVを取得できません。「アクセス集計方法」を「テーマ独自」に変更するか、Jetpackの統計機能を有効にしてください。"
+msgstr "Die Seitenaufrufe konnten nicht von Jetpack abgerufen werden. Wähle unter „Zugriffsstatistikmethode“ die Option „Theme-eigene“ oder aktiviere die Jetpack-Statistiken."
 
 #: lib/page-settings/ads-forms.php:11
 msgid "広告設定"

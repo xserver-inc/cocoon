@@ -4703,9 +4703,9 @@ msgstr "Método de resumen de acceso"
 msgid "※テーマのアクセス集計が有効になっていません。"
 msgstr "*El resumen de acceso del tema no está habilitado."
 
-#: lib/page-settings/admin-forms.php:338
-msgid "※Jetpackの統計機能が有効になっていません。"
-msgstr "*La función de estadísticas de Jetpack no está habilitada."
+#: lib/page-settings/admin-forms.php:339
+msgid "※Jetpackの統計機能を利用できません。"
+msgstr "Las estadísticas de Jetpack no están disponibles."
 
 #: lib/page-settings/admin-forms.php:341
 msgid "テーマ独自"
@@ -4715,11 +4715,13 @@ msgstr "Original del tema"
 msgid "Jetpack"
 msgstr "Jetpack"
 
-#: lib/page-settings/admin-forms.php:345
-msgid "管理者パネルで表示するPVの取得方法を選択します。"
-msgstr ""
-"Seleccione cómo obtener los PV que se muestran en el panel de "
-"administración."
+#: lib/page-settings/admin-forms.php:349
+msgid "投稿一覧・固定ページ一覧、管理者パネル、インデックスのエントリーカードに表示するPVの取得元を選択します。アクセス集計ダッシュボードでは常にテーマ独自のデータを使用します。"
+msgstr "Elige la fuente de las visitas que se muestran en las listas de entradas y páginas, en el panel de administración y en las tarjetas del índice. El escritorio de estadísticas siempre utiliza los datos del tema."
+
+#: lib/page-settings/admin-funcs.php:167
+msgid "JetpackからPVを取得できません。「アクセス集計方法」を「テーマ独自」に変更するか、Jetpackの統計機能を有効にしてください。"
+msgstr "No se pueden obtener las visitas de Jetpack. En «Método de resumen de acceso», selecciona «Original del tema» o activa las estadísticas de Jetpack."
 
 #: lib/page-settings/ads-forms.php:11
 msgid "広告設定"

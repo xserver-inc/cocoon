@@ -371,6 +371,30 @@ function customize_admin_manage_posts_columns($columns) {
 endif;
 
 
+// PV列を表示中の投稿一覧で取得元を変更できる管理者への案内
+add_action('admin_notices', 'cocoon_jetpack_pv_admin_notice');
+if ( !function_exists( 'cocoon_jetpack_pv_admin_notice' ) ):
+function cocoon_jetpack_pv_admin_notice(){
+  $screen = get_current_screen();
+  if (!$screen || $screen->base !== 'edit' || !$screen->post_type || $screen->id === 'edit-wp_block' ||
+      !current_user_can('manage_options') || !is_admin_list_pv_visible() ||
+      get_admin_panel_pv_type() !== 'jetpack' || cocoon_can_get_jetpack_pv() ||
+      in_array('pv', get_hidden_columns($screen), true)) {
+    return;
+  }
+
+  $url = admin_url('admin.php?page='.THEME_SETTINGS_PAGE.'&cocoon-tab=admin#admin-index_');
+  echo '<div class="notice notice-warning"><p><strong>'.esc_html__( 'Cocoon：', THEME_NAME ).'</strong>'
+    .esc_html(cocoon_get_jetpack_pv_warning()).' <a href="'.esc_url($url).'">'
+    .esc_html__( 'アクセス集計方法', THEME_NAME ).'</a></p>';
+  if (!is_access_count_enable()) {
+    echo '<p>'.esc_html__( '※テーマのアクセス集計が有効になっていません。', THEME_NAME )
+      .' '.cocoon_get_pv_access_settings_link().'</p>';
+  }
+  echo '</div>';
+}
+endif;
+
 //管理画面の記事一覧テーブルにサムネイルの挿入
 add_action( 'manage_posts_custom_column', 'customize_admin_add_column', 10, 2 );
 add_action( 'manage_pages_custom_column', 'customize_admin_add_column', 10, 2 );
@@ -410,15 +434,13 @@ function customize_admin_add_column($column_name, $post_id) {
 
   //PV表示
   if ( is_admin_list_pv_visible() && ('pv' === $column_name) ) {
-    //1記事4クエリを避けるため、一覧に表示中の全記事分のPVを最初の1回でまとめて先読み
-    static $pv_cache_primed = false;
-    if ( !$pv_cache_primed ) {
-      $pv_cache_primed = true;
-      if ( function_exists('prime_several_access_count_cache') && get_admin_panel_pv_type() !== 'jetpack' ) {
-        global $wp_query;
-        if ( !empty($wp_query->posts) ) {
-          prime_several_access_count_cache(wp_list_pluck($wp_query->posts, 'ID'), get_accesses_post_type());
-        }
+    // 表示中の記事が別の投稿タイプでも正しく集計できるよう、一覧の投稿タイプごとの先読み
+    global $wp_query;
+    if (get_admin_panel_pv_type() !== 'jetpack' && is_access_count_enable() && !empty($wp_query->posts)) {
+      $post_type = get_post_type($post_id);
+      if ($post_type && !cocoon_has_cached_pv_counts($post_id, $post_type)) {
+        $posts = wp_list_filter($wp_query->posts, array('post_type' => $post_type));
+        prime_several_access_count_cache(wp_list_pluck($posts, 'ID'), $post_type);
       }
     }
     $thum =
@@ -428,7 +450,7 @@ function customize_admin_add_column($column_name, $post_id) {
           __( '日：', THEME_NAME ).
         '</span>'.
         '<span class="pv-title-count">'.
-          get_todays_pv().
+          cocoon_format_pv(get_todays_pv($post_id)).
         '</span>'.
       '</div>'.
       '<div class="pv-title">'.
@@ -436,7 +458,7 @@ function customize_admin_add_column($column_name, $post_id) {
           __( '週：', THEME_NAME ).
         '</span>'.
         '<span class="pv-title-count">'.
-          get_last_7days_pv().
+          cocoon_format_pv(get_last_7days_pv($post_id)).
         '</span>'.
       '</div>'.
       '<div class="pv-title">'.
@@ -444,7 +466,7 @@ function customize_admin_add_column($column_name, $post_id) {
           __( '月：', THEME_NAME ).
         '</span>'.
         '<span class="pv-title-count">'.
-          get_last_30days_pv().
+          cocoon_format_pv(get_last_30days_pv($post_id)).
         '</span>'.
       '</div>'.
       '<div class="pv-title">'.
@@ -452,7 +474,7 @@ function customize_admin_add_column($column_name, $post_id) {
           __( '全：', THEME_NAME ).
         '</span>'.
         '<span class="pv-title-count">'.
-          get_all_pv().
+          cocoon_format_pv(get_all_pv($post_id)).
         '</span>'.
       '</div>'.
     '</div>';

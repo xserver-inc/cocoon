@@ -155,7 +155,7 @@ endif;
 
 /**
  * ラジオボックスを生成します。
- * $options のキャプションは HTML 文字列、または label と任意の controls を持つ配列です。
+ * $options のキャプションは HTML 文字列、または label と任意の controls、disabled を持つ配列です。
  */
 if ( !function_exists( 'generate_radiobox_tag' ) ):
 function generate_radiobox_tag($name, $options, $now_value, $label = null, $option_groups = array(), $group_captions = array()){
@@ -200,8 +200,9 @@ function generate_radiobox_tag($name, $options, $now_value, $label = null, $opti
         // ラベル外に置くプレビューなどの独立した操作
         $option_label = is_array( $option_caption ) ? $option_caption['label'] : $option_caption;
         $option_controls = is_array( $option_caption ) ? ( $option_caption['controls'] ?? '' ) : '';
+        $option_disabled = is_array( $option_caption ) && ! empty( $option_caption['disabled'] );
         ?>
-        <li><input type="radio" name="<?php echo $name; ?>" id="<?php echo $id; ?>" value="<?php echo $option_value; ?>"<?php the_checkbox_checked($option_value, $now_value) ?>><label for="<?php echo $id; ?>"><?php echo $option_label; ?></label><?php echo $option_controls; ?></li>
+        <li><input type="radio" name="<?php echo $name; ?>" id="<?php echo $id; ?>" value="<?php echo $option_value; ?>"<?php the_checkbox_checked($option_value, $now_value) ?><?php echo $option_disabled ? ' disabled="disabled"' : ''; ?>><label for="<?php echo $id; ?>"><?php echo $option_label; ?></label><?php echo $option_controls; ?></li>
       <?php endforeach;
       if ( $is_grouped ) : ?>
             </ul>

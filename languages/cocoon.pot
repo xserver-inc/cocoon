@@ -6236,8 +6236,8 @@ msgstr ""
 msgid "※テーマのアクセス集計が有効になっていません。"
 msgstr ""
 
-#: lib/page-settings/admin-forms.php:338
-msgid "※Jetpackの統計機能が有効になっていません。"
+#: lib/page-settings/admin-forms.php:339
+msgid "※Jetpackの統計機能を利用できません。"
 msgstr ""
 
 #: lib/page-settings/admin-forms.php:341
@@ -6248,8 +6248,12 @@ msgstr ""
 msgid "Jetpack"
 msgstr ""
 
-#: lib/page-settings/admin-forms.php:345
-msgid "管理者パネルで表示するPVの取得方法を選択します。"
+#: lib/page-settings/admin-forms.php:349
+msgid "投稿一覧・固定ページ一覧、管理者パネル、インデックスのエントリーカードに表示するPVの取得元を選択します。アクセス集計ダッシュボードでは常にテーマ独自のデータを使用します。"
+msgstr ""
+
+#: lib/page-settings/admin-funcs.php:167
+msgid "JetpackからPVを取得できません。「アクセス集計方法」を「テーマ独自」に変更するか、Jetpackの統計機能を有効にしてください。"
 msgstr ""
 
 #: lib/page-settings/ads-forms.php:11

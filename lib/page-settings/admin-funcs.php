@@ -156,7 +156,23 @@ endif;
 define('OP_ADMIN_PANEL_PV_TYPE', 'admin_panel_pv_type');
 if ( !function_exists( 'get_admin_panel_pv_type' ) ):
 function get_admin_panel_pv_type(){
-  return get_theme_option(OP_ADMIN_PANEL_PV_TYPE, THEME_NAME);
+  // 統計機能の一時停止中も保存済みの取得元を維持するための判定
+  return get_theme_option(OP_ADMIN_PANEL_PV_TYPE, THEME_NAME) === 'jetpack' ? 'jetpack' : THEME_NAME;
+}
+endif;
+
+// 設定画面と投稿一覧に共通の案内
+if ( !function_exists( 'cocoon_get_jetpack_pv_warning' ) ):
+function cocoon_get_jetpack_pv_warning(){
+  return __( 'JetpackからPVを取得できません。「アクセス集計方法」を「テーマ独自」に変更するか、Jetpackの統計機能を有効にしてください。', THEME_NAME );
+}
+endif;
+
+// テーマの集計も停止中の場合に必要な設定へのリンク
+if ( !function_exists( 'cocoon_get_pv_access_settings_link' ) ):
+function cocoon_get_pv_access_settings_link(){
+  $url = admin_url('admin.php?page=theme-access&view=settings#'.OP_ACCESS_COUNT_ENABLE.'_1');
+  return '<a href="'.esc_url($url).'">'.esc_html__( 'アクセス集計を有効にする', THEME_NAME ).'</a>';
 }
 endif;
 

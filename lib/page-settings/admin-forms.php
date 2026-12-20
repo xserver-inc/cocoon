@@ -327,22 +327,27 @@ if ( !defined( 'ABSPATH' ) ) exit; ?>
               ?>
             <span><?php _e( 'アクセス集計方法', THEME_NAME ) ?></span>
             <?php
-            $theme = '';
-            //テーマのアクセス取得が有効でないとき
+            $theme_option = array('label' => esc_html__( 'テーマ独自', THEME_NAME ));
+            // ラジオボタンの選択と集計設定への移動を分けるためのラベル外のリンク
             if (!is_access_count_enable()) {
-              $theme = '<span class="red">'.__( '※テーマのアクセス集計が有効になっていません。', THEME_NAME ).'</span>';
+              $theme_option['label'] .= ' <span class="red">'.esc_html__( '※テーマのアクセス集計が有効になっていません。', THEME_NAME ).'</span>';
+              $theme_option['controls'] = ' '.cocoon_get_pv_access_settings_link();
             }
-            $jet = '';
-            //Jetpackの統計機能が有効でないとき
-            if (!is_jetpack_stats_module_active()) {
-              $jet = '<span class="red">'.__( '※Jetpackの統計機能が有効になっていません。', THEME_NAME ).'</span>';
+            $pv_type = get_admin_panel_pv_type();
+            $jetpack_available = cocoon_can_get_jetpack_pv();
+            $jetpack_label = esc_html__( 'Jetpack', THEME_NAME );
+            if (!$jetpack_available && $pv_type !== 'jetpack') {
+              $jetpack_label .= ' <span class="red">'.esc_html__( '※Jetpackの統計機能を利用できません。', THEME_NAME ).'</span>';
             }
             $options = array(
-              THEME_NAME => __( 'テーマ独自', THEME_NAME ).$theme,
-              'jetpack' => __( 'Jetpack', THEME_NAME ).$jet,
+              THEME_NAME => $theme_option,
+              'jetpack' => array('label' => $jetpack_label, 'disabled' => !$jetpack_available),
             );
-            generate_radiobox_tag(OP_ADMIN_PANEL_PV_TYPE, $options, get_admin_panel_pv_type());
-            generate_tips_tag(__( '管理者パネルで表示するPVの取得方法を選択します。', THEME_NAME ));
+            generate_radiobox_tag(OP_ADMIN_PANEL_PV_TYPE, $options, $pv_type);
+            if (!$jetpack_available && $pv_type === 'jetpack') {
+              echo '<div class="notice notice-warning inline"><p>'.esc_html(cocoon_get_jetpack_pv_warning()).'</p></div>';
+            }
+            generate_tips_tag(__( '投稿一覧・固定ページ一覧、管理者パネル、インデックスのエントリーカードに表示するPVの取得元を選択します。アクセス集計ダッシュボードでは常にテーマ独自のデータを使用します。', THEME_NAME ));
 
               ?>
           </td>

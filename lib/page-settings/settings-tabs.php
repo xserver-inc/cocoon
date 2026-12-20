@@ -148,6 +148,11 @@ endif;
 // 送信された選択値は、現在存在するタブのIDと一致する場合だけ復元する。
 if ( !function_exists( 'cocoon_get_selected_settings_tab' ) ):
 function cocoon_get_selected_settings_tab($tabs) {
+  // 管理画面の案内リンクから開いたときだけ、登録済みのタブを初期選択
+  $requested = $_GET['cocoon-tab'] ?? null;
+  if (empty($_POST) && is_string($requested) && isset($tabs[$requested])) {
+    return $requested;
+  }
   if (isset($_POST['tab-input']) && is_string($_POST['tab-input'])) {
     foreach ($tabs as $tab_id => $tab) {
       if ($_POST['tab-input'] === "tab-{$tab_id}-input") return $tab_id;
