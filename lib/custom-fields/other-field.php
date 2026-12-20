@@ -85,10 +85,9 @@ endif;
 if ( !function_exists( 'get_archive_exclude_post_ids' ) ):
 function get_archive_exclude_post_ids(){
   global $wpdb;
-  $query = $wpdb->prepare("SELECT DISTINCT GROUP_CONCAT(post_id) AS ids FROM `{$wpdb->prefix}postmeta` WHERE (meta_key = %s) AND (meta_value = 1)", 'the_page_no_archive');
-  $res = $wpdb->get_results($query);
-  $result = (isset($res[0]) && $res[0]->ids) ? explode(',', $res[0]->ids) : array();
-  return $result;
+  // 文字列連結の上限による除外漏れを防ぐため、投稿IDを1行ずつ取得
+  $query = $wpdb->prepare("SELECT DISTINCT post_id FROM `{$wpdb->postmeta}` WHERE meta_key = %s AND meta_value = '1'", 'the_page_no_archive');
+  return $wpdb->get_col($query);
 }
 endif;
 // var_dump(get_archive_exclude_post_ids());

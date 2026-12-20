@@ -931,7 +931,8 @@ function register_tag_check_list() {
   $tag_slug_args->hierarchical = true;
   $tag_slug_args->meta_box_cb = 'post_categories_meta_box';
 
-  register_taxonomy( 'post_tag', 'post',(array) $tag_slug_args);
+  // チェックリストの有効化前に標準タグを登録したカスタム投稿タイプの維持
+  register_taxonomy( 'post_tag', $tag_slug_args->object_type, (array) $tag_slug_args );
 }
 endif;
 

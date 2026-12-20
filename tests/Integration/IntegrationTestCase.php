@@ -134,7 +134,7 @@ abstract class IntegrationTestCase extends TestCase
     /**
      * WordPress APIでタームを作成し、終了時の削除対象として記録する
      */
-    private function createTerm(string $taxonomy, array $termData): int
+    protected function createTerm(string $taxonomy, array $termData): int
     {
         $name = isset($termData['name']) ? (string) $termData['name'] : '';
         unset($termData['name']);
