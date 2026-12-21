@@ -3883,6 +3883,18 @@ msgstr "Se actualizó el ranking."
 msgid "ランキングを更新できませんでした。"
 msgstr "No se pudo actualizar el ranking."
 
+#: lib/page-item-ranking/item-ranking-func.php:526
+msgid "今回受信した入力（未保存）"
+msgstr "Datos recibidos esta vez (sin guardar)"
+
+#: lib/page-item-ranking/item-ranking-func.php:527
+msgid "以下の入力を控えて、画面に表示される最新の内容を確認してください。受信できなかった入力は復元できません。"
+msgstr "Anote los datos siguientes y compruebe el contenido más reciente que aparece en pantalla. Los datos que no se hayan recibido no se pueden restaurar."
+
+#: lib/page-item-ranking/posts.php:97
+msgid "別の画面でランキングが変更されました。今回の入力は保存していません。最新の内容を確認してください。"
+msgstr "La clasificación se ha modificado en otra pantalla. Los datos introducidos esta vez no se han guardado. Compruebe el contenido más reciente."
+
 #: lib/page-item-ranking/posts.php:83
 msgid "ランキングアイテムが作成されていません。"
 msgstr "No se creó un ítem de ranking."

@@ -3761,6 +3761,18 @@ msgstr "排行榜已更新。"
 msgid "ランキングを更新できませんでした。"
 msgstr "无法更新排行榜。"
 
+#: lib/page-item-ranking/item-ranking-func.php:526
+msgid "今回受信した入力（未保存）"
+msgstr "本次接收到的输入（未保存）"
+
+#: lib/page-item-ranking/item-ranking-func.php:527
+msgid "以下の入力を控えて、画面に表示される最新の内容を確認してください。受信できなかった入力は復元できません。"
+msgstr "请记录以下输入，并确认页面上显示的最新内容。未接收到的输入无法恢复。"
+
+#: lib/page-item-ranking/posts.php:97
+msgid "別の画面でランキングが変更されました。今回の入力は保存していません。最新の内容を確認してください。"
+msgstr "排行榜已在其他页面被更改。本次输入尚未保存。请确认最新内容。"
+
 #: lib/page-item-ranking/posts.php:83
 msgid "ランキングアイテムが作成されていません。"
 msgstr "未创建排行榜项目。"

@@ -3774,6 +3774,18 @@ msgstr "랭킹이 수정되었습니다."
 msgid "ランキングを更新できませんでした。"
 msgstr "랭킹 업데이트에 실패했습니다."
 
+#: lib/page-item-ranking/item-ranking-func.php:526
+msgid "今回受信した入力（未保存）"
+msgstr "이번에 수신한 입력 내용(저장되지 않음)"
+
+#: lib/page-item-ranking/item-ranking-func.php:527
+msgid "以下の入力を控えて、画面に表示される最新の内容を確認してください。受信できなかった入力は復元できません。"
+msgstr "아래 입력 내용을 따로 복사한 후 화면에 표시되는 최신 내용을 확인하세요. 수신하지 못한 입력은 복원할 수 없습니다."
+
+#: lib/page-item-ranking/posts.php:97
+msgid "別の画面でランキングが変更されました。今回の入力は保存していません。最新の内容を確認してください。"
+msgstr "다른 화면에서 랭킹이 변경되었습니다. 이번 입력은 저장하지 않았습니다. 최신 내용을 확인하세요."
+
 #: lib/page-item-ranking/posts.php:83
 msgid "ランキングアイテムが作成されていません。"
 msgstr "랭킹 항목이 생성되지 않았습니다."

@@ -50,7 +50,7 @@ function add_original_menu_in_admin_page() {
       );
     } else {
       // 子メニュー
-      add_submenu_page(
+      $hook = add_submenu_page(
         THEME_SETTINGS_PAGE,
         isset($info['title']) ? $info['title'] : '',
         isset($info['title']) ? $info['title'] : '',
@@ -58,6 +58,10 @@ function add_original_menu_in_admin_page() {
         $slug,
         isset($info['callback']) ? $info['callback'] : ''
       );
+      // ランキング画面のHTML出力前に行う商品操作と転送
+      if ($slug === 'theme-ranking' && $hook) {
+        add_action('load-' . $hook, 'cocoon_ranking_handle_item_action');
+      }
     }
   }
 }

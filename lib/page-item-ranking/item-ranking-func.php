@@ -58,31 +58,142 @@ function insert_item_ranking_record($posts){
 }
 endif;
 
+// 未入力の追加欄と書きかけの商品・未知の項目の区別
+function cocoon_ranking_backport_blank($item, $fields) {
+  if (!is_array($item) || !isset($item['name'], $item['description'])) return false;
+  foreach ($item as $field => $value) {
+    if (!isset($fields[$field]) || ($value !== '' && !($field === 'rating' && $value === 'none'))) return false;
+  }
+  return true;
+}
+
+// 管理画面と公開表示で共通の実在する順位だけの抽出
+function cocoon_ranking_backport_ranks($items, $limit) {
+  $ranks = array();
+  if (!is_array($items)) return $ranks;
+  foreach ($items as $rank => $item) {
+    if (is_int($rank) && $rank > 0 && $rank <= $limit && is_array($item)) $ranks[$rank] = $rank;
+  }
+  ksort($ranks, SORT_NUMERIC);
+  return $ranks;
+}
+
+// 編集可能な順位・次の追加欄・旧版での並べ替え可否の一括判定
+function cocoon_ranking_backport_source($id) {
+  $raw = get_db_table_record(ITEM_RANKINGS_TABLE_NAME, $id);
+  if (!$raw) return false;
+  $items = $raw->item_ranking === '' ? array() : @unserialize($raw->item_ranking, array('allowed_classes' => false));
+  if (!is_array($items)) return false;
+  // 公開表示と同じくゼロとNULLでの表示上限は1位
+  $limit = empty($raw->count) ? 1 : (int) $raw->count;
+  $fields = array_fill_keys(array('name', 'rating', 'image_tag', 'description', 'link_tag', 'detail_url', 'link_url'), true);
+  $ranks = cocoon_ranking_backport_ranks($items, $limit);
+  // 通常の入力欄で編集できない値を含む行の保護
+  foreach ($ranks as $rank) {
+    foreach (array_intersect_key($items[$rank], $fields) as $value) {
+      if ($value !== null && !is_scalar($value)) unset($ranks[$rank]);
+    }
+  }
+  // 表示数の直後にある従来の空欄だけを除外し、書きかけや未知の値は原本のまま保護
+  $blank = $limit < PHP_INT_MAX && cocoon_ranking_backport_blank($items[$limit + 1] ?? null, $fields);
+  $protected = $limit < 1 || count($items) !== count($ranks) + (int) $blank;
+  // 欠番を埋めず実在する最終順位の次に一つだけ追加欄を用意
+  $last = $ranks ? end($ranks) : 0;
+  $append = !$protected && $last < PHP_INT_MAX ? $last + 1 : 0;
+  $reorder = $append && $last === (int) $raw->count && $last === count($ranks);
+  $hash = hash('sha256', serialize($raw));
+  return compact('raw', 'items', 'fields', 'ranks', 'append', 'reorder', 'hash');
+}
+
 //レコードの編集
 if ( !function_exists( 'update_item_ranking_record' ) ):
-function update_item_ranking_record($id, $posts){
+function update_item_ranking_record($id, $posts, &$skipped_rank = 0){
+  // 表示時の原本と保存直前の原本の照合
+  $source = cocoon_ranking_backport_source($id);
+  if (!$source) return false;
+  $raw = $source['raw'];
+  if (isset($posts['action']) || isset($posts['ranking_source_hash'])) {
+    if (!isset($posts['action'], $posts['ranking_source_hash']) || $posts['action'] !== 'edit'
+      || !is_string($posts['ranking_source_hash']) || !hash_equals($source['hash'], $posts['ranking_source_hash'])) return false;
+    $items = $source['items'];
+    $submitted = $posts['item_ranking'] ?? array();
+    if (!is_array($submitted) || ($source['ranks'] && !$submitted)) return false;
+    $posts['count'] = $raw->count;
+    foreach ($submitted as $rank => $item) {
+      if (!is_int($rank) || $rank < 1 || !is_array($item)) return false;
+      foreach ($item as $field => $value) {
+        if (!isset($source['fields'][$field]) || !is_string($value)) return false;
+      }
+      // 必須欄がそろった追加行だけの保存と元の表示数の維持
+      if ($rank === $source['append']) {
+        if (!is_ranking_item_available(wp_unslash($item))) {
+          if (!cocoon_ranking_backport_blank($item, $source['fields'])) $skipped_rank = $rank;
+          continue;
+        }
+        $items[$rank] = $item;
+        // 表示数ゼロでの初回追加を除き、ゼロ・NULLのまま1位までに保つ公開範囲
+        if ($raw->count !== null && ($rank === 1 || (int) $raw->count > 0)) {
+          $posts['count'] = max((int) $raw->count, $rank);
+        }
+        continue;
+      }
+      if (!isset($source['ranks'][$rank])) return false;
+      // 未定義の項目、数値型、元のキー順を維持する変更欄だけの置換
+      foreach ($item as $field => $value) {
+        $stored = $items[$rank][$field] ?? ($field === 'rating' ? 'none' : '');
+        if (!is_scalar($stored)) return false;
+        if ((string) $stored === $value) continue;
+        if ($field === 'rating' && is_numeric($stored) && is_numeric($value) && $stored == $value) continue;
+        $items[$rank][$field] = $value;
+      }
+      if (!is_ranking_item_available(wp_unslash($items[$rank]), wp_unslash($source['items'][$rank]))) return false;
+    }
+    $posts['item_ranking'] = $items;
+    // 無変更の再保存で別のタブの編集を妨げないための更新日時の保持
+    if ($items === $source['items'] && $posts['title'] === $raw->title
+      && (string) ($posts['visible'] ?? '0') === (string) $raw->visible && $posts['count'] === $raw->count) return true;
+  } elseif (!$source['reorder']) {
+    // ハッシュのない旧版の移動・削除操作による非表示商品の再採番防止
+    return false;
+  }
+
+  return cocoon_ranking_backport_write($id, $source, $posts);
+}
+endif;
+
+// 編集・移動・削除で読み取った同じ原本を使った条件付き更新
+function cocoon_ranking_backport_write($id, $source, $posts) {
+  global $wpdb;
+  $raw = $source['raw'];
   $table = ITEM_RANKINGS_TABLE_NAME;
   $now = current_time('mysql');
 
   $data = array(
     'modified' => $now,
     'title' => $posts['title'],
-    'item_ranking' => serialize($posts['item_ranking']),
+    'item_ranking' => $posts['item_ranking'] === $source['items'] ? $raw->item_ranking : serialize($posts['item_ranking']),
     'count' => $posts['count'],
     'visible' => !empty($posts['visible']) ? $posts['visible'] : 0,
   );
-  $where = array('id' => $id);
-  $format = array(
-    '%s',
-    '%s',
-    '%s',
-    '%d',
-    '%d',
-  );
-  $where_format = array('%d');
-  return update_db_table_record($table, $data, $where, $format, $where_format);
+  // 読み取り直後の割り込みも検出する原本照合と更新の一体化
+  $set = array();
+  $where = array($wpdb->prepare('`id` = %d AND `date` = %s', $id, $raw->date));
+  foreach ($data as $column => $value) {
+    $format = in_array($column, array('visible', 'count'), true) ? '%d' : '%s';
+    // 通常の更新APIと同じ列長・文字コードの検査
+    if ($format === '%s' && $value !== null && $wpdb->strip_invalid_text_for_column($table, $column, $value) !== $value) return false;
+    $set[] = "`$column` = " . ($value === null ? 'NULL' : $wpdb->prepare($format, $value));
+    // 大文字と小文字や末尾の空白も区別するバイト単位の比較
+    if ($raw->$column === null) {
+      $where[] = "`$column` IS NULL";
+    } elseif ($column === 'title' || $column === 'item_ranking') {
+      $where[] = $wpdb->prepare("CAST(`$column` AS BINARY) = CAST(%s AS BINARY)", $raw->$column);
+    } else {
+      $where[] = $wpdb->prepare("`$column` = $format", $raw->$column);
+    }
+  }
+  return $wpdb->query("UPDATE `$table` SET " . implode(', ', $set) . ' WHERE ' . implode(' AND ', $where));
 }
-endif;
 
 //初期データの入力
 if ( !function_exists( 'add_default_item_ranking_records' ) ):
@@ -176,9 +287,14 @@ endif;
 if ( !function_exists( 'get_item_ranking' ) ):
 function get_item_ranking( $id ) {
   $table_name = ITEM_RANKINGS_TABLE_NAME;
-  $record = get_db_table_record( $table_name, $id );
+  return cocoon_ranking_backport_record($id, get_db_table_record( $table_name, $id ));
+}
+endif;
+
+// 公開表示と編集用の原本に共通の復元処理
+function cocoon_ranking_backport_record($id, $record) {
   if ($record) {
-    $record->title = !empty($record->title) ? stripslashes_deep($record->title) : '';
+    $record->title = isset($record->title) ? stripslashes_deep($record->title) : '';
     $record->item_ranking = !empty($record->item_ranking) ? stripslashes_deep(maybe_unserialize($record->item_ranking)) : array();
     $record->count = !empty($record->count) ? $record->count : 1;
     $record->visible = !empty($record->visible) ? $record->visible : 0;
@@ -189,7 +305,6 @@ function get_item_ranking( $id ) {
 
   return $record;
 }
-endif;
 
 //テーブルのレコードが空か
 if ( !function_exists( 'is_item_rankings_record_empty' ) ):
@@ -278,22 +393,14 @@ function generate_item_ranking_tag($id, $is_first_only = false){
   $record = get_item_ranking($id);
   $items = isset($record->item_ranking) ? $record->item_ranking : array();
   $count = isset($record->count) ? intval($record->count) : 1;
+  // 欠番や過大な表示数による空の商品の出力防止
+  $ranks = cocoon_ranking_backport_ranks($items, $is_first_only ? min(1, $count) : $count);
   ?>
   <?php //アイテムが存在している場合
-  if (!empty($items)): ?>
+  if ($ranks): ?>
   <div class="ranking-items no-icon">
   <?php
-  for ($i = 1; $i <= $count; $i++):
-    // if ($i == 2) {
-    //   break;
-    // }
-    // var_dump($items);
-    //var_dump($count);
-
-
-    if ($is_first_only && $i > 1) {
-      break;
-    }
+  foreach ($ranks as $i):
 
     $name = isset($items[$i]['name']) ? $items[$i]['name'] : '';
     $rating = isset($items[$i]['rating']) ? $items[$i]['rating'] : 'none';
@@ -381,7 +488,7 @@ function generate_item_ranking_tag($id, $is_first_only = false){
 
     </div><!-- /.ranking-item -->
 
-  <?php endfor ?>
+  <?php endforeach ?>
 
   </div><!-- /.ranking-items -->
   <?php endif ?>
@@ -397,10 +504,273 @@ function is_ranking_item_all_empty($item){
 }
 endif;
 
-//ランキングアイテム入力項目が有効か
+// 文字列ゼロを残し、空白や不可視の書式文字だけの入力を除く判定
+function cocoon_ranking_has_text($value) {
+  if (!is_string($value)) return false;
+  $text = html_entity_decode($value, ENT_QUOTES | ENT_HTML5, 'UTF-8');
+  return preg_match('/[^\s\p{Z}\p{Cf}\p{Cc}\x{FE00}-\x{FE0F}]/u', $text) === 1;
+}
+
+// HTMLの読み込み時に先頭の改行が一つ消えるtextareaだけの表示用の補正
+function cocoon_ranking_escape_textarea($value) {
+  $escaped = esc_textarea($value);
+  return preg_match('/^[\r\n]/', $escaped) ? "\n" . $escaped : $escaped;
+}
+
+// 入力内容だけをコピーできる未保存データの退避欄
+function cocoon_ranking_render_input_backup($request) {
+  $received = array_intersect_key($request, array_flip(array('title', 'item_ranking', 'count', 'visible')));
+  if (!isset($request['cocoon_ranking_form_version']) || ($request['cocoon_ranking_form_complete'] ?? '') === '1') {
+    $received += array('visible' => '0');
+  }
+  echo '<details open><summary>' . esc_html__('今回受信した入力（未保存）', THEME_NAME) . '</summary><p>';
+  echo esc_html__('以下の入力を控えて、画面に表示される最新の内容を確認してください。受信できなかった入力は復元できません。', THEME_NAME);
+  echo '</p><textarea readonly class="widefat" rows="8">' . esc_textarea(wp_json_encode(wp_unslash($received), JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT)) . '</textarea></details>';
+}
+
+// 括弧内の式と乗除算を先にまとめたSVGの長さ（空の単位は倍率や除数）
+function cocoon_ranking_svg_expression($value, &$offset, $depth = 0, $priority = 0) {
+  // 入力が深く入れ子になった場合の再帰の上限
+  if ($depth > 32) return null;
+  if (preg_match('/\G(?:calc)?\(\s*/', $value, $match, 0, $offset)) {
+    $offset += strlen($match[0]);
+    $left = cocoon_ranking_svg_expression($value, $offset, $depth + 1);
+    if ($left === null || !preg_match('/\G\s*\)/', $value, $match, 0, $offset)) return null;
+    $offset += strlen($match[0]);
+  } else {
+    if (!preg_match('/\G([+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?)([a-z]+|%)?/', $value, $match, 0, $offset)) return null;
+    $offset += strlen($match[0]);
+    $unit = $match[2] ?? '';
+    $number = (float) $match[1];
+    // 画面の大きさに依存しない絶対単位のpxへの換算
+    $scale = array('in' => 96, 'cm' => 96 / 2.54, 'mm' => 96 / 25.4, 'q' => 96 / 101.6, 'pt' => 96 / 72, 'pc' => 16);
+    if (isset($scale[$unit])) {
+      $number *= $scale[$unit];
+      $unit = 'px';
+    }
+    if (!is_finite($number)) return null;
+    $left = array($unit => $number);
+  }
+
+  // 加減算は両側に空白が必要なため指数の符号とは別の演算子
+  while (preg_match('~\G(?:\s+[+-]\s+|\s*[*/]\s*)~', $value, $match, 0, $offset)) {
+    $op = trim($match[0]);
+    $next = ($op === '+' || $op === '-') ? 1 : 2;
+    if ($next <= $priority) break;
+    $offset += strlen($match[0]);
+    $right = cocoon_ranking_svg_expression($value, $offset, $depth + 1, $next);
+    if ($right === null) return null;
+    if ($next === 1) {
+      // 同じ単位同士の加減算と換算時の丸め誤差の吸収
+      if (isset($left['']) !== isset($right[''])) return null;
+      foreach ($right as $unit => $number) {
+        $before = $left[$unit] ?? 0;
+        $after = $op === '+' ? $before + $number : $before - $number;
+        if (!is_finite($after)) return null;
+        $left[$unit] = abs($after) <= PHP_FLOAT_EPSILON * max(abs($before), abs($number)) * 4 ? 0 : $after;
+      }
+    } else {
+      // 乗算の片側と除算の右側だけに利用できる単位なしの係数
+      if ($op === '*' && isset($left[''])) {
+        $factor = $left[''];
+        $left = $right;
+      } else {
+        if (!isset($right['']) || ($op === '/' && $right[''] == 0)) return null;
+        $factor = $op === '/' ? 1 / $right[''] : $right[''];
+      }
+      foreach ($left as $unit => $number) {
+        $left[$unit] = $number * $factor;
+        if (!is_finite($left[$unit])) return null;
+      }
+    }
+  }
+  return $left;
+}
+
+// SVGの長さを単位ごとにまとめた成分（ゼロは空配列、解釈できない値はnull）
+function cocoon_ranking_svg_length_terms($value) {
+  $value = strtolower(trim(html_entity_decode($value, ENT_QUOTES | ENT_HTML5, 'UTF-8')));
+  if ($value === '') return null;
+  // 計算式の外での演算や末尾に余分な文字がある値の除外
+  $offset = 0;
+  $terms = cocoon_ranking_svg_expression($value, $offset, 0, 2);
+  if ($terms === null || $offset !== strlen($value) || $value[0] === '(') return null;
+  if (isset($terms[''])) $terms = array('px' => $terms['']);
+  return array_filter($terms);
+}
+
+// 表示領域に依存する割合と固定長が混在する場合の正の成分の確認
+function cocoon_ranking_svg_positive_length($length) {
+  $terms = cocoon_ranking_svg_length_terms($length);
+  return $terms && max($terms) > 0;
+}
+
+// 親から引き継ぐ線の設定と、その要素に指定された属性・インラインスタイルの合成
+function cocoon_ranking_svg_stroke($values, $inherited) {
+  $properties = array('stroke', 'stroke-width', 'stroke-linecap', 'stroke-opacity');
+  $local = array();
+  foreach ($properties as $key) {
+    if (isset($values[$key])) $local[$key] = $values[$key]['value'];
+  }
+  // 同じ項目の属性よりも優先されるstyle内の指定
+  foreach (explode(';', $values['style']['value'] ?? '') as $declaration) {
+    $pair = explode(':', $declaration, 2);
+    $key = strtolower(trim($pair[0]));
+    if (isset($pair[1]) && in_array($key, $properties, true)) $local[$key] = preg_replace('/\s*!important\s*$/i', '', $pair[1]);
+  }
+  foreach ($local as $key => $value) {
+    $value = strtolower(trim($value));
+    if ($value === '' || $value === 'inherit' || $value === 'unset') continue;
+    if ($value === 'initial') unset($inherited[$key]);
+    else $inherited[$key] = $value;
+  }
+  return $inherited;
+}
+
+// 線色・線幅・不透明度と、省略時の座標ゼロを含めた線の始点と終点の比較
+function cocoon_ranking_svg_has_line($values, $stroke) {
+  if (in_array($stroke['stroke'] ?? 'none', array('none', 'transparent'), true)
+    || !cocoon_ranking_svg_positive_length($stroke['stroke-width'] ?? '1')
+    || !cocoon_ranking_svg_positive_length($stroke['stroke-opacity'] ?? '1')) return false;
+  foreach (array('x', 'y') as $axis) {
+    $start = cocoon_ranking_svg_length_terms($values[$axis . '1']['value'] ?? '0');
+    $end = cocoon_ranking_svg_length_terms($values[$axis . '2']['value'] ?? '0');
+    if ($start !== null && $end !== null && $start != $end) return true;
+  }
+  // 同じ位置でも丸や四角の端点で描かれる点の保持
+  return in_array($stroke['stroke-linecap'] ?? 'butt', array('round', 'square'), true);
+}
+
+// 終了タグまでの子要素の取り外しと、入れ子になったリストなどの境界の保護
+function cocoon_ranking_close_element(&$stack, &$open, $name, $boundaries = array()) {
+  if (empty($open[$name])) return;
+  $index = end($open[$name]);
+  foreach ($boundaries as $boundary) {
+    if (!empty($open[$boundary]) && end($open[$boundary]) > $index) return;
+  }
+  while (count($stack) > $index) {
+    $element = array_pop($stack);
+    array_pop($open[$element['name']]);
+  }
+}
+
+// 画面サイズによらず全候補が対象外になるメディア条件の除外
+function cocoon_ranking_picture_source($values) {
+  if (!cocoon_ranking_has_text($values['srcset']['value'] ?? '')) return false;
+  $media = html_entity_decode($values['media']['value'] ?? '', ENT_QUOTES | ENT_HTML5, 'UTF-8');
+  foreach (explode(',', $media) as $condition) {
+    if (!preg_match('/^\s*not\s+all\s*$/iD', $condition)) return true;
+  }
+  return false;
+}
+
+// 表示用の文字や画像、動画、SVGを含む必須欄の判定
+function cocoon_ranking_has_content($value) {
+  if (strpos($value, '<') === false) return cocoon_ranking_has_text($value);
+  $attributes = array(
+    'img' => array('src', 'srcset', 'data-src', 'data-srcset'),
+    'video' => array('src', 'poster'), 'audio' => array('src'), 'source' => array('src'),
+    'iframe' => array('src', 'srcdoc'), 'object' => array('data'), 'embed' => array('src'),
+  );
+  $svg = array(
+    'path' => array('d'), 'use' => array('href', 'xlink:href'), 'image' => array('href', 'xlink:href'),
+    'circle' => array('r'), 'ellipse' => array('rx', 'ry'), 'rect' => array('width', 'height'),
+    'line' => array('x1', 'y1', 'x2', 'y2'), 'polygon' => array('points'), 'polyline' => array('points'),
+  );
+  // テンプレートやSVGの定義内にある文字と図形の両方の除外
+  $inert = array('template', 'script', 'style', 'title', 'defs', 'symbol', 'metadata', 'desc',
+    'clippath', 'mask', 'pattern', 'marker', 'lineargradient', 'radialgradient', 'filter');
+  $void = array('area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta', 'param', 'source', 'track', 'wbr');
+  $end_p = array('address', 'article', 'aside', 'blockquote', 'details', 'dialog', 'div', 'dl', 'fieldset',
+    'figcaption', 'figure', 'footer', 'form', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'header', 'hgroup', 'hr',
+    'main', 'menu', 'nav', 'ol', 'p', 'pre', 'search', 'section', 'table', 'ul', 'li', 'dt', 'dd');
+  // 開いているタグごとの位置と、子要素にだけ引き継ぐ表示状態
+  $open = array();
+  $stack = array(array('name' => '', 'skip' => false, 'svg' => false, 'text' => false, 'stroke' => array()));
+  $markup = preg_replace('@<(script|style)\b[^>]*>.*?</\1>@si', '', $value);
+  // 属性の引用符に囲まれた「>」を終了位置と誤認しないタグと本文の分割
+  $parts = preg_split('~(<!--.*?-->|</?[a-z](?:[^"\'<>]++|"[^"]*"|\'[^\']*\')*+>)~is', $markup, -1, PREG_SPLIT_DELIM_CAPTURE | PREG_SPLIT_NO_EMPTY);
+  if ($parts === false) return false;
+  foreach ($parts as $part) {
+    if (!preg_match('/^<(\/?)([a-z][a-z0-9:-]*)(?=\s|\/?>)(.*?)>$/is', $part, $match)) {
+      // SVGの文字要素以外とコメントを除いた通常の本文やショートコードの確認
+      $parent = end($stack);
+      if (!$parent['skip'] && (!$parent['svg'] || $parent['text']) && cocoon_ranking_has_text(wp_strip_all_tags($part))) return true;
+      continue;
+    }
+    $name = strtolower($match[2]);
+    if ($match[1] !== '') {
+      cocoon_ranking_close_element($stack, $open, $name);
+      continue;
+    }
+    // 次の段落や同じリストの次の項目で省略された終了タグの補完
+    if (in_array($name, $end_p, true)) {
+      cocoon_ranking_close_element($stack, $open, 'p', array('template', 'button', 'td', 'th'));
+    }
+    if ($name === 'li') {
+      cocoon_ranking_close_element($stack, $open, 'li', array('ul', 'ol', 'menu', 'template'));
+    }
+    $parent = end($stack);
+    $self_closed = substr($part, -2) === '/>';
+    $attrs = trim($self_closed ? substr($match[3], 0, -1) : $match[3]);
+    // WordPressのバージョンにより大文字のまま返る属性名の小文字への統一
+    $values = !$parent['skip'] && $attrs !== '' ? array_change_key_case(wp_kses_hair($attrs, wp_allowed_protocols())) : array();
+    // source自体の非表示指定に左右されない、同じpicture直下の画像候補
+    if ($name === 'source' && $parent['name'] === 'picture') {
+      if (cocoon_ranking_picture_source($values)) $stack[count($stack) - 1]['candidate'] = true;
+      continue;
+    }
+    // SVG自身のhiddenも非表示の意図として扱う必須入力の判定
+    $zero_svg = $name === 'svg' && (cocoon_ranking_svg_length_terms($values['width']['value'] ?? '') === array()
+      || cocoon_ranking_svg_length_terms($values['height']['value'] ?? '') === array());
+    $skip = $parent['skip'] || isset($values['hidden']) || $zero_svg || in_array($name, $inert, true);
+    $in_svg = $name === 'svg' || $parent['svg'];
+    $stroke = $in_svg && !$skip ? cocoon_ranking_svg_stroke($values, $parent['stroke']) : array();
+    if (!$self_closed && !in_array($name, $void, true)) {
+      $open[$name][] = count($stack);
+      $stack[] = array('name' => $name, 'skip' => $skip, 'svg' => $in_svg,
+        'text' => $in_svg && ($name === 'text' || $parent['text']), 'stroke' => $stroke);
+    }
+    if ($skip) continue;
+    if ($name === 'source' && !in_array($parent['name'], array('video', 'audio'), true)) continue;
+    // 代替テキストだけのimgを除いた画像候補または画像URLの確認
+    if ($name === 'img' && !empty($parent['candidate'])) return true;
+    $keys = $attributes[$name] ?? ($in_svg ? ($svg[$name] ?? array()) : array());
+    if (!$keys) continue;
+    if ($name === 'line') {
+      if (cocoon_ranking_svg_has_line($values, $stroke)) return true;
+      continue;
+    }
+    if ($name === 'circle' || $name === 'rect' || $name === 'ellipse') {
+      $first = $values[$keys[0]]['value'] ?? '';
+      $second = $name === 'circle' ? $first : ($values[$keys[1]]['value'] ?? '');
+      // 楕円で片方の半径だけが指定された場合のもう一方への引き継ぎ
+      if ($name === 'ellipse') {
+        if ($first === '' || $first === 'auto') $first = $second;
+        if ($second === '' || $second === 'auto') $second = $first;
+      }
+      if (cocoon_ranking_svg_positive_length($first) && cocoon_ranking_svg_positive_length($second)) return true;
+      continue;
+    }
+    foreach ($keys as $key) {
+      if (cocoon_ranking_has_text($values[$key]['value'] ?? '')) return true;
+    }
+  }
+  return false;
+}
+
+// 商品名と説明文の必須入力の確認
 if ( !function_exists( 'is_ranking_item_available' ) ):
-function is_ranking_item_available($item){
-  return !empty($item['name']) && !empty($item['description']);
+function is_ranking_item_available($item, $original = null){
+  if (!is_array($item)) return false;
+  foreach (array('name', 'description') as $field) {
+    $value = $item[$field] ?? '';
+    if (!is_scalar($value)) return false;
+    // 必須欄のない旧データをそのまま再保存する場合の互換性維持
+    if ($original !== null && (string) $value === (string) ($original[$field] ?? '')) continue;
+    if (!cocoon_ranking_has_content((string) $value)) return false;
+  }
+  return true;
 }
 endif;
 
@@ -423,91 +793,91 @@ function generate_ranking_crown_tag($ranking_number){
 }
 endif;
 
+// 保存フォームの送信と区別した商品リンクからの操作
+function cocoon_ranking_handle_item_action() {
+  $action = $_GET['action'] ?? '';
+  if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'GET' || !in_array($action, array('move', 'item_delete'), true)
+    || !current_user_can('manage_options')) return;
+
+  // 正の整数のIDと、表示時の商品に対応する確認値の検査
+  $id = $_GET['id'] ?? '';
+  $nonce = $_GET['_wpnonce'] ?? '';
+  if (!is_string($id) || (int) $id < 1 || (string) (int) $id !== $id || !is_string($nonce) || $nonce === '') return;
+
+  if ($action === 'move' && is_string($_GET['from'] ?? null) && is_string($_GET['to'] ?? null)) {
+    move_ranking_item((int) $id, $_GET['from'], $_GET['to'], $nonce);
+  } elseif ($action === 'item_delete' && is_string($_GET['del_no'] ?? null) && $_GET['del_no'] === ($_GET['conf_no'] ?? null)) {
+    delete_ranking_item((int) $id, $_GET['del_no'], $nonce);
+  }
+}
+
 if ( !function_exists( 'redirect_to_ranking_edit_page' ) ):
 function redirect_to_ranking_edit_page($id){
+  // 操作の再実行を防ぐため、順位や確認値を含まない編集画面への一時転送
   $url = add_query_arg(
     array(
+      'page' => 'theme-ranking',
       'action' => 'edit',
-      'id' => $id,
-      'from' => null,
-      'to' => null,
-      'del_no' => null,
-      'conf_no' => null,
-    )
+      'id' => (int) $id,
+    ),
+    admin_url('admin.php')
   );
-  redirect_to_url($url);
-        exit;
+  if (wp_safe_redirect($url)) {
+    exit;
+  }
 }
 endif;
 
+// 表示時の原本、操作対象の順位、移動先を結び付けた確認用の値
+function cocoon_ranking_backport_action($source, $from, $to) {
+  return 'ranking_item_action:' . $source['hash'] . ':' . $from . ':' . $to;
+}
+
+// 連番で全件表示中の商品のみを対象とした移動と削除
+function cocoon_ranking_backport_change_rank($id, $from, $to, $nonce) {
+  if (!is_user_administrator() || (!is_int($from) && !is_string($from))
+    || ($to !== null && !is_int($to) && !is_string($to))) return false;
+  $source = cocoon_ranking_backport_source($id);
+  if (!$source || !$source['reorder'] || !isset($source['ranks'][$from])) return false;
+  if ($to !== null && (!isset($source['ranks'][$to]) || (int) $from === (int) $to)) return false;
+  // 古い画面の順位や他の商品への操作リンクの拒否
+  if ($nonce !== null && (!is_string($nonce) || !wp_verify_nonce($nonce, cocoon_ranking_backport_action($source, $from, $to)))) return false;
+
+  // 表示用のスラッシュ除去を通さない保存済みの文字列と未知フィールドの保持
+  $posts = (array) $source['raw'];
+  $items = $source['items'];
+  if ($to === null) {
+    // 末尾の追加欄を除いた画面上の順位順での詰め直し
+    $remaining = array();
+    foreach ($source['ranks'] as $rank) {
+      if ($rank !== (int) $from) $remaining[count($remaining) + 1] = $items[$rank];
+    }
+    $items = $remaining;
+    $posts['count'] = count($items);
+  } else {
+    $items[$from] = $source['items'][$to];
+    $items[$to] = $source['items'][$from];
+  }
+  $posts['item_ranking'] = $items;
+  return cocoon_ranking_backport_write($id, $source, $posts);
+}
+
 //ランキングアイテムの移動
 if ( !function_exists( 'move_ranking_item' ) ):
-function move_ranking_item($id, $from, $to){
-  //管理者以外が操作しようとした場合は何もしない
-  if (!is_user_administrator()) {
-    return;
+function move_ranking_item($id, $from, $to, $nonce = null){
+  if ($to !== null && cocoon_ranking_backport_change_rank($id, $from, $to, $nonce)) {
+    redirect_to_ranking_edit_page($id);
   }
-  $record = get_item_ranking($id);
-  if ($record) {
-    $items = isset($record->item_ranking) ? $record->item_ranking : array();
-    //移動元・移動先のアイテムが存在しない場合は何もしない（URL改ざん対策）
-    if (!empty($items) && isset($items[$from]) && isset($items[$to])) {
-      //相手の入れ替え
-      $tmp_item = $items[$to];
-      $items[$to] = $items[$from];
-      $items[$from] = $tmp_item;
-      //オブジェクトを開いても配列に変換
-      $posts = object_to_array($record);
-      //アイテムランキングの更新
-      $posts['item_ranking'] = $items;
-      $res = update_item_ranking_record($id, $posts);
-
-      if ($res) {
-         redirect_to_ranking_edit_page($id);
-      }
-
-    }
-  }
+  return false;
 }
 endif;
 
 //ランキングアイテムの削除
 if ( !function_exists( 'delete_ranking_item' ) ):
-function delete_ranking_item($id, $del_no){
-  //管理者以外が操作しようとした場合は何もしない
-  if (!is_user_administrator()) {
-    return;
+function delete_ranking_item($id, $del_no, $nonce = null){
+  if (cocoon_ranking_backport_change_rank($id, $del_no, null, $nonce)) {
+    redirect_to_ranking_edit_page($id);
   }
-  $record = get_item_ranking($id);
-  if ($record) {
-    $items = isset($record->item_ranking) ? $record->item_ranking : array();
-    if (!empty($items)) {
-      //配列アイテムの削除
-      unset($items[$del_no]);
-      //_v($items);
-      //順番を入れ替えた新しい連想配列を作り直す
-      $i = 1;
-      $new_items = array();
-      foreach ($items as $key => $value) {
-        $new_items[$i] = $value;
-        $i++;
-      }
-      //_v($new_items);
-
-      //削除配列をデータベースに登録
-
-      //オブジェクトを開いても配列に変換
-      $posts = object_to_array($record);
-      //アイテムランキングの更新
-      $posts['item_ranking'] = $new_items;
-      $posts['count'] = count($new_items);
-      $res = update_item_ranking_record($id, $posts);
-
-      if ($res) {
-        redirect_to_ranking_edit_page($id);
-      }
-
-    }
-  }
+  return false;
 }
 endif;
