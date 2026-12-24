@@ -3851,11 +3851,15 @@ msgstr "Input received this time (not saved)"
 
 #: lib/page-item-ranking/item-ranking-func.php:527
 msgid "以下の入力を控えて、画面に表示される最新の内容を確認してください。受信できなかった入力は復元できません。"
-msgstr "Keep a copy of the input below, then check the latest content shown on this screen. Input that was not received cannot be recovered."
+msgstr ""
+"Keep a copy of the input below, then check the latest content shown on this "
+"screen. Input that was not received cannot be recovered."
 
 #: lib/page-item-ranking/posts.php:97
 msgid "別の画面でランキングが変更されました。今回の入力は保存していません。最新の内容を確認してください。"
-msgstr "The ranking was changed on another screen. Your current input was not saved. Check the latest content."
+msgstr ""
+"The ranking was changed on another screen. Your current input was not "
+"saved. Check the latest content."
 
 #: lib/page-item-ranking/posts.php:83
 msgid "ランキングアイテムが作成されていません。"
@@ -4675,12 +4679,19 @@ msgid "Jetpack"
 msgstr "Jetpack"
 
 #: lib/page-settings/admin-forms.php:349
-msgid "投稿一覧・固定ページ一覧、管理者パネル、インデックスのエントリーカードに表示するPVの取得元を選択します。アクセス集計ダッシュボードでは常にテーマ独自のデータを使用します。"
-msgstr "Choose the source of the page views shown in the Posts and Pages lists, the admin panel, and index entry cards. The analytics dashboard always uses the theme’s own data."
+msgid ""
+"投稿一覧・固定ページ一覧、管理者パネル、インデックスのエントリーカードに表示するPVの取得元を選択します。アクセス集計ダッシュボードでは常にテーマ独自の"
+"データを使用します。"
+msgstr ""
+"Choose the source of the page views shown in the Posts and Pages lists, the "
+"admin panel, and index entry cards. The analytics dashboard always uses the "
+"theme’s own data."
 
 #: lib/page-settings/admin-funcs.php:167
 msgid "JetpackからPVを取得できません。「アクセス集計方法」を「テーマ独自」に変更するか、Jetpackの統計機能を有効にしてください。"
-msgstr "Unable to retrieve page views from Jetpack. Change “Access summary method” to “Theme original” or enable Jetpack Stats."
+msgstr ""
+"Unable to retrieve page views from Jetpack. Change “Access summary method” "
+"to “Theme original” or enable Jetpack Stats."
 
 #: lib/page-settings/ads-forms.php:11
 msgid "広告設定"

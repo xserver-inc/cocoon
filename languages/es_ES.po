@@ -3889,11 +3889,16 @@ msgstr "Datos recibidos esta vez (sin guardar)"
 
 #: lib/page-item-ranking/item-ranking-func.php:527
 msgid "以下の入力を控えて、画面に表示される最新の内容を確認してください。受信できなかった入力は復元できません。"
-msgstr "Anote los datos siguientes y compruebe el contenido más reciente que aparece en pantalla. Los datos que no se hayan recibido no se pueden restaurar."
+msgstr ""
+"Anote los datos siguientes y compruebe el contenido más reciente que "
+"aparece en pantalla. Los datos que no se hayan recibido no se pueden "
+"restaurar."
 
 #: lib/page-item-ranking/posts.php:97
 msgid "別の画面でランキングが変更されました。今回の入力は保存していません。最新の内容を確認してください。"
-msgstr "La clasificación se ha modificado en otra pantalla. Los datos introducidos esta vez no se han guardado. Compruebe el contenido más reciente."
+msgstr ""
+"La clasificación se ha modificado en otra pantalla. Los datos introducidos "
+"esta vez no se han guardado. Compruebe el contenido más reciente."
 
 #: lib/page-item-ranking/posts.php:83
 msgid "ランキングアイテムが作成されていません。"
@@ -4728,12 +4733,20 @@ msgid "Jetpack"
 msgstr "Jetpack"
 
 #: lib/page-settings/admin-forms.php:349
-msgid "投稿一覧・固定ページ一覧、管理者パネル、インデックスのエントリーカードに表示するPVの取得元を選択します。アクセス集計ダッシュボードでは常にテーマ独自のデータを使用します。"
-msgstr "Elige la fuente de las visitas que se muestran en las listas de entradas y páginas, en el panel de administración y en las tarjetas del índice. El escritorio de estadísticas siempre utiliza los datos del tema."
+msgid ""
+"投稿一覧・固定ページ一覧、管理者パネル、インデックスのエントリーカードに表示するPVの取得元を選択します。アクセス集計ダッシュボードでは常にテーマ独自の"
+"データを使用します。"
+msgstr ""
+"Elige la fuente de las visitas que se muestran en las listas de entradas y "
+"páginas, en el panel de administración y en las tarjetas del índice. El "
+"escritorio de estadísticas siempre utiliza los datos del tema."
 
 #: lib/page-settings/admin-funcs.php:167
 msgid "JetpackからPVを取得できません。「アクセス集計方法」を「テーマ独自」に変更するか、Jetpackの統計機能を有効にしてください。"
-msgstr "No se pueden obtener las visitas de Jetpack. En «Método de resumen de acceso», selecciona «Original del tema» o activa las estadísticas de Jetpack."
+msgstr ""
+"No se pueden obtener las visitas de Jetpack. En «Método de resumen de "
+"acceso», selecciona «Original del tema» o activa las estadísticas de "
+"Jetpack."
 
 #: lib/page-settings/ads-forms.php:11
 msgid "広告設定"

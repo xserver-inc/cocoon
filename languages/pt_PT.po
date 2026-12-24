@@ -3872,11 +3872,15 @@ msgstr "Dados recebidos desta vez (não guardados)"
 
 #: lib/page-item-ranking/item-ranking-func.php:527
 msgid "以下の入力を控えて、画面に表示される最新の内容を確認してください。受信できなかった入力は復元できません。"
-msgstr "Anote os dados abaixo e verifique o conteúdo mais recente apresentado no ecrã. Os dados que não foram recebidos não podem ser recuperados."
+msgstr ""
+"Anote os dados abaixo e verifique o conteúdo mais recente apresentado no "
+"ecrã. Os dados que não foram recebidos não podem ser recuperados."
 
 #: lib/page-item-ranking/posts.php:97
 msgid "別の画面でランキングが変更されました。今回の入力は保存していません。最新の内容を確認してください。"
-msgstr "A classificação foi alterada noutro ecrã. Os dados de entrada desta vez não foram guardados. Verifique o conteúdo mais recente."
+msgstr ""
+"A classificação foi alterada noutro ecrã. Os dados de entrada desta vez não "
+"foram guardados. Verifique o conteúdo mais recente."
 
 #: lib/page-item-ranking/posts.php:83
 msgid "ランキングアイテムが作成されていません。"
@@ -4712,12 +4716,19 @@ msgid "Jetpack"
 msgstr "Jetpack"
 
 #: lib/page-settings/admin-forms.php:349
-msgid "投稿一覧・固定ページ一覧、管理者パネル、インデックスのエントリーカードに表示するPVの取得元を選択します。アクセス集計ダッシュボードでは常にテーマ独自のデータを使用します。"
-msgstr "Escolha a origem das visualizações apresentadas nas listas de artigos e páginas, no painel de administração e nos cartões do índice. O painel de estatísticas utiliza sempre os dados do tema."
+msgid ""
+"投稿一覧・固定ページ一覧、管理者パネル、インデックスのエントリーカードに表示するPVの取得元を選択します。アクセス集計ダッシュボードでは常にテーマ独自の"
+"データを使用します。"
+msgstr ""
+"Escolha a origem das visualizações apresentadas nas listas de artigos e "
+"páginas, no painel de administração e nos cartões do índice. O painel de "
+"estatísticas utiliza sempre os dados do tema."
 
 #: lib/page-settings/admin-funcs.php:167
 msgid "JetpackからPVを取得できません。「アクセス集計方法」を「テーマ独自」に変更するか、Jetpackの統計機能を有効にしてください。"
-msgstr "Não foi possível obter as visualizações do Jetpack. Em «Método de resumo de acesso», selecione «Tema original» ou ative as estatísticas do Jetpack."
+msgstr ""
+"Não foi possível obter as visualizações do Jetpack. Em «Método de resumo de "
+"acesso», selecione «Tema original» ou ative as estatísticas do Jetpack."
 
 #: lib/page-settings/ads-forms.php:11
 msgid "広告設定"

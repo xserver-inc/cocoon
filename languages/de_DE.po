@@ -3892,11 +3892,16 @@ msgstr "Diesmal empfangene Eingaben (nicht gespeichert)"
 
 #: lib/page-item-ranking/item-ranking-func.php:527
 msgid "以下の入力を控えて、画面に表示される最新の内容を確認してください。受信できなかった入力は復元できません。"
-msgstr "Notieren Sie die folgenden Eingaben und prüfen Sie die neuesten auf dem Bildschirm angezeigten Inhalte. Nicht empfangene Eingaben können nicht wiederhergestellt werden."
+msgstr ""
+"Notieren Sie die folgenden Eingaben und prüfen Sie die neuesten auf dem "
+"Bildschirm angezeigten Inhalte. Nicht empfangene Eingaben können nicht "
+"wiederhergestellt werden."
 
 #: lib/page-item-ranking/posts.php:97
 msgid "別の画面でランキングが変更されました。今回の入力は保存していません。最新の内容を確認してください。"
-msgstr "Die Rangliste wurde auf einem anderen Bildschirm geändert. Die aktuellen Eingaben wurden nicht gespeichert. Prüfen Sie die neuesten Inhalte."
+msgstr ""
+"Die Rangliste wurde auf einem anderen Bildschirm geändert. Die aktuellen "
+"Eingaben wurden nicht gespeichert. Prüfen Sie die neuesten Inhalte."
 
 #: lib/page-item-ranking/posts.php:83
 msgid "ランキングアイテムが作成されていません。"
@@ -4730,12 +4735,20 @@ msgid "Jetpack"
 msgstr "Jetpack"
 
 #: lib/page-settings/admin-forms.php:349
-msgid "投稿一覧・固定ページ一覧、管理者パネル、インデックスのエントリーカードに表示するPVの取得元を選択します。アクセス集計ダッシュボードでは常にテーマ独自のデータを使用します。"
-msgstr "Wähle die Quelle für die Seitenaufrufe in den Beitrags- und Seitenlisten, im Administrationsbereich und auf den Beitragskarten der Übersichtsseiten. Das Analyse-Dashboard verwendet immer die Daten des Themes."
+msgid ""
+"投稿一覧・固定ページ一覧、管理者パネル、インデックスのエントリーカードに表示するPVの取得元を選択します。アクセス集計ダッシュボードでは常にテーマ独自の"
+"データを使用します。"
+msgstr ""
+"Wähle die Quelle für die Seitenaufrufe in den Beitrags- und Seitenlisten, "
+"im Administrationsbereich und auf den Beitragskarten der Übersichtsseiten. "
+"Das Analyse-Dashboard verwendet immer die Daten des Themes."
 
 #: lib/page-settings/admin-funcs.php:167
 msgid "JetpackからPVを取得できません。「アクセス集計方法」を「テーマ独自」に変更するか、Jetpackの統計機能を有効にしてください。"
-msgstr "Die Seitenaufrufe konnten nicht von Jetpack abgerufen werden. Wähle unter „Zugriffsstatistikmethode“ die Option „Theme-eigene“ oder aktiviere die Jetpack-Statistiken."
+msgstr ""
+"Die Seitenaufrufe konnten nicht von Jetpack abgerufen werden. Wähle unter "
+"„Zugriffsstatistikmethode“ die Option „Theme-eigene“ oder aktiviere die "
+"Jetpack-Statistiken."
 
 #: lib/page-settings/ads-forms.php:11
 msgid "広告設定"
