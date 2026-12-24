@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"Project-Id-Version: Cocoon 2.9.7.5\n"
+"Project-Id-Version: Cocoon 2.9.8\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/theme/cocoon\n"
 "X-Generator: WP-CLI 3.0.1\n"
 
@@ -136,7 +136,7 @@ msgstr ""
 
 #: functions.php:640
 #: functions.php:641
-#: lib/admin.php:640
+#: lib/admin.php:662
 msgid "パターン一覧"
 msgstr ""
 
@@ -1338,7 +1338,7 @@ msgid "文字数"
 msgstr ""
 
 #: lib/admin.php:358
-#: lib/page-access/access-func.php:754
+#: lib/page-access/access-func.php:793
 #: lib/page-access/analytics/enqueue-func.php:137
 #: lib/page-access/analytics/render-func.php:455
 #: lib/page-access/analytics/render-func.php:1031
@@ -1353,75 +1353,90 @@ msgstr ""
 msgid "アイキャッチ"
 msgstr ""
 
-#: lib/admin.php:394
+#: lib/admin.php:387
+#: lib/utils.php:2689
+msgid "Cocoon："
+msgstr ""
+
+#: lib/admin.php:389
+#: lib/page-settings/admin-forms.php:328
+msgid "アクセス集計方法"
+msgstr ""
+
+#: lib/admin.php:391
+#: lib/page-settings/admin-forms.php:333
+msgid "※テーマのアクセス集計が有効になっていません。"
+msgstr ""
+
+#: lib/admin.php:418
 msgid "　題："
 msgstr ""
 
-#: lib/admin.php:402
+#: lib/admin.php:426
 msgid "本文："
 msgstr ""
 
-#: lib/admin.php:428
+#: lib/admin.php:450
 msgid "日："
 msgstr ""
 
-#: lib/admin.php:436
+#: lib/admin.php:458
 msgid "週："
 msgstr ""
 
-#: lib/admin.php:444
+#: lib/admin.php:466
 msgid "月："
 msgstr ""
 
-#: lib/admin.php:452
+#: lib/admin.php:474
 msgid "全："
 msgstr ""
 
-#: lib/admin.php:537
+#: lib/admin.php:559
 #: lib/tinymce/shortcodes.php:48
 #: blocks/src/toolbutton/dropdown-shortcodes.js:312
 msgid "ショートコード"
 msgstr ""
 
-#: lib/admin.php:625
+#: lib/admin.php:647
 #: lib/page-settings/admin-forms.php:24
 msgid "管理メニュー"
 msgstr ""
 
-#: lib/admin.php:631
+#: lib/admin.php:653
 #: lib/page-access/analytics/render-func.php:228
 #: tmp/admin-panel.php:31
 msgid "ダッシュボード"
 msgstr ""
 
-#: lib/admin.php:632
+#: lib/admin.php:654
 #: lib/shortcodes.php:528
 msgid "投稿一覧"
 msgstr ""
 
-#: lib/admin.php:633
+#: lib/admin.php:655
 msgid "固定ページ一覧"
 msgstr ""
 
-#: lib/admin.php:634
+#: lib/admin.php:656
 msgid "メディア一覧"
 msgstr ""
 
-#: lib/admin.php:635
+#: lib/admin.php:657
 msgid "テーマ"
 msgstr ""
 
-#: lib/admin.php:645
+#: lib/admin.php:667
 msgid "カスタマイズ"
 msgstr ""
 
-#: lib/admin.php:646
+#: lib/admin.php:668
 #: lib/page-settings/settings-tabs.php:44
 #: skins/skin-made-in-heaven/lib/panel-color.php:68
 msgid "ウィジェット"
 msgstr ""
 
-#: lib/admin.php:647
+#: lib/admin.php:669
 #: skins/skin-made-in-heaven/lib/hook-wp.php:712
 #: skins/skin-made-in-heaven/lib/panel-color.php:75
 #: tmp/mobile-navi-button.php:21
@@ -1429,25 +1444,25 @@ msgstr ""
 msgid "メニュー"
 msgstr ""
 
-#: lib/admin.php:648
+#: lib/admin.php:670
 msgid "テーマの編集"
 msgstr ""
 
-#: lib/admin.php:649
+#: lib/admin.php:671
 msgid "プラグイン一覧"
 msgstr ""
 
-#: lib/admin.php:693
+#: lib/admin.php:715
 msgid "すべてのユーザー"
 msgstr ""
 
-#: lib/admin.php:749
+#: lib/admin.php:771
 #: blocks/src/block/info-list/edit.js:75
 msgid "カテゴリー検索"
 msgstr ""
 
-#: lib/admin.php:809
-#: lib/admin.php:823
+#: lib/admin.php:831
+#: lib/admin.php:845
 msgid "Excerpt"
 msgstr ""
 
@@ -2301,8 +2316,8 @@ msgid "ページ内容が類似もしくは重複しているURLが複数存在�
 msgstr ""
 
 #: lib/custom-fields/seo-field.php:159
-#: lib/html-forms.php:555
-#: lib/html-forms.php:621
+#: lib/html-forms.php:556
+#: lib/html-forms.php:622
 #: lib/page-settings/skin-forms.php:67
 msgid "詳細設定"
 msgstr ""
@@ -2354,12 +2369,12 @@ msgstr ""
 
 #: lib/custom-fields/update-field.php:88
 #: lib/custom-fields/update-field.php:90
-#: lib/page-access/access-func.php:782
+#: lib/page-access/access-func.php:821
 msgid "年"
 msgstr ""
 
 #: lib/custom-fields/update-field.php:92
-#: lib/page-access/access-func.php:781
+#: lib/page-access/access-func.php:820
 #: lib/page-access/analytics/dashboard-page.php:195
 #: lib/page-access/analytics/enqueue-func.php:98
 msgid "月"
@@ -2367,8 +2382,8 @@ msgstr ""
 
 #: lib/custom-fields/update-field.php:102
 #: lib/custom-fields/update-field.php:104
-#: lib/page-access/access-func.php:755
-#: lib/page-access/access-func.php:779
+#: lib/page-access/access-func.php:794
+#: lib/page-access/access-func.php:818
 #: lib/page-access/analytics/dashboard-page.php:193
 #: lib/page-access/analytics/enqueue-func.php:97
 #: lib/page-access/analytics/enqueue-func.php:142
@@ -2645,76 +2660,76 @@ msgstr ""
 msgid "XML"
 msgstr ""
 
-#: lib/html-forms.php:310
+#: lib/html-forms.php:311
 msgid "解説ページ"
 msgstr ""
 
-#: lib/html-forms.php:411
+#: lib/html-forms.php:412
 msgid "タイトル検索"
 msgstr ""
 
-#: lib/html-forms.php:415
+#: lib/html-forms.php:416
 msgid "タイトル昇順"
 msgstr ""
 
-#: lib/html-forms.php:416
+#: lib/html-forms.php:417
 msgid "タイトル降順"
 msgstr ""
 
-#: lib/html-forms.php:417
+#: lib/html-forms.php:418
 msgid "作成日昇順"
 msgstr ""
 
-#: lib/html-forms.php:418
+#: lib/html-forms.php:419
 msgid "作成日降順"
 msgstr ""
 
-#: lib/html-forms.php:419
+#: lib/html-forms.php:420
 msgid "編集日昇順"
 msgstr ""
 
-#: lib/html-forms.php:420
+#: lib/html-forms.php:421
 msgid "編集日降順"
 msgstr ""
 
-#: lib/html-forms.php:424
+#: lib/html-forms.php:425
 msgid "抽出"
 msgstr ""
 
-#: lib/html-forms.php:561
-#: lib/html-forms.php:627
+#: lib/html-forms.php:562
+#: lib/html-forms.php:628
 msgid "フォーマット（広告ユニット）"
 msgstr ""
 
-#: lib/html-forms.php:565
-#: lib/html-forms.php:630
+#: lib/html-forms.php:566
+#: lib/html-forms.php:631
 #: lib/widgets/ad.php:79
 #: lib/widgets/mobile-ad.php:79
 #: lib/widgets/pc-ad.php:83
 msgid "広告ラベルを表示する"
 msgstr ""
 
-#: lib/html-forms.php:572
+#: lib/html-forms.php:573
 msgid "広告の表示数を制御する"
 msgstr ""
 
-#: lib/html-forms.php:574
+#: lib/html-forms.php:575
 msgid "先頭から"
 msgstr ""
 
-#: lib/html-forms.php:576
+#: lib/html-forms.php:577
 msgid "個まで"
 msgstr ""
 
-#: lib/html-forms.php:578
+#: lib/html-forms.php:579
 msgid "※-1で全てのH2見出し手前に広告を挿入"
 msgstr ""
 
-#: lib/html-forms.php:608
+#: lib/html-forms.php:609
 msgid "入力済"
 msgstr ""
 
-#: lib/html-forms.php:610
+#: lib/html-forms.php:611
 #: blocks/src/block/balloon/edit.js:24
 #: blocks/src/old/balloon-1/block.js:22
 #: blocks/src/old/balloon-2/block.js:29
@@ -2725,40 +2740,40 @@ msgstr ""
 msgid "未入力"
 msgstr ""
 
-#: lib/html-forms.php:649
+#: lib/html-forms.php:650
 #: skins/skin-made-in-heaven/lib/hook-wp.php:847
 #: blocks/src/block/cta/edit.js:130
 msgid "選択"
 msgstr ""
 
-#: lib/html-forms.php:650
+#: lib/html-forms.php:651
 #: skins/skin-made-in-heaven/lib/function.php:144
 #: blocks/src/block/campaign/edit.js:89
 #: blocks/src/block/campaign/edit.js:126
 msgid "クリア"
 msgstr ""
 
-#: lib/html-forms.php:653
+#: lib/html-forms.php:654
 msgid "選択中の画像"
 msgstr ""
 
-#: lib/html-forms.php:657
+#: lib/html-forms.php:658
 msgid "大きな画像は縮小して表示されます。"
 msgstr ""
 
-#: lib/html-forms.php:678
+#: lib/html-forms.php:679
 msgid "画像を選択してください。"
 msgstr ""
 
-#: lib/html-forms.php:686
+#: lib/html-forms.php:687
 msgid "画像の選択"
 msgstr ""
 
-#: lib/html-forms.php:839
+#: lib/html-forms.php:840
 msgid "フロントページのみ"
 msgstr ""
 
-#: lib/html-forms.php:840
+#: lib/html-forms.php:841
 #: lib/page-settings/settings-tabs.php:23
 #: lib/page-settings/sns-follow-forms.php:91
 #: lib/page-settings/sns-share-forms-bottom.php:95
@@ -2767,7 +2782,7 @@ msgstr ""
 msgid "投稿"
 msgstr ""
 
-#: lib/html-forms.php:841
+#: lib/html-forms.php:842
 #: lib/page-settings/about-forms.php:82
 #: lib/page-settings/settings-tabs.php:24
 #: lib/page-settings/sns-follow-forms.php:94
@@ -2779,135 +2794,135 @@ msgstr ""
 msgid "固定ページ"
 msgstr ""
 
-#: lib/html-forms.php:842
+#: lib/html-forms.php:843
 msgid "カテゴリー一覧"
 msgstr ""
 
-#: lib/html-forms.php:843
+#: lib/html-forms.php:844
 msgid "タグ一覧"
 msgstr ""
 
-#: lib/html-forms.php:844
+#: lib/html-forms.php:845
 msgid "著者一覧"
 msgstr ""
 
-#: lib/html-forms.php:845
+#: lib/html-forms.php:846
 msgid "アーカイブ一覧"
 msgstr ""
 
-#: lib/html-forms.php:846
+#: lib/html-forms.php:847
 msgid "検索結果一覧"
 msgstr ""
 
-#: lib/html-forms.php:847
+#: lib/html-forms.php:848
 #: lib/page-settings/settings-tabs.php:40
 #: lib/widget-areas.php:501
 msgid "404ページ"
 msgstr ""
 
-#: lib/html-forms.php:852
+#: lib/html-forms.php:853
 msgid "AMPページ"
 msgstr ""
 
-#: lib/html-forms.php:855
+#: lib/html-forms.php:856
 msgid "wpForoページ"
 msgstr ""
 
-#: lib/html-forms.php:858
+#: lib/html-forms.php:859
 msgid "bbPressページ"
 msgstr ""
 
-#: lib/html-forms.php:861
+#: lib/html-forms.php:862
 msgid "BuddyPressページ"
 msgstr ""
 
-#: lib/html-forms.php:864
+#: lib/html-forms.php:865
 msgid "プラグインフォーラムページ（bbPress、BuddyPress、wpForo）"
 msgstr ""
 
-#: lib/html-forms.php:923
+#: lib/html-forms.php:924
 msgid "投稿ID入力"
 msgstr ""
 
-#: lib/html-forms.php:924
-#: lib/html-forms.php:944
-#: lib/html-forms.php:964
+#: lib/html-forms.php:925
+#: lib/html-forms.php:945
+#: lib/html-forms.php:965
 msgid "例：111,222,333"
 msgstr ""
 
-#: lib/html-forms.php:925
+#: lib/html-forms.php:926
 msgid "投稿IDをカンマ区切りで入力してください。"
 msgstr ""
 
-#: lib/html-forms.php:943
+#: lib/html-forms.php:944
 msgid "固定ページID入力"
 msgstr ""
 
-#: lib/html-forms.php:945
+#: lib/html-forms.php:946
 msgid "固定ページIDをカンマ区切りで入力してください。"
 msgstr ""
 
-#: lib/html-forms.php:963
+#: lib/html-forms.php:964
 msgid "タグID入力"
 msgstr ""
 
-#: lib/html-forms.php:965
+#: lib/html-forms.php:966
 msgid "タグIDをカンマ区切りで入力してください。"
 msgstr ""
 
-#: lib/html-forms.php:1003
+#: lib/html-forms.php:1004
 msgid "現在、「カスタム投稿タイプ」は存在しません。"
 msgstr ""
 
-#: lib/html-forms.php:1019
+#: lib/html-forms.php:1020
 #: tmp/admin-panel.php:39
 msgid "WLWで編集"
 msgstr ""
 
-#: lib/html-forms.php:1103
+#: lib/html-forms.php:1104
 msgid "人気記事は見つかりませんでした。"
 msgstr ""
 
-#: lib/html-forms.php:1351
-#: lib/html-forms.php:1918
+#: lib/html-forms.php:1352
+#: lib/html-forms.php:1919
 msgid "記事は見つかりませんでした。"
 msgstr ""
 
 #. translators: %s: author's display name
-#: lib/html-forms.php:1475
+#: lib/html-forms.php:1476
 #, php-format
 msgid "Posts by %s"
 msgstr ""
 
-#: lib/html-forms.php:1479
+#: lib/html-forms.php:1480
 msgid "NO USER"
 msgstr ""
 
-#: lib/html-forms.php:1518
+#: lib/html-forms.php:1519
 msgid "管理者用エラーメッセージ"
 msgstr ""
 
-#: lib/html-forms.php:1761
+#: lib/html-forms.php:1762
 msgid "おすすめ"
 msgstr ""
 
-#: lib/html-forms.php:1764
+#: lib/html-forms.php:1765
 msgid "新着"
 msgstr ""
 
-#: lib/html-forms.php:1767
+#: lib/html-forms.php:1768
 msgid "注目"
 msgstr ""
 
-#: lib/html-forms.php:1770
+#: lib/html-forms.php:1771
 msgid "必見"
 msgstr ""
 
-#: lib/html-forms.php:1773
+#: lib/html-forms.php:1774
 msgid "お得"
 msgstr ""
 
-#: lib/html-forms.php:1829
+#: lib/html-forms.php:1830
 #: lib/shortcodes.php:1074
 #: lib/widgets/info-list.php:19
 #: lib/widgets/info-list.php:96
@@ -3047,15 +3062,15 @@ msgstr ""
 msgid "キャッシュ削除"
 msgstr ""
 
-#: lib/original-menu.php:72
-#: lib/original-menu.php:85
-#: lib/original-menu.php:98
-#: lib/original-menu.php:111
-#: lib/original-menu.php:124
-#: lib/original-menu.php:137
-#: lib/original-menu.php:150
-#: lib/original-menu.php:163
-#: lib/original-menu.php:176
+#: lib/original-menu.php:76
+#: lib/original-menu.php:89
+#: lib/original-menu.php:102
+#: lib/original-menu.php:115
+#: lib/original-menu.php:128
+#: lib/original-menu.php:141
+#: lib/original-menu.php:154
+#: lib/original-menu.php:167
+#: lib/original-menu.php:180
 #: lib/page-access/analytics/dashboard-page.php:12
 #: lib/page-access/analytics/export-func.php:296
 msgid "このページにアクセスする管理者権限がありません。"
@@ -3066,6 +3081,7 @@ msgid "テーマ独自のアクセス集計機能の設定です。"
 msgstr ""
 
 #: lib/page-access/access-forms.php:30
+#: lib/page-settings/admin-funcs.php:175
 msgid "アクセス集計を有効にする"
 msgstr ""
 
@@ -3183,29 +3199,29 @@ msgstr ""
 msgid "設定間隔ごとに新しいキャッシュを生成します"
 msgstr ""
 
-#: lib/page-access/access-func.php:721
+#: lib/page-access/access-func.php:760
 msgid "アクセス推移 (Cocoon)"
 msgstr ""
 
-#: lib/page-access/access-func.php:753
+#: lib/page-access/access-func.php:792
 msgid "PV数"
 msgstr ""
 
-#: lib/page-access/access-func.php:756
+#: lib/page-access/access-func.php:795
 #: lib/page-access/analytics/enqueue-func.php:143
 msgid "日数"
 msgstr ""
 
-#: lib/page-access/access-func.php:757
+#: lib/page-access/access-func.php:796
 #: lib/page-access/analytics/enqueue-func.php:144
 msgid "部分週"
 msgstr ""
 
-#: lib/page-access/access-func.php:758
+#: lib/page-access/access-func.php:797
 msgid "集計データがまだありません。"
 msgstr ""
 
-#: lib/page-access/access-func.php:759
+#: lib/page-access/access-func.php:798
 #: lib/page-access/analytics/export-func.php:96
 #: lib/page-access/analytics/export-func.php:100
 #: lib/page-access/analytics/export-func.php:235
@@ -3216,22 +3232,22 @@ msgstr ""
 msgid "データの取得に失敗しました。"
 msgstr ""
 
-#: lib/page-access/access-func.php:780
+#: lib/page-access/access-func.php:819
 #: lib/page-access/analytics/dashboard-page.php:194
 msgid "週"
 msgstr ""
 
-#: lib/page-access/access-func.php:789
+#: lib/page-access/access-func.php:828
 #: lib/page-access/analytics/enqueue-func.php:158
 #: lib/page-settings/_top-page.php:188
 msgid "読み込み中..."
 msgstr ""
 
-#: lib/page-access/access-func.php:801
+#: lib/page-access/access-func.php:840
 msgid "人気記事 TOP5"
 msgstr ""
 
-#: lib/page-access/access-func.php:819
+#: lib/page-access/access-func.php:858
 msgid "アクセス集計の詳細を見る"
 msgstr ""
 
@@ -3468,7 +3484,7 @@ msgstr ""
 #: lib/page-access/analytics/dashboard-page.php:383
 #: lib/page-affiliate-tag/form.php:30
 #: lib/page-func-text/form.php:30
-#: lib/page-item-ranking/form.php:80
+#: lib/page-item-ranking/form.php:107
 #: lib/page-settings/appeal-forms.php:111
 #: lib/page-settings/settings-tabs.php:17
 #: lib/page-speech-balloon/form.php:49
@@ -4091,7 +4107,7 @@ msgid "集計結果の transient キャッシュを一括削除します。"
 msgstr ""
 
 #: lib/page-access/analytics/settings-forms.php:91
-#: lib/page-item-ranking/form.php:111
+#: lib/page-item-ranking/form.php:140
 #: lib/page-speed-up/_top-page.php:51
 msgid "変更を保存"
 msgstr ""
@@ -4891,7 +4907,7 @@ msgid "Cron遅延: %s"
 msgstr ""
 
 #: lib/page-access/click-analytics/settings-form.php:55
-#: lib/page-item-ranking/form.php:134
+#: lib/page-item-ranking/form.php:163
 #: lib/page-settings/amp-forms.php:54
 #: lib/page-settings/blogcard-in-forms.php:102
 #: lib/page-settings/image-forms.php:103
@@ -4953,7 +4969,7 @@ msgstr ""
 #: lib/page-affiliate-tag/form.php:34
 #: lib/page-func-text/form.php:30
 #: lib/page-func-text/form.php:34
-#: lib/page-item-ranking/form.php:80
+#: lib/page-item-ranking/form.php:107
 #: lib/page-speech-balloon/form.php:49
 #: lib/page-speech-balloon/form.php:73
 msgid "（※必須）"
@@ -4986,21 +5002,21 @@ msgstr ""
 
 #: lib/page-affiliate-tag/form.php:41
 #: lib/page-func-text/form.php:40
-#: lib/page-item-ranking/form.php:87
+#: lib/page-item-ranking/form.php:114
 #: lib/page-speech-balloon/form.php:141
 msgid "エディターのリストに表示する"
 msgstr ""
 
 #: lib/page-affiliate-tag/form.php:42
 #: lib/page-func-text/form.php:41
-#: lib/page-item-ranking/form.php:88
+#: lib/page-item-ranking/form.php:115
 #: lib/page-speech-balloon/form.php:142
 msgid "エディターのドロップダウンリストに表示しなくて良い場合は、無効にしてください。"
 msgstr ""
 
 #: lib/page-affiliate-tag/form.php:46
 #: lib/page-func-text/form.php:45
-#: lib/page-item-ranking/form.php:91
+#: lib/page-item-ranking/form.php:118
 #: lib/page-speech-balloon/form.php:152
 msgid "保存"
 msgstr ""
@@ -5044,7 +5060,7 @@ msgstr ""
 
 #: lib/page-affiliate-tag/list.php:88
 #: lib/page-func-text/list.php:88
-#: lib/page-item-ranking/form.php:251
+#: lib/page-item-ranking/form.php:280
 #: lib/page-item-ranking/list.php:102
 #: lib/page-speech-balloon/list.php:108
 #: blocks/src/block/cta/edit.js:143
@@ -5065,7 +5081,7 @@ msgstr ""
 #: lib/page-func-text/posts-delete.php:25
 #: lib/page-func-text/posts.php:50
 #: lib/page-item-ranking/posts-delete.php:24
-#: lib/page-item-ranking/posts.php:89
+#: lib/page-item-ranking/posts.php:83
 #: lib/page-speech-balloon/posts-delete.php:24
 #: lib/page-speech-balloon/posts.php:50
 msgid "入力内容が不正です。"
@@ -5087,7 +5103,7 @@ msgstr ""
 
 #: lib/page-affiliate-tag/posts.php:40
 #: lib/page-func-text/posts.php:44
-#: lib/page-item-ranking/posts.php:80
+#: lib/page-item-ranking/posts.php:74
 #: lib/page-speech-balloon/posts.php:41
 msgid "タイトルが入力されていません。"
 msgstr ""
@@ -5286,7 +5302,13 @@ msgstr ""
 msgid "ランキングを作成します。次のランキングを入力するには保存ボタンを押してください。"
 msgstr ""
 
-#: lib/page-item-ranking/form.php:32
+#: lib/page-item-ranking/form.php:15
+#: lib/page-item-ranking/form.php:52
+#: lib/page-item-ranking/posts.php:67
+msgid "ランキングを更新できませんでした。"
+msgstr ""
+
+#: lib/page-item-ranking/form.php:19
 #: lib/page-settings/comment-forms.php:24
 #: lib/page-settings/mobile-buttons-forms.php:25
 #: lib/page-settings/skin-forms.php:142
@@ -5296,155 +5318,155 @@ msgstr ""
 msgid "プレビュー"
 msgstr ""
 
-#: lib/page-item-ranking/form.php:82
+#: lib/page-item-ranking/form.php:109
 msgid "タイトルを入力"
 msgstr ""
 
-#: lib/page-item-ranking/form.php:83
+#: lib/page-item-ranking/form.php:110
 msgid "ランキングを識別するためのタイトルを入力してください。"
 msgstr ""
 
-#: lib/page-item-ranking/form.php:111
+#: lib/page-item-ranking/form.php:140
 msgid "追加"
 msgstr ""
 
-#: lib/page-item-ranking/form.php:124
+#: lib/page-item-ranking/form.php:153
 msgid "商品名等、見出しとなる名前を入力してください（※必須）"
 msgstr ""
 
-#: lib/page-item-ranking/form.php:125
+#: lib/page-item-ranking/form.php:154
 msgid "項目の名前です。タグ・ショートコード入力も可能です。"
 msgstr ""
 
-#: lib/page-item-ranking/form.php:131
+#: lib/page-item-ranking/form.php:160
 #: lib/utils.php:1103
 msgid "評価："
 msgstr ""
 
-#: lib/page-item-ranking/form.php:135
+#: lib/page-item-ranking/form.php:164
 msgid "0"
 msgstr ""
 
-#: lib/page-item-ranking/form.php:136
+#: lib/page-item-ranking/form.php:165
 msgid "0.5"
 msgstr ""
 
-#: lib/page-item-ranking/form.php:137
+#: lib/page-item-ranking/form.php:166
 msgid "1"
 msgstr ""
 
-#: lib/page-item-ranking/form.php:138
+#: lib/page-item-ranking/form.php:167
 msgid "1.5"
 msgstr ""
 
-#: lib/page-item-ranking/form.php:139
+#: lib/page-item-ranking/form.php:168
 msgid "2"
 msgstr ""
 
-#: lib/page-item-ranking/form.php:140
+#: lib/page-item-ranking/form.php:169
 msgid "2.5"
 msgstr ""
 
-#: lib/page-item-ranking/form.php:141
+#: lib/page-item-ranking/form.php:170
 msgid "3"
 msgstr ""
 
-#: lib/page-item-ranking/form.php:142
+#: lib/page-item-ranking/form.php:171
 msgid "3.5"
 msgstr ""
 
-#: lib/page-item-ranking/form.php:143
+#: lib/page-item-ranking/form.php:172
 msgid "4"
 msgstr ""
 
-#: lib/page-item-ranking/form.php:144
+#: lib/page-item-ranking/form.php:173
 msgid "4.5"
 msgstr ""
 
-#: lib/page-item-ranking/form.php:145
+#: lib/page-item-ranking/form.php:174
 msgid "5"
 msgstr ""
 
-#: lib/page-item-ranking/form.php:149
+#: lib/page-item-ranking/form.php:178
 msgid "商品等を星の数で評価します。「なし」を選択した場合は表示されません。"
 msgstr ""
 
-#: lib/page-item-ranking/form.php:155
+#: lib/page-item-ranking/form.php:184
 msgid "画像・バナータグ"
 msgstr ""
 
-#: lib/page-item-ranking/form.php:157
+#: lib/page-item-ranking/form.php:186
 msgid "商品画像、もしくはバナーのタグを入力してください。ショートコード入力も可能です。"
 msgstr ""
 
-#: lib/page-item-ranking/form.php:158
+#: lib/page-item-ranking/form.php:187
 msgid "イメージ画像のタグを入力してください。※入力していない場合は表示されません。"
 msgstr ""
 
-#: lib/page-item-ranking/form.php:163
+#: lib/page-item-ranking/form.php:192
 msgid "説明文（※必須）"
 msgstr ""
 
-#: lib/page-item-ranking/form.php:165
+#: lib/page-item-ranking/form.php:194
 msgid "商品等の説明文を入力してください。"
 msgstr ""
 
-#: lib/page-item-ranking/form.php:166
+#: lib/page-item-ranking/form.php:195
 msgid "紹介文を入力してください。タグ・ショートコード入力も可能です。"
 msgstr ""
 
-#: lib/page-item-ranking/form.php:173
+#: lib/page-item-ranking/form.php:202
 msgid "詳細ページURL"
 msgstr ""
 
-#: lib/page-item-ranking/form.php:175
-#: lib/page-item-ranking/form.php:183
+#: lib/page-item-ranking/form.php:204
+#: lib/page-item-ranking/form.php:212
 #: lib/page-settings/notice-forms.php:66
 msgid "http://"
 msgstr ""
 
-#: lib/page-item-ranking/form.php:176
+#: lib/page-item-ranking/form.php:205
 msgid "詳細ページへリンクするためのURLを入力してください。"
 msgstr ""
 
-#: lib/page-item-ranking/form.php:181
+#: lib/page-item-ranking/form.php:210
 msgid "公式ページURL"
 msgstr ""
 
-#: lib/page-item-ranking/form.php:184
+#: lib/page-item-ranking/form.php:213
 msgid "公式ページ等のURLを入力してください。「リンクタグ」と双方入力されている場合はこちらが優先されます。"
 msgstr ""
 
-#: lib/page-item-ranking/form.php:187
+#: lib/page-item-ranking/form.php:216
 msgid "タグで入力"
 msgstr ""
 
-#: lib/page-item-ranking/form.php:189
+#: lib/page-item-ranking/form.php:218
 msgid "リンクタグ"
 msgstr ""
 
-#: lib/page-item-ranking/form.php:191
+#: lib/page-item-ranking/form.php:220
 msgid "公式ページ等のリンク（アフィリエイト）タグを入力してください。"
 msgstr ""
 
-#: lib/page-item-ranking/form.php:192
+#: lib/page-item-ranking/form.php:221
 msgid "アフィリエイトタグを直接入力する場合。タグ変更が無効なASP用設定です。ショートコードも入力できます。"
 msgstr ""
 
-#: lib/page-item-ranking/form.php:220
+#: lib/page-item-ranking/form.php:249
 msgid "アイテムを上に移動"
 msgstr ""
 
-#: lib/page-item-ranking/form.php:235
+#: lib/page-item-ranking/form.php:264
 msgid "アイテムを下に移動"
 msgstr ""
 
-#: lib/page-item-ranking/form.php:251
+#: lib/page-item-ranking/form.php:280
 #: lib/_defins.php:404
 msgid "本当に削除してもいいですか？"
 msgstr ""
 
-#: lib/page-item-ranking/item-ranking-func.php:361
+#: lib/page-item-ranking/item-ranking-func.php:468
 #: lib/shortcodes-amazon.php:428
 #: lib/shortcodes-amazon.php:431
 #: lib/shortcodes-amazon.php:434
@@ -5454,8 +5476,16 @@ msgstr ""
 msgid "詳細ページ"
 msgstr ""
 
-#: lib/page-item-ranking/item-ranking-func.php:372
+#: lib/page-item-ranking/item-ranking-func.php:479
 msgid "公式ページ"
+msgstr ""
+
+#: lib/page-item-ranking/item-ranking-func.php:526
+msgid "今回受信した入力（未保存）"
+msgstr ""
+
+#: lib/page-item-ranking/item-ranking-func.php:527
+msgid "以下の入力を控えて、画面に表示される最新の内容を確認してください。受信できなかった入力は復元できません。"
 msgstr ""
 
 #: lib/page-item-ranking/list.php:38
@@ -5479,49 +5509,37 @@ msgstr ""
 msgid "ランキングへの削除に失敗しました。"
 msgstr ""
 
-#: lib/page-item-ranking/posts.php:38
+#: lib/page-item-ranking/posts.php:45
 msgid "ランキングを新規作成しました。"
 msgstr ""
 
-#: lib/page-item-ranking/posts.php:40
+#: lib/page-item-ranking/posts.php:47
 msgid "「名前」と「説明文」は必須入力項目です。"
 msgstr ""
 
-#: lib/page-item-ranking/posts.php:42
+#: lib/page-item-ranking/posts.php:49
 msgid "ランキングを新規作成できませんでした。"
 msgstr ""
 
-#: lib/page-item-ranking/posts.php:57
+#: lib/page-item-ranking/posts.php:61
 #, php-format
 msgid "%d位のアイテムは、「名前」や「説明文」が入力されていないため追加保存は行っていません。"
 msgstr ""
 
-#: lib/page-item-ranking/posts.php:69
+#: lib/page-item-ranking/posts.php:65
 msgid "ランキングを更新しました。"
 msgstr ""
 
-#: lib/page-item-ranking/posts.php:71
-msgid "ランキングを更新できませんでした。"
+#: lib/page-item-ranking/posts.php:77
+msgid "ランキングアイテムが作成されていません。"
 msgstr ""
 
-#: lib/page-item-ranking/item-ranking-func.php:526
-msgid "今回受信した入力（未保存）"
-msgstr ""
-
-#: lib/page-item-ranking/item-ranking-func.php:527
-msgid "以下の入力を控えて、画面に表示される最新の内容を確認してください。受信できなかった入力は復元できません。"
+#: lib/page-item-ranking/posts.php:80
+msgid "アイテムカウントが設定されていません。"
 msgstr ""
 
 #: lib/page-item-ranking/posts.php:97
 msgid "別の画面でランキングが変更されました。今回の入力は保存していません。最新の内容を確認してください。"
-msgstr ""
-
-#: lib/page-item-ranking/posts.php:83
-msgid "ランキングアイテムが作成されていません。"
-msgstr ""
-
-#: lib/page-item-ranking/posts.php:86
-msgid "アイテムカウントが設定されていません。"
 msgstr ""
 
 #: lib/page-settings/404-forms.php:13
@@ -6240,27 +6258,19 @@ msgstr ""
 msgid "インデックスページのエントリーカードごとにPV数を表示します。集計方法がJetpackの場合は、初回アクセス時に情報取得に時間がかかります。"
 msgstr ""
 
-#: lib/page-settings/admin-forms.php:328
-msgid "アクセス集計方法"
-msgstr ""
-
-#: lib/page-settings/admin-forms.php:333
-msgid "※テーマのアクセス集計が有効になっていません。"
-msgstr ""
-
-#: lib/page-settings/admin-forms.php:339
-msgid "※Jetpackの統計機能を利用できません。"
-msgstr ""
-
-#: lib/page-settings/admin-forms.php:341
+#: lib/page-settings/admin-forms.php:330
 msgid "テーマ独自"
 msgstr ""
 
-#: lib/page-settings/admin-forms.php:342
+#: lib/page-settings/admin-forms.php:338
 msgid "Jetpack"
 msgstr ""
 
-#: lib/page-settings/admin-forms.php:349
+#: lib/page-settings/admin-forms.php:340
+msgid "※Jetpackの統計機能を利用できません。"
+msgstr ""
+
+#: lib/page-settings/admin-forms.php:350
 msgid "投稿一覧・固定ページ一覧、管理者パネル、インデックスのエントリーカードに表示するPVの取得元を選択します。アクセス集計ダッシュボードでは常にテーマ独自のデータを使用します。"
 msgstr ""
 
@@ -14571,10 +14581,6 @@ msgstr ""
 
 #: lib/utils.php:1110
 msgid "スキン制御"
-msgstr ""
-
-#: lib/utils.php:2689
-msgid "Cocoon："
 msgstr ""
 
 #: lib/utils.php:2690
