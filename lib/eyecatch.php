@@ -27,7 +27,8 @@ function sanitize_post_title($post_title) {
     '/[\x{1FA70}-\x{1FAFF}]/u', // 装飾用記号補助
     '/[\x{2600}-\x{26FF}]/u'    // その他のシンボル
   ], '', $post_title);
-  return $post_title;
+  // 絵文字の除去後に半角・全角空白しか残らないタイトルの除外
+  return preg_match('/\S/u', $post_title) ? $post_title : '';
 }
 endif;
 
@@ -38,11 +39,28 @@ function get_dynamic_featured_image_size($canvas_size, $parts_size) {
 }
 endif;
 
+// アイキャッチとSNS画像に共通の投稿者情報の取得
+if ( !function_exists( 'cocoon_get_dynamic_image_author' ) ):
+function cocoon_get_dynamic_image_author($post_id) {
+  // 非表示時の投稿者情報とアバター画像の取得の省略
+  if (!apply_filters('cocoon_dynamic_image_show_author', true, $post_id)) {
+    return [];
+  }
+
+  $author_id = get_post_field('post_author', $post_id);
+  return [
+    'id' => $author_id,
+    'name' => get_the_author_meta('display_name', $author_id),
+    'avatar_url' => get_the_author_uploaded_avatar_url($author_id),
+  ];
+}
+endif;
+
 // GDライブラリを用いた動的画像生成関数
 if ( !function_exists( 'generate_dynamic_image' ) ):
-function generate_dynamic_image($post_id, $new_image_path, $width, $height) {
+function generate_dynamic_image($post_id, $new_image_path, $width, $height, $author = null) {
 
-  // 投稿タイトルと投稿者名を取得
+  // 投稿タイトルの取得
   $post_title = get_the_title($post_id);
 
   // タイトルが「自動下書き」の場合は画像を生成しない
@@ -52,17 +70,14 @@ function generate_dynamic_image($post_id, $new_image_path, $width, $height) {
 
   // タイトルの整形
   $post_title = sanitize_post_title($post_title);
-  if (!$post_title) {
+  if ($post_title === '') {
     return false;
   }
 
-  // 投稿者ID取得
-  $author_id = get_post_field('post_author', $post_id);
-  // 投稿者の表示名の取得
-  $author_name = get_the_author_meta('display_name', $author_id);
-  // 投稿者のアバター画像を取得
-  $avatar_url = get_the_author_uploaded_avatar_url($author_id);
-
+  // 画像生成関数を直接呼び出した場合の表示判定
+  if ($author === null) {
+    $author = cocoon_get_dynamic_image_author($post_id);
+  }
 
   // ベース画像の作成
   $image = imagecreatetruecolor($width, $height);
@@ -135,7 +150,7 @@ function generate_dynamic_image($post_id, $new_image_path, $width, $height) {
       $text_width = $box[2] - $box[0];
 
       // 行の幅が最大幅を超えた場合の処理
-      if ($text_width > $max_width && !empty(trim($current_line))) {
+      if ($text_width > $max_width && trim($current_line) !== '') {
         // はじめ括弧が行の最後に来る場合の処理
         if (preg_match('/^[\p{Ps}]/u', $word)) {
           $lines[] = trim($current_line);
@@ -172,7 +187,7 @@ function generate_dynamic_image($post_id, $new_image_path, $width, $height) {
               $box = imagettfbbox($font_size, 0, $font_path, $current_line . $part); // テキストのバウンディングボックスを取得
               $text_width = $box[2] - $box[0]; // テキストの幅を計算
               // テキストの幅が最大幅を超え、現在の行が空でないかを確認
-              if ($text_width > $max_width && !empty(trim($current_line))) {
+              if ($text_width > $max_width && trim($current_line) !== '') {
                 $lines[] = trim($current_line); // 現在の行を追加
                 $current_line = $part; // 新しい行を開始
               } else {
@@ -191,18 +206,27 @@ function generate_dynamic_image($post_id, $new_image_path, $width, $height) {
       }
     }
 
-    // 最後の行を追加
-    if (!empty(trim($current_line))) {
+    // 数字の「0」だけの行も残すための空文字との比較
+    if (trim($current_line) !== '') {
       $lines[] = trim($current_line);
     }
+    if (!$lines) {
+      return false;
+    }
 
-    // アバター画像の高さを考慮して最大行数を計算
+    // 投稿者の表示に応じたタイトルの最大行数の計算
     $line_space = get_dynamic_featured_image_size($width, 40);
-    $avatar_top_space = get_dynamic_featured_image_size($width, $line_space + 1);
-    $avatar_size = get_dynamic_featured_image_size($width, 82);
-    $avatar_margin = $margin + $avatar_top_space; // アバター画像の余白を考慮
-    $available_height = $height - $avatar_size - $avatar_margin;
-    $max_row = floor($available_height / ($font_size + $avatar_top_space)); // 行間を含めた行の高さで割る
+    $line_height = $font_size + $line_space;
+    if ($author) {
+      $avatar_top_space = get_dynamic_featured_image_size($width, $line_space + 1);
+      $avatar_size = get_dynamic_featured_image_size($width, 82);
+      $available_height = $height - $avatar_size - $margin - $avatar_top_space;
+      $max_row = floor($available_height / ($font_size + $avatar_top_space));
+    } else {
+      // 上下の枠と余白を除いた全領域の利用
+      $available_height = $height - 2 * ($border_width + $line_space);
+      $max_row = max(1, floor($available_height / $line_height));
+    }
 
     // 行数が最大行数を超える場合の処理
     if (count($lines) > $max_row) {
@@ -221,21 +245,29 @@ function generate_dynamic_image($post_id, $new_image_path, $width, $height) {
       $lines[$max_row - 1] = $last_line . $ellipsis;
     }
 
-    // 各行を描画
+    // 投稿者非表示時の文字の上下端に基づくタイトル全体の中央配置
     $y = get_dynamic_featured_image_size($width, 150);
+    if (!$author && $lines) {
+      $first_box = imagettfbbox($font_size, 0, $font_path, $lines[0]);
+      $last_box = imagettfbbox($font_size, 0, $font_path, $lines[count($lines) - 1]);
+      $last_baseline = (count($lines) - 1) * $line_height;
+      $y = (int) round(($height - $last_baseline - $first_box[7] - $last_box[1]) / 2);
+    }
     foreach ($lines as $line) {
       imagettftext($image, $font_size, 0, $margin, $y, $text_color, $font_path, $line);
-      $y += $font_size + $line_space; // 行間をさらに広く設定
+      $y += $line_height;
     }
 
-    if (empty($avatar_url)) {
-      $avatar_url = get_avatar_url($author_id, ['size' => $avatar_size]); // WordPressデフォルトのアバター画像を取得
+    // 投稿者を表示する場合のみアバター画像の読み込み
+    $avatar_image = false;
+    if ($author) {
+      $avatar_url = $author['avatar_url'] ?: get_avatar_url($author['id'], ['size' => $avatar_size]);
+      $avatar_path = url_to_local($avatar_url);
+      if (!file_exists($avatar_path)) {
+        $avatar_path = get_cocoon_template_directory() . '/images/anony.png';
+      }
+      $avatar_image = @imagecreatefromstring(file_get_contents($avatar_path));
     }
-    $avatar_path = url_to_local($avatar_url);
-    if (!file_exists($avatar_path)) {
-      $avatar_path = get_cocoon_template_directory() . '/images/anony.png'; // 自前のサーバーにない場合、'anony.png'を使用
-    }
-    $avatar_image = @imagecreatefromstring(file_get_contents($avatar_path));
 
     if ($avatar_image !== false) {
       // アバター画像のサイズを取得
@@ -275,7 +307,8 @@ function generate_dynamic_image($post_id, $new_image_path, $width, $height) {
         imagearc($image, (int)$center_x, (int)$center_y, (int)($avatar_size + $i), (int)($avatar_size + $i), 0, 360, $background_color);
       }
 
-      // 投稿者名を描画エリアに収まるように省略する
+      // 描画エリアに合わせた投稿者名の省略
+      $author_name = $author['name'];
       $author_name_font_size = get_dynamic_featured_image_size($width, 38);
       $max_author_name_width = $width - $avatar_x - $avatar_size - $border_width - $margin; // アバター画像の幅と余白を考慮
       $author_name_box = imagettfbbox($author_name_font_size, 0, $font_path, $author_name);
@@ -302,14 +335,16 @@ function generate_dynamic_image($post_id, $new_image_path, $width, $height) {
         }
       }
 
-      // 投稿者名をアバター画像の上下中央に配置し、さらに余白を追加
-      $author_text_y = $avatar_y + ($avatar_size / 2) + ($author_name_font_size / 3); // 6pxの余白を追加
+      // 従来の描画位置を保つための投稿者名の縦座標の整数化
+      $author_text_y = (int) ($avatar_y + ($avatar_size / 2) + ($author_name_font_size / 3));
       imagettftext($image, $author_name_font_size, 0, $avatar_x + $avatar_size + $border_width, $author_text_y, $text_color, $font_path, $author_name); // 余白を増やして30pxに設定
     }
   } else {
     // フォントファイルが見つからない場合の代替処理
     imagestring($image, 5, $margin, 150, $post_title, $text_color);
-    imagestring($image, 4, $margin, $height - $margin, $author_name, $text_color);
+    if ($author) {
+      imagestring($image, 4, $margin, $height - $margin, $author['name'], $text_color);
+    }
   }
 
   // 画像をアップロードディレクトリに保存
@@ -368,17 +403,14 @@ function generate_dynamic_featured_image($post_id) {
     return false;
   }
 
-  // 投稿タイトルと投稿者名を取得
-  $post_title = get_the_title($post_id);
-  // タイトルの整形
-  $post_title = sanitize_post_title($post_title);
+  // 描画できる文字がない場合の画像生成と既存画像の再利用の防止
+  $post_title = sanitize_post_title(get_the_title($post_id));
+  if ($post_title === '' || $post_title === __( 'Auto Draft' )) {
+    return false;
+  }
 
-  // 投稿者ID取得
-  $author_id = get_post_field('post_author', $post_id);
-  // 投稿者の表示名の取得
-  $author_name = get_the_author_meta('display_name', $author_id);
-  // 投稿者のアバター画像を取得
-  $avatar_url = get_the_author_uploaded_avatar_url($author_id);
+  // ファイル名と両画像の描画に使う投稿者情報の取得
+  $author = cocoon_get_dynamic_image_author($post_id);
 
   // 画像のサイズを設定
   $width = 1280;
@@ -387,19 +419,25 @@ function generate_dynamic_featured_image($post_id) {
 
   // アイキャッチ画像のパスを定義
   $upload_path = get_theme_featured_images_path();
-  $post_title_hash = md5($post_title . $avatar_url . $author_name . $width . 'x' . $height);
+  // 表示時は従来のファイル名を維持し、非表示時は投稿者に依存しない別名の使用
+  $post_title_hash = $author
+    ? md5($post_title . $author['avatar_url'] . $author['name'] . $width . 'x' . $height)
+    : md5($post_title . $width . 'x' . $height . '|title-only');
   $new_image_path = get_dynamic_image_path($post_id, $upload_path, $post_title_hash);
 
-  // すでにメディアに同じファイルが登録されている場合は処理を終了
-  $existing_attachment_id = attachment_url_to_postid($new_image_path);
-  if ($existing_attachment_id) {
-    set_post_thumbnail($post_id, $existing_attachment_id);
-    return;
+  // WordPressの添付ファイル検索用に保存先の絶対パスをURLへ変換
+  $image_url = content_url(substr($new_image_path, strlen(WP_CONTENT_DIR)));
+  $attachment_id = attachment_url_to_postid($image_url);
+  $sns_path = get_dynamic_image_path($post_id, get_theme_sns_images_path(), $post_title_hash);
+
+  // 登録済みの画像ファイルが消えている場合も同じメディアIDで復元
+  $needs_image = !$attachment_id || !is_file($new_image_path);
+  if ($needs_image && !generate_dynamic_image($post_id, $new_image_path, $width, $height, $author)) {
+    return false;
   }
 
-  // アイキャッチ画像生成に成功した場合、
-  if (generate_dynamic_image($post_id, $new_image_path, $width, $height)) {
-    // 画像をWordPressメディアライブラリに登録
+  // 同一ファイルを参照するメディアの重複登録の防止
+  if (!$attachment_id) {
     $attachment = [
       'post_mime_type' => 'image/png',
       'post_title'     => sanitize_file_name(basename($new_image_path)),
@@ -407,31 +445,26 @@ function generate_dynamic_featured_image($post_id) {
       'post_status'    => 'inherit',
     ];
 
-    // 画像をWordPressのメディアライブラリに添付ファイルとして登録
     $attachment_id = wp_insert_attachment($attachment, $new_image_path, $post_id);
-    require_once(ABSPATH . 'wp-admin/includes/image.php'); // メタデータ生成用のファイルを読み込む
-    $attachment_data = wp_generate_attachment_metadata($attachment_id, $new_image_path); // 添付ファイルのメタデータを生成
-    wp_update_attachment_metadata($attachment_id, $attachment_data); // メタデータを更新し、データベースに保存
-
-    // 投稿のアイキャッチ画像として設定
-    set_post_thumbnail($post_id, $attachment_id);
-
-
-
-    // Twitterカードのサムネイルのアスペクト比に準じた高さ
-    $width = 1200;
-    $height = 630;
-    // $height = floor($width * 630 / 1200);
-
-    // SNS画像のパスを定義
-    $upload_path = get_theme_sns_images_path();
-    $new_image_path = get_dynamic_image_path($post_id, $upload_path, $post_title_hash);
-
-    // SNS画像生成に成功した場合
-    if (generate_dynamic_image($post_id, $new_image_path, $width, $height)) {
-      return true;
+    if (!$attachment_id || is_wp_error($attachment_id)) {
+      return false;
     }
   }
+
+  // 画像の新規作成・復元時のみサムネイルとメタデータの生成
+  if ($needs_image) {
+    require_once ABSPATH . 'wp-admin/includes/image.php';
+    $attachment_data = wp_generate_attachment_metadata($attachment_id, $new_image_path);
+    wp_update_attachment_metadata($attachment_id, $attachment_data);
+  }
+
+  set_post_thumbnail($post_id, $attachment_id);
+
+  // アイキャッチの再利用時にSNS画像だけが欠けている場合の復元
+  if ($needs_image || !is_file($sns_path)) {
+    return generate_dynamic_image($post_id, $sns_path, 1200, 630, $author);
+  }
+  return true;
 }
 endif;
 

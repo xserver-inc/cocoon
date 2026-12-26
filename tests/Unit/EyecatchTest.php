@@ -88,6 +88,18 @@ class EyecatchTest extends TestCase
         $this->assertSame('', sanitize_post_title(''));
     }
 
+    /**
+     * 絵文字やHTMLエンティティの変換後に残る各種空白と数字のゼロの区別
+     */
+    public function test_sanitize_post_title_空白のみを除外してゼロを保持(): void
+    {
+        foreach ([" \t\n", '　', '😀 😁', '😀　😁', '&nbsp;'] as $title) {
+            $this->assertSame('', sanitize_post_title($title));
+        }
+        $this->assertSame('0', sanitize_post_title('0'));
+        $this->assertSame(' 0 ', sanitize_post_title('😀 0 😀'));
+    }
+
     public function test_sanitize_post_title_ASCII文字のみ(): void
     {
         $this->assertSame('Hello World', sanitize_post_title('Hello World'));
