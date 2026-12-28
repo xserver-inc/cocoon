@@ -12244,39 +12244,39 @@ msgstr "開啟閱讀設定"
 #, php-format
 msgid "%s min"
 msgid_plural "%s mins"
-msgstr "%s分鐘"
+msgstr[0] "%s分鐘"
 
 #: lib/utils.php:2760
 #, php-format
 msgid "%s hour"
 msgid_plural "%s hours"
-msgstr "%s小時"
+msgstr[0] "%s小時"
 
 #: lib/utils.php:2768
 #, php-format
 msgid "%s day"
 msgid_plural "%s days"
-msgstr "%s天"
+msgstr[0] "%s天"
 
 #: lib/utils.php:2776
 #, php-format
 msgid "%s週間"
 msgid_plural "%s週間"
-msgstr "%s週"
+msgstr[0] "%s週"
 
 #: lib/utils.php:2784
 #: lib/utils.php:2799
 #, php-format
 msgid "%sヶ月"
 msgid_plural "%sヶ月"
-msgstr "%s個月"
+msgstr[0] "%s個月"
 
 #: lib/utils.php:2795
 #: lib/utils.php:2798
 #, php-format
 msgid "%s年"
 msgid_plural "%s年"
-msgstr "%s年"
+msgstr[0] "%s年"
 
 #: lib/widget-areas.php:18
 #: tmp/mobile-sidebar-button.php:21
