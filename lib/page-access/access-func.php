@@ -179,6 +179,7 @@ function create_accesses_table() {
     @set_time_limit(600);
   }
   create_db_table($sql);
+  cocoon_reset_pv_table_cache(ACCESSES_TABLE_NAME);
   // 更新失敗時に新バージョン扱いとしないための、追加列と一意制約の実在確認
   $columns = $wpdb->get_col("SHOW COLUMNS FROM `" . ACCESSES_TABLE_NAME . "` WHERE Field IN ('last_accessed_at', 'record_key')");
   if (count($columns) !== 2) return false;
@@ -274,6 +275,7 @@ endif;
 if ( !function_exists( 'uninstall_accesses_table' ) ):
 function uninstall_accesses_table() {
   uninstall_db_table(ACCESSES_TABLE_NAME);
+  cocoon_reset_pv_table_cache(ACCESSES_TABLE_NAME);
   remove_theme_mod(OP_ACCESSES_TABLE_VERSION);
 }
 endif;
@@ -290,6 +292,33 @@ function cocoon_parse_pv_integer($value){
   // 先頭の0を除き、PHPの整数上限を超える文字列を変換前に除外するための検証
   $digits = ltrim($digits, '0');
   return $digits === '' ? 0 : filter_var($digits, FILTER_VALIDATE_INT);
+}
+endif;
+
+// 作成・削除前の存在判定と先読み結果を対象サイトだけで解除
+if ( !function_exists( 'cocoon_reset_pv_table_cache' ) ):
+function cocoon_reset_pv_table_cache($table_name){
+  unset($GLOBALS['cocoon_pv_table_exists'][$table_name]);
+  $prefix = $table_name . '|';
+  foreach ($GLOBALS['cocoon_access_count_cache'] ?? array() as $key => $value) {
+    if (strpos($key, $prefix) === 0) unset($GLOBALS['cocoon_access_count_cache'][$key]);
+  }
+}
+endif;
+
+// 管理画面の初期化前でも利用可能な、リクエスト内での集計表ごとの存在確認
+if ( !function_exists( 'cocoon_is_pv_table_available' ) ):
+function cocoon_is_pv_table_available($table_name){
+  global $wpdb;
+  if (!isset($GLOBALS['cocoon_pv_table_exists'][$table_name])) {
+    // 接続の取得行数上限が0でも判定可能な、現在のDB内の表名の完全一致検索
+    $query = $wpdb->prepare(
+      'SELECT 1 FROM information_schema.TABLES WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = %s LIMIT 1',
+      $table_name
+    );
+    $GLOBALS['cocoon_pv_table_exists'][$table_name] = (int) $wpdb->get_var($query) === 1;
+  }
+  return $GLOBALS['cocoon_pv_table_exists'][$table_name];
 }
 endif;
 
@@ -339,6 +368,16 @@ function prime_several_access_count_cache($post_ids, $post_type, $days_list = ar
   if (empty($days_list)) {
     return;
   }
+  $table_name = cocoon_get_accesses_table_name();
+  if (!cocoon_is_pv_table_available($table_name)) {
+    // 投稿一覧の各行で同じ一覧を繰り返し走査しないための取得不可の記録
+    foreach ($post_ids as $pid) {
+      foreach ($days_list as $days) {
+        $cache[cocoon_get_pv_cache_key($pid, $post_type, $days)] = false;
+      }
+    }
+    return;
+  }
 
   // 未取得の期間が残っている記事の抽出
   $targets = array();
@@ -370,7 +409,6 @@ function prime_several_access_count_cache($post_ids, $post_type, $days_list = ar
     }
   }
 
-  $table_name = cocoon_get_accesses_table_name();
   // 正の整数に絞り込んだ記事IDの一覧
   $ids = implode(',', $targets);
   $args[] = $post_type;
@@ -406,12 +444,13 @@ function get_several_access_count($post_id = null, $days = 'all'){
   // 別のループで表示中の記事に左右されない、対象IDからの投稿タイプの取得
   $post_type = get_post_type($post_id);
   if (!$post_type) return false;
+  $table_name = cocoon_get_accesses_table_name();
+  if (!cocoon_is_pv_table_available($table_name)) return false;
   $key = cocoon_get_pv_cache_key($post_id, $post_type, $days);
   if (isset($GLOBALS['cocoon_access_count_cache'][$key])) {
     return $GLOBALS['cocoon_access_count_cache'][$key];
   }
 
-  $table_name = cocoon_get_accesses_table_name();
   $args = array($post_id, $post_type);
   $add_where = '';
   if ($days !== 'all') {

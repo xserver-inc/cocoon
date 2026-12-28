@@ -10,10 +10,10 @@ final class AdminPvIntegrationTest extends IntegrationTestCase
     {
         parent::setUp();
         $this->mods = get_theme_mods() ?: [];
-        foreach (['post', 'cocoon_access_count_cache', 'current_screen', 'wp_query'] as $key) {
+        foreach (['post', 'cocoon_access_count_cache', 'cocoon_pv_table_exists', 'current_screen', 'wp_query'] as $key) {
             $this->savedGlobals[$key] = [array_key_exists($key, $GLOBALS), $GLOBALS[$key] ?? null];
         }
-        unset($GLOBALS['cocoon_access_count_cache']);
+        unset($GLOBALS['cocoon_access_count_cache'], $GLOBALS['cocoon_pv_table_exists']);
         set_theme_mod(OP_ADMIN_LIST_PV_VISIBLE, 1);
         set_theme_mod(OP_ACCESS_COUNT_ENABLE, 1);
         set_theme_mod(OP_ADMIN_PANEL_PV_TYPE, THEME_NAME);
@@ -81,6 +81,73 @@ final class AdminPvIntegrationTest extends IntegrationTestCase
             $this->assertSame('', $this->render('cocoon_jetpack_pv_admin_notice'));
         } finally {
             wp_set_current_user($previousUser);
+        }
+    }
+
+    /** 集計表のないサイトでの個別取得と先読みの問い合わせ回数 */
+    public function testMissingTableIsCheckedOnceWithoutReadingIt(): void
+    {
+        global $wpdb;
+        $ids = [$this->createPost(['post_title' => '記事A']), $this->createPost(['post_title' => '記事B'])];
+        $prefix = $wpdb->prefix;
+        $queries = [];
+        $record = static function ($sql) use (&$queries) {
+            if (stripos($sql, 'accesses') !== false) {
+                $queries[] = $sql;
+            }
+            return $sql;
+        };
+        // 既存の表を変更せず、集計表名だけが未使用になる接頭辞への切り替え
+        $wpdb->prefix = $prefix . 'missing_';
+        add_filter('query', $record);
+        try {
+            $this->assertFalse(get_all_pv($ids[0]));
+            $this->assertSame('', $wpdb->last_error);
+            prime_several_access_count_cache($ids, 'post');
+            foreach ($ids as $id) {
+                $this->assertTrue(cocoon_has_cached_pv_counts($id, 'post'));
+                $this->assertFalse(get_todays_pv($id));
+                $this->assertFalse(get_last_7days_pv($id));
+                $this->assertFalse(get_last_30days_pv($id));
+                $this->assertFalse(get_all_pv($id));
+            }
+            $this->assertSame('', $wpdb->last_error);
+            $this->assertCount(1, $queries);
+            $this->assertSame(
+                "SELECT 1 FROM information_schema.TABLES WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = '" . cocoon_get_accesses_table_name() . "' LIMIT 1",
+                $queries[0]
+            );
+        } finally {
+            remove_filter('query', $record);
+            $wpdb->prefix = $prefix;
+        }
+        $this->assertTrue(create_accesses_table());
+        $this->assertSame(0, get_all_pv($ids[0]));
+    }
+
+    /** 取得上限0の接続と、表の初期化後の同一サイトでの再取得 */
+    public function testTableCheckWithZeroSessionLimitAndReinitialization(): void
+    {
+        global $wpdb;
+        $id = $this->createPost(['post_title' => '集計表の再確認']);
+        $table = cocoon_get_accesses_table_name();
+        // 既存の表を削除せず、初期化前の先読み済み状態を再現
+        $GLOBALS['cocoon_pv_table_exists'][$table] = false;
+        prime_several_access_count_cache([$id], 'post');
+        $this->assertFalse(get_all_pv($id));
+        $this->assertTrue(cocoon_has_cached_pv_counts($id, 'post'));
+        $this->assertTrue(create_accesses_table());
+        $this->assertFalse(cocoon_has_cached_pv_counts($id, 'post'));
+        $limit = $wpdb->get_var('SELECT @@SESSION.sql_select_limit LIMIT 1');
+        get_post($id);
+        try {
+            $this->assertNotFalse($wpdb->query('SET SESSION sql_select_limit=0'));
+            $this->assertSame(0, get_all_pv($id));
+            prime_several_access_count_cache([$id], 'post');
+            $this->assertSame(0, get_todays_pv($id));
+            $this->assertSame('', $wpdb->last_error);
+        } finally {
+            $wpdb->query('SET SESSION sql_select_limit=' . $limit);
         }
     }
 

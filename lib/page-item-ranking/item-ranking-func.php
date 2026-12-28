@@ -146,7 +146,7 @@ function update_item_ranking_record($id, $posts, &$skipped_rank = 0){
         if ($field === 'rating' && is_numeric($stored) && is_numeric($value) && $stored == $value) continue;
         $items[$rank][$field] = $value;
       }
-      if (!is_ranking_item_available(wp_unslash($items[$rank]), wp_unslash($source['items'][$rank]))) return false;
+      if (!is_ranking_item_available(cocoon_ranking_unslash_item($items[$rank]), cocoon_ranking_unslash_item($source['items'][$rank]))) return false;
     }
     $posts['item_ranking'] = $items;
     // 無変更の再保存で別のタブの編集を妨げないための更新日時の保持
@@ -291,11 +291,21 @@ function get_item_ranking( $id ) {
 }
 endif;
 
+// 復元できないオブジェクトや入れ子の未知項目には触れず、商品直下の文字列だけのスラッシュ解除
+function cocoon_ranking_unslash_item($item) {
+  if (!is_array($item)) return $item;
+  foreach ($item as $field => $value) {
+    if (is_string($value)) $item[$field] = stripslashes($value);
+  }
+  return $item;
+}
+
 // 公開表示と編集用の原本に共通の復元処理
 function cocoon_ranking_backport_record($id, $record) {
   if ($record) {
     $record->title = isset($record->title) ? stripslashes_deep($record->title) : '';
-    $record->item_ranking = !empty($record->item_ranking) ? stripslashes_deep(maybe_unserialize($record->item_ranking)) : array();
+    $items = !empty($record->item_ranking) ? maybe_unserialize($record->item_ranking) : array();
+    $record->item_ranking = is_array($items) ? array_map('cocoon_ranking_unslash_item', $items) : array();
     $record->count = !empty($record->count) ? $record->count : 1;
     $record->visible = !empty($record->visible) ? $record->visible : 0;
   }
@@ -387,28 +397,68 @@ function get_rating_star_tag($rate, $max = 5, $number = false, $color = null){
 }
 endif;
 
+// 旧データの表示に使える項目だけを取り出した、保存内容に影響しない配列
+function cocoon_ranking_display_item($item) {
+  if (!is_array($item)) return array();
+
+  $display = array();
+  $has_content = false;
+  foreach (array('name', 'image_tag', 'description', 'detail_url', 'link_url', 'link_tag') as $field) {
+    // 配列やオブジェクトを文字列処理に渡さず、数値のゼロを残すための変換
+    $value = $item[$field] ?? '';
+    $text = is_scalar($value) ? (string) $value : '';
+    // 空白だけのURLでリンクタグを隠さないための空欄判定
+    $display[$field] = cocoon_ranking_has_text($text) ? $text : '';
+    $has_content = $has_content || $display[$field] !== '';
+  }
+  // 評価なしと星ゼロの区別、異常な数値による大量の星の出力防止
+  $rating = $item['rating'] ?? 'none';
+  $display['rating'] = is_numeric($rating) && $rating >= 0 && $rating <= 5 ? $rating : 'none';
+  return $has_content || $display['rating'] !== 'none' ? $display : array();
+}
+
 //HTMLを生成
 if ( !function_exists( 'generate_item_ranking_tag' ) ):
 function generate_item_ranking_tag($id, $is_first_only = false){
-  $record = get_item_ranking($id);
+  // 商品内のショートコードが同じランキングに戻った場合だけの再帰防止
+  static $rendering = array();
+  $key = (int) $id;
+  if (isset($rendering[$key])) return;
+  $rendering[$key] = true;
+  try {
+    cocoon_render_ranking_items(get_item_ranking($id), $is_first_only);
+  } finally {
+    unset($rendering[$key]);
+  }
+}
+endif;
+
+// 表示上限内の商品の描画
+function cocoon_render_ranking_items($record, $is_first_only) {
   $items = isset($record->item_ranking) ? $record->item_ranking : array();
   $count = isset($record->count) ? intval($record->count) : 1;
   // 欠番や過大な表示数による空の商品の出力防止
   $ranks = cocoon_ranking_backport_ranks($items, $is_first_only ? min(1, $count) : $count);
+  // 順位を詰めず、管理画面の編集対象を変えない公開用の空欄除外
+  $display_items = array();
+  foreach ($ranks as $rank) {
+    $item = cocoon_ranking_display_item($items[$rank]);
+    if ($item) $display_items[$rank] = $item;
+  }
   ?>
   <?php //アイテムが存在している場合
-  if ($ranks): ?>
+  if ($display_items): ?>
   <div class="ranking-items no-icon">
   <?php
-  foreach ($ranks as $i):
+  foreach ($display_items as $i => $item):
 
-    $name = isset($items[$i]['name']) ? $items[$i]['name'] : '';
-    $rating = isset($items[$i]['rating']) ? $items[$i]['rating'] : 'none';
-    $image_tag = isset($items[$i]['image_tag']) ? $items[$i]['image_tag'] : '';
-    $description = isset($items[$i]['description']) ? $items[$i]['description'] : '';
-    $detail_url = isset($items[$i]['detail_url']) ? $items[$i]['detail_url'] : '';
-    $link_url = isset($items[$i]['link_url']) ? $items[$i]['link_url'] : '';
-    $link_tag = isset($items[$i]['link_tag']) ? $items[$i]['link_tag'] : '';
+    $name = $item['name'];
+    $rating = $item['rating'];
+    $image_tag = $item['image_tag'];
+    $description = $item['description'];
+    $detail_url = $item['detail_url'];
+    $link_url = $item['link_url'];
+    $link_tag = $item['link_tag'];
     //改行を取り除く
     $name      = preg_replace('/\n/', '', $name);
     $image_tag = preg_replace('/\n/', '', $image_tag);
@@ -418,6 +468,8 @@ function generate_item_ranking_tag($id, $is_first_only = false){
     $image_tag   = apply_filters( 'ranking_item_image_tag',   $image_tag            );
     $description = apply_filters( 'ranking_item_description', wpautop($description) );
     $link_tag    = apply_filters( 'ranking_item_link_tag',    $link_tag             );
+    // 旧版で公式URLのゼロより優先されていたリンクタグの維持
+    if ($link_url === '0' && $link_tag !== '') $link_url = '';
 
    ?>
 
@@ -433,7 +485,7 @@ function generate_item_ranking_tag($id, $is_first_only = false){
       </div>
 
       <?php //評価が設定されている場合
-      if ($rating != 'none'){
+      if ($rating !== 'none'){
         echo '<div class="ranking-item-rating">';
         echo get_rating_star_tag($rating);
         echo '</div>';
@@ -444,7 +496,7 @@ function generate_item_ranking_tag($id, $is_first_only = false){
       <div class="ranking-item-img-desc">
 
         <?php //画像タグ情報があるとき
-        if ($image_tag): ?>
+        if ($image_tag !== ''): ?>
         <div class="ranking-item-image-tag">
           <?php echo $image_tag; ?>
         </div>
@@ -457,26 +509,26 @@ function generate_item_ranking_tag($id, $is_first_only = false){
       </div><!-- ./ranking-item-img-desc -->
 
       <?php //ボタン情報があるとき
-      if ($detail_url || $link_url || $link_tag): ?>
+      if ($detail_url !== '' || $link_url !== '' || $link_tag !== ''): ?>
       <div class="ranking-item-link-buttons">
 
         <?php //詳細ページURLがあるとき
-        if ($detail_url):
+        if ($detail_url !== ''):
           $target = apply_filters('cocoon_ranking_detail_page_target', '_self' );
         ?>
         <div class="ranking-item-detail">
-          <a href="<?php echo $detail_url; ?>" target="<?php echo $target; ?>"><?php echo apply_filters('cocoon_ranking_detail_page_caption', __( '詳細ページ', THEME_NAME ) )  ?></a>
+          <a href="<?php echo esc_attr($detail_url); ?>" target="<?php echo esc_attr($target); ?>"><?php echo apply_filters('cocoon_ranking_detail_page_caption', __( '詳細ページ', THEME_NAME ) )  ?></a>
         </div>
         <?php endif ?>
 
 
         <?php //リンク情報があるとき
-        if ($link_url || $link_tag): ?>
+        if ($link_url !== '' || $link_tag !== ''): ?>
         <div class="ranking-item-link">
-          <?php if ($link_url):
+          <?php if ($link_url !== ''):
               $target = apply_filters('cocoon_ranking_official_page_target', '_blank' );
             ?>
-            <a href="<?php echo $link_url; ?>" target="<?php echo $target; ?>"><?php echo apply_filters('cocoon_ranking_official_page_caption', __( '公式ページ', THEME_NAME )) ?></a>
+            <a href="<?php echo esc_attr($link_url); ?>" target="<?php echo esc_attr($target); ?>"><?php echo apply_filters('cocoon_ranking_official_page_caption', __( '公式ページ', THEME_NAME )) ?></a>
           <?php else: ?>
             <?php echo $link_tag; ?>
           <?php endif ?>
@@ -495,12 +547,11 @@ function generate_item_ranking_tag($id, $is_first_only = false){
 
 <?php
 }
-endif;
 
 //ランキングアイテム入力項目が全て空か
 if ( !function_exists( 'is_ranking_item_all_empty' ) ):
 function is_ranking_item_all_empty($item){
-  return empty($item['name']) && empty($item['image_tag']) && empty($item['description']) && empty($item['detail_url']) && empty($item['link_tag']);
+  return !cocoon_ranking_display_item($item);
 }
 endif;
 

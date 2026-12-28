@@ -137,6 +137,7 @@ final class JetpackPvTest extends TestCase
             public string $prefix = 'wp_';
             public string $last_error = 'query failed';
             public array $queries = [];
+            public array $tableChecks = [];
 
             public function prepare($query, $args)
             {
@@ -152,6 +153,11 @@ final class JetpackPvTest extends TestCase
 
             public function get_var($query)
             {
+                // 表の存在確認と、失敗させる集計クエリの分離
+                if (str_starts_with($query, 'SELECT 1 FROM information_schema.TABLES')) {
+                    $this->tableChecks[] = $this->prefix;
+                    return '1';
+                }
                 $this->queries[] = $query;
                 return null;
             }
@@ -174,5 +180,6 @@ final class JetpackPvTest extends TestCase
         $this->assertStringContainsString('wp_2_' . THEME_NAME . '_accesses', $db->queries[2]);
         $db->prefix = 'wp_';
         $this->assertFalse(get_all_pv(42));
+        $this->assertSame(['wp_', 'wp_2_'], $db->tableChecks);
     }
 }
