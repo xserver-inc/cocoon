@@ -44,6 +44,7 @@ export default function edit( props ) {
     post_type,
     count,
     type,
+    offset,
     bold,
     arrow,
     date,
@@ -254,6 +255,15 @@ export default function edit( props ) {
             ] }
             __nextHasNoMarginBottom={ true }
             __next40pxDefaultSize={ true } // 新しいデフォルトサイズに対応
+          />
+          <RangeControl
+            label={ __( '読み飛ばし', THEME_NAME ) }
+            isShiftStepEnabled={ false }
+            value={ offset }
+            onChange={ ( newValue ) => setAttributes( { offset: newValue } ) }
+            min={ 0 }
+            __nextHasNoMarginBottom={ true }
+            __next40pxDefaultSize={ true }
           />
           <Divider />
           <ToggleControl

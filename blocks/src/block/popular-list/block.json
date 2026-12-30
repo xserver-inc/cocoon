@@ -39,6 +39,10 @@
       "type": "string",
       "default": "default"
     },
+    "offset": {
+      "type": "number",
+      "default": 0
+    },
     "bold": {
       "type": "boolean",
       "default": false
