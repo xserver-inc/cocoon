@@ -12371,39 +12371,39 @@ msgstr "읽기 설정 열기"
 #, php-format
 msgid "%s min"
 msgid_plural "%s mins"
-msgstr "%s분"
+msgstr[0] "%s분"
 
 #: lib/utils.php:2760
 #, php-format
 msgid "%s hour"
 msgid_plural "%s hours"
-msgstr "%s시간"
+msgstr[0] "%s시간"
 
 #: lib/utils.php:2768
 #, php-format
 msgid "%s day"
 msgid_plural "%s days"
-msgstr "%s일"
+msgstr[0] "%s일"
 
 #: lib/utils.php:2776
 #, php-format
 msgid "%s週間"
 msgid_plural "%s週間"
-msgstr "%s주"
+msgstr[0] "%s주"
 
 #: lib/utils.php:2784
 #: lib/utils.php:2799
 #, php-format
 msgid "%sヶ月"
 msgid_plural "%sヶ月"
-msgstr "%s개월"
+msgstr[0] "%s개월"
 
 #: lib/utils.php:2795
 #: lib/utils.php:2798
 #, php-format
 msgid "%s年"
 msgid_plural "%s年"
-msgstr "%s년"
+msgstr[0] "%s년"
 
 #: lib/widget-areas.php:18
 #: tmp/mobile-sidebar-button.php:21
