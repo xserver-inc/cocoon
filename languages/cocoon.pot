@@ -1338,7 +1338,7 @@ msgid "文字数"
 msgstr ""
 
 #: lib/admin.php:358
-#: lib/page-access/access-func.php:793
+#: lib/page-access/access-func.php:832
 #: lib/page-access/analytics/enqueue-func.php:137
 #: lib/page-access/analytics/render-func.php:455
 #: lib/page-access/analytics/render-func.php:1031
@@ -1457,7 +1457,7 @@ msgid "すべてのユーザー"
 msgstr ""
 
 #: lib/admin.php:771
-#: blocks/src/block/info-list/edit.js:75
+#: blocks/src/block/info-list/edit.js:76
 msgid "カテゴリー検索"
 msgstr ""
 
@@ -2082,7 +2082,7 @@ msgstr ""
 #: blocks/src/block/balloon/edit.js:231
 #: blocks/src/block/navicard/edit.js:110
 #: blocks/src/block/new-list/edit.js:150
-#: blocks/src/block/popular-list/edit.js:230
+#: blocks/src/block/popular-list/edit.js:231
 #: blocks/src/old/balloon-ex-fix1/block.js:174
 #: blocks/src/old/balloon-ex-v2/block.js:94
 #: blocks/src/old/balloon-ex/block.js:291
@@ -2369,12 +2369,12 @@ msgstr ""
 
 #: lib/custom-fields/update-field.php:88
 #: lib/custom-fields/update-field.php:90
-#: lib/page-access/access-func.php:821
+#: lib/page-access/access-func.php:860
 msgid "年"
 msgstr ""
 
 #: lib/custom-fields/update-field.php:92
-#: lib/page-access/access-func.php:820
+#: lib/page-access/access-func.php:859
 #: lib/page-access/analytics/dashboard-page.php:195
 #: lib/page-access/analytics/enqueue-func.php:98
 msgid "月"
@@ -2382,8 +2382,8 @@ msgstr ""
 
 #: lib/custom-fields/update-field.php:102
 #: lib/custom-fields/update-field.php:104
-#: lib/page-access/access-func.php:794
-#: lib/page-access/access-func.php:818
+#: lib/page-access/access-func.php:833
+#: lib/page-access/access-func.php:857
 #: lib/page-access/analytics/dashboard-page.php:193
 #: lib/page-access/analytics/enqueue-func.php:97
 #: lib/page-access/analytics/enqueue-func.php:142
@@ -2403,12 +2403,13 @@ msgstr ""
 msgid "通知を表示しない"
 msgstr ""
 
-#: lib/eyecatch.php:49
+#: lib/eyecatch.php:67
+#: lib/eyecatch.php:408
 msgid "Auto Draft"
 msgstr ""
 
-#: lib/eyecatch.php:445
-#: lib/eyecatch.php:570
+#: lib/eyecatch.php:478
+#: lib/eyecatch.php:603
 #: skins/skin-made-in-heaven/lib/panel-editor.php:165
 msgid "タイトルからアイキャッチを生成する"
 msgstr ""
@@ -2884,7 +2885,7 @@ msgid "人気記事は見つかりませんでした。"
 msgstr ""
 
 #: lib/html-forms.php:1352
-#: lib/html-forms.php:1919
+#: lib/html-forms.php:1925
 msgid "記事は見つかりませんでした。"
 msgstr ""
 
@@ -3185,13 +3186,13 @@ msgid "2日"
 msgstr ""
 
 #: lib/page-access/access-forms.php:71
-#: blocks/src/block/popular-list/edit.js:158
+#: blocks/src/block/popular-list/edit.js:159
 msgid "3日"
 msgstr ""
 
 #: lib/page-access/access-forms.php:72
 #: lib/page-settings/single-forms.php:182
-#: blocks/src/block/popular-list/edit.js:162
+#: blocks/src/block/popular-list/edit.js:163
 msgid "1週間"
 msgstr ""
 
@@ -3199,29 +3200,29 @@ msgstr ""
 msgid "設定間隔ごとに新しいキャッシュを生成します"
 msgstr ""
 
-#: lib/page-access/access-func.php:760
+#: lib/page-access/access-func.php:799
 msgid "アクセス推移 (Cocoon)"
 msgstr ""
 
-#: lib/page-access/access-func.php:792
+#: lib/page-access/access-func.php:831
 msgid "PV数"
 msgstr ""
 
-#: lib/page-access/access-func.php:795
+#: lib/page-access/access-func.php:834
 #: lib/page-access/analytics/enqueue-func.php:143
 msgid "日数"
 msgstr ""
 
-#: lib/page-access/access-func.php:796
+#: lib/page-access/access-func.php:835
 #: lib/page-access/analytics/enqueue-func.php:144
 msgid "部分週"
 msgstr ""
 
-#: lib/page-access/access-func.php:797
+#: lib/page-access/access-func.php:836
 msgid "集計データがまだありません。"
 msgstr ""
 
-#: lib/page-access/access-func.php:798
+#: lib/page-access/access-func.php:837
 #: lib/page-access/analytics/export-func.php:96
 #: lib/page-access/analytics/export-func.php:100
 #: lib/page-access/analytics/export-func.php:235
@@ -3232,22 +3233,22 @@ msgstr ""
 msgid "データの取得に失敗しました。"
 msgstr ""
 
-#: lib/page-access/access-func.php:819
+#: lib/page-access/access-func.php:858
 #: lib/page-access/analytics/dashboard-page.php:194
 msgid "週"
 msgstr ""
 
-#: lib/page-access/access-func.php:828
+#: lib/page-access/access-func.php:867
 #: lib/page-access/analytics/enqueue-func.php:158
 #: lib/page-settings/_top-page.php:188
 msgid "読み込み中..."
 msgstr ""
 
-#: lib/page-access/access-func.php:840
+#: lib/page-access/access-func.php:879
 msgid "人気記事 TOP5"
 msgstr ""
 
-#: lib/page-access/access-func.php:858
+#: lib/page-access/access-func.php:897
 msgid "アクセス集計の詳細を見る"
 msgstr ""
 
@@ -3364,7 +3365,7 @@ msgstr ""
 #: lib/page-settings/single-forms.php:181
 #: lib/widgets/popular-entries.php:205
 #: skins/skin-made-in-heaven/lib/hook-wp.php:1004
-#: blocks/src/block/popular-list/edit.js:150
+#: blocks/src/block/popular-list/edit.js:151
 msgid "全期間"
 msgstr ""
 
@@ -5466,7 +5467,7 @@ msgstr ""
 msgid "本当に削除してもいいですか？"
 msgstr ""
 
-#: lib/page-item-ranking/item-ranking-func.php:468
+#: lib/page-item-ranking/item-ranking-func.php:520
 #: lib/shortcodes-amazon.php:428
 #: lib/shortcodes-amazon.php:431
 #: lib/shortcodes-amazon.php:434
@@ -5476,15 +5477,15 @@ msgstr ""
 msgid "詳細ページ"
 msgstr ""
 
-#: lib/page-item-ranking/item-ranking-func.php:479
+#: lib/page-item-ranking/item-ranking-func.php:531
 msgid "公式ページ"
 msgstr ""
 
-#: lib/page-item-ranking/item-ranking-func.php:526
+#: lib/page-item-ranking/item-ranking-func.php:577
 msgid "今回受信した入力（未保存）"
 msgstr ""
 
-#: lib/page-item-ranking/item-ranking-func.php:527
+#: lib/page-item-ranking/item-ranking-func.php:578
 msgid "以下の入力を控えて、画面に表示される最新の内容を確認してください。受信できなかった入力は復元できません。"
 msgstr ""
 
@@ -10161,9 +10162,9 @@ msgid "スニペット（抜粋）を表示する"
 msgstr ""
 
 #: lib/page-settings/index-forms.php:226
-#: blocks/src/block/info-list/edit.js:135
+#: blocks/src/block/info-list/edit.js:145
 #: blocks/src/block/new-list/edit.js:260
-#: blocks/src/block/popular-list/edit.js:303
+#: blocks/src/block/popular-list/edit.js:313
 msgid "コメント数を表示する"
 msgstr ""
 
@@ -10992,7 +10993,7 @@ msgstr ""
 
 #: lib/page-settings/seo-forms.php:155
 #: blocks/src/block/new-list/edit.js:254
-#: blocks/src/block/popular-list/edit.js:297
+#: blocks/src/block/popular-list/edit.js:307
 msgid "投稿日・更新日を表示する"
 msgstr ""
 
@@ -11215,7 +11216,7 @@ msgstr ""
 #: lib/widgets/related-entries.php:182
 #: blocks/src/block/navicard/edit.js:105
 #: blocks/src/block/new-list/edit.js:145
-#: blocks/src/block/popular-list/edit.js:225
+#: blocks/src/block/popular-list/edit.js:226
 msgid "表示タイプ"
 msgstr ""
 
@@ -11240,7 +11241,7 @@ msgid "「ミニカード」を選択した際は、スニペット（説明文�
 msgstr ""
 
 #: lib/page-settings/single-forms.php:163
-#: blocks/src/block/info-list/edit.js:108
+#: blocks/src/block/info-list/edit.js:109
 msgid "表示数"
 msgstr ""
 
@@ -11253,7 +11254,7 @@ msgid "取得期間"
 msgstr ""
 
 #: lib/page-settings/single-forms.php:183
-#: blocks/src/block/popular-list/edit.js:166
+#: blocks/src/block/popular-list/edit.js:167
 msgid "2週間"
 msgstr ""
 
@@ -11262,17 +11263,17 @@ msgid "3週間"
 msgstr ""
 
 #: lib/page-settings/single-forms.php:185
-#: blocks/src/block/popular-list/edit.js:170
+#: blocks/src/block/popular-list/edit.js:171
 msgid "1ヶ月"
 msgstr ""
 
 #: lib/page-settings/single-forms.php:186
-#: blocks/src/block/popular-list/edit.js:174
+#: blocks/src/block/popular-list/edit.js:175
 msgid "2ヶ月"
 msgstr ""
 
 #: lib/page-settings/single-forms.php:187
-#: blocks/src/block/popular-list/edit.js:178
+#: blocks/src/block/popular-list/edit.js:179
 msgid "3ヶ月"
 msgstr ""
 
@@ -11281,7 +11282,7 @@ msgid "6ヶ月"
 msgstr ""
 
 #: lib/page-settings/single-forms.php:189
-#: blocks/src/block/popular-list/edit.js:186
+#: blocks/src/block/popular-list/edit.js:187
 msgid "1年"
 msgstr ""
 
@@ -13747,14 +13748,14 @@ msgstr ""
 #: lib/settings.php:681
 #: blocks/src/block/navicard/edit.js:115
 #: blocks/src/block/new-list/edit.js:155
-#: blocks/src/block/popular-list/edit.js:235
+#: blocks/src/block/popular-list/edit.js:236
 msgid "カード間に区切り線を入れる"
 msgstr ""
 
 #: lib/settings.php:681
 #: blocks/src/block/navicard/edit.js:116
 #: blocks/src/block/new-list/edit.js:156
-#: blocks/src/block/popular-list/edit.js:236
+#: blocks/src/block/popular-list/edit.js:237
 msgid "（縦並び表示のみ）"
 msgstr ""
 
@@ -13765,7 +13766,7 @@ msgstr ""
 #: lib/settings.php:684
 #: blocks/src/block/navicard/edit.js:120
 #: blocks/src/block/new-list/edit.js:160
-#: blocks/src/block/popular-list/edit.js:240
+#: blocks/src/block/popular-list/edit.js:241
 msgid "カードに枠線を表示する"
 msgstr ""
 
@@ -13776,7 +13777,7 @@ msgstr ""
 #: lib/settings.php:687
 #: blocks/src/block/navicard/edit.js:124
 #: blocks/src/block/new-list/edit.js:164
-#: blocks/src/block/popular-list/edit.js:244
+#: blocks/src/block/popular-list/edit.js:245
 msgid "大きなサムネイル表示にする"
 msgstr ""
 
@@ -13787,7 +13788,7 @@ msgstr ""
 #: lib/settings.php:690
 #: blocks/src/block/navicard/edit.js:128
 #: blocks/src/block/new-list/edit.js:168
-#: blocks/src/block/popular-list/edit.js:248
+#: blocks/src/block/popular-list/edit.js:249
 msgid "大きなサムネイルにタイトルを重ねて表示する"
 msgstr ""
 
@@ -15185,18 +15186,18 @@ msgid "表示数（半角数字）"
 msgstr ""
 
 #: lib/widgets/info-list.php:143
-#: blocks/src/block/info-list/edit.js:119
+#: blocks/src/block/info-list/edit.js:129
 msgid "枠線を表示する"
 msgstr ""
 
 #: lib/widgets/info-list.php:149
-#: blocks/src/block/info-list/edit.js:127
+#: blocks/src/block/info-list/edit.js:137
 msgid "仕切り線を表示する"
 msgstr ""
 
 #: lib/widgets/info-list.php:155
 #: lib/widgets/new-entries.php:227
-#: blocks/src/block/info-list/edit.js:143
+#: blocks/src/block/info-list/edit.js:153
 msgid "更新日順に並び替える"
 msgstr ""
 
@@ -15264,7 +15265,7 @@ msgstr ""
 #: lib/widgets/related-entries.php:203
 #: blocks/src/block/navicard/edit.js:141
 #: blocks/src/block/new-list/edit.js:226
-#: blocks/src/block/popular-list/edit.js:261
+#: blocks/src/block/popular-list/edit.js:271
 msgid "横並び表示にする"
 msgstr ""
 
@@ -15281,7 +15282,7 @@ msgstr ""
 #: lib/widgets/related-entries.php:210
 #: blocks/src/block/navicard/edit.js:149
 #: blocks/src/block/new-list/edit.js:234
-#: blocks/src/block/popular-list/edit.js:269
+#: blocks/src/block/popular-list/edit.js:279
 msgid "タイトルを太字にする"
 msgstr ""
 
@@ -15291,7 +15292,7 @@ msgstr ""
 #: lib/widgets/related-entries.php:216
 #: blocks/src/block/navicard/edit.js:155
 #: blocks/src/block/new-list/edit.js:240
-#: blocks/src/block/popular-list/edit.js:291
+#: blocks/src/block/popular-list/edit.js:301
 msgid "カードに矢印を表示する"
 msgstr ""
 
@@ -15383,12 +15384,12 @@ msgid "集計期間"
 msgstr ""
 
 #: lib/widgets/popular-entries.php:226
-#: blocks/src/block/popular-list/edit.js:275
+#: blocks/src/block/popular-list/edit.js:285
 msgid "ランキング番号を表示する"
 msgstr ""
 
 #: lib/widgets/popular-entries.php:232
-#: blocks/src/block/popular-list/edit.js:283
+#: blocks/src/block/popular-list/edit.js:293
 msgid "PV数を表示する"
 msgstr ""
 
@@ -18930,10 +18931,10 @@ msgid "この記事を読む"
 msgstr ""
 
 #: blocks/src/block/cta/edit.js:78
-#: blocks/src/block/info-list/edit.js:99
+#: blocks/src/block/info-list/edit.js:100
 #: blocks/src/block/navicard/edit.js:103
 #: blocks/src/block/new-list/edit.js:133
-#: blocks/src/block/popular-list/edit.js:205
+#: blocks/src/block/popular-list/edit.js:206
 msgid "基本設定"
 msgstr ""
 
@@ -19037,25 +19038,31 @@ msgstr ""
 msgid "ボックスの背景色により、直感的にメッセージ内容を伝えるためのボックスです。"
 msgstr ""
 
-#: blocks/src/block/info-list/edit.js:70
+#: blocks/src/block/info-list/edit.js:71
 #: blocks/src/block/new-list/edit.js:83
-#: blocks/src/block/popular-list/edit.js:83
+#: blocks/src/block/popular-list/edit.js:84
 msgid "表示するカテゴリーをカンマ区切りで指定"
 msgstr ""
 
-#: blocks/src/block/info-list/edit.js:103
+#: blocks/src/block/info-list/edit.js:104
 msgid "キャプション(枠線内表示)"
 msgstr ""
 
-#: blocks/src/block/info-list/edit.js:150
+#: blocks/src/block/info-list/edit.js:119
+#: blocks/src/block/new-list/edit.js:215
+#: blocks/src/block/popular-list/edit.js:260
+msgid "読み飛ばし"
+msgstr ""
+
+#: blocks/src/block/info-list/edit.js:160
 #: blocks/src/block/new-list/edit.js:267
-#: blocks/src/block/popular-list/edit.js:310
+#: blocks/src/block/popular-list/edit.js:320
 msgid "フィルタ"
 msgstr ""
 
-#: blocks/src/block/info-list/edit.js:153
+#: blocks/src/block/info-list/edit.js:163
 #: blocks/src/block/new-list/edit.js:270
-#: blocks/src/block/popular-list/edit.js:313
+#: blocks/src/block/popular-list/edit.js:323
 msgid "全カテゴリーを表示する"
 msgstr ""
 
@@ -19097,7 +19104,7 @@ msgid "登録されているメニューからナビカードを表示します�
 msgstr ""
 
 #: blocks/src/block/new-list/edit.js:88
-#: blocks/src/block/popular-list/edit.js:88
+#: blocks/src/block/popular-list/edit.js:89
 msgid "表示カテゴリー選択"
 msgstr ""
 
@@ -19106,12 +19113,12 @@ msgid "テキストを入力して絞り込んでください。"
 msgstr ""
 
 #: blocks/src/block/new-list/edit.js:103
-#: blocks/src/block/popular-list/edit.js:101
+#: blocks/src/block/popular-list/edit.js:102
 msgid "子カテゴリーの内容を含めて表示する"
 msgstr ""
 
 #: blocks/src/block/new-list/edit.js:135
-#: blocks/src/block/popular-list/edit.js:207
+#: blocks/src/block/popular-list/edit.js:208
 msgid "表示する記事の数"
 msgstr ""
 
@@ -19139,10 +19146,6 @@ msgstr ""
 msgid "降順"
 msgstr ""
 
-#: blocks/src/block/new-list/edit.js:215
-msgid "読み飛ばし"
-msgstr ""
-
 #: blocks/src/block/new-list/edit.js:282
 msgid "全タグを表示する"
 msgstr ""
@@ -19152,7 +19155,7 @@ msgid "固定記事を表示する"
 msgstr ""
 
 #: blocks/src/block/new-list/edit.js:299
-#: blocks/src/block/popular-list/edit.js:327
+#: blocks/src/block/popular-list/edit.js:337
 msgid "投稿タイプ"
 msgstr ""
 
@@ -19168,31 +19171,31 @@ msgstr ""
 msgid "新着記事の一覧を表示します。"
 msgstr ""
 
-#: blocks/src/block/popular-list/edit.js:116
+#: blocks/src/block/popular-list/edit.js:117
 msgid "除外するカテゴリーをカンマ区切りで指定"
 msgstr ""
 
-#: blocks/src/block/popular-list/edit.js:121
+#: blocks/src/block/popular-list/edit.js:122
 msgid "除外カテゴリー選択"
 msgstr ""
 
-#: blocks/src/block/popular-list/edit.js:145
+#: blocks/src/block/popular-list/edit.js:146
 msgid "データの集計期間"
 msgstr ""
 
-#: blocks/src/block/popular-list/edit.js:154
+#: blocks/src/block/popular-list/edit.js:155
 msgid "1日"
 msgstr ""
 
-#: blocks/src/block/popular-list/edit.js:182
+#: blocks/src/block/popular-list/edit.js:183
 msgid "半年"
 msgstr ""
 
-#: blocks/src/block/popular-list/edit.js:217
+#: blocks/src/block/popular-list/edit.js:218
 msgid "全期間集計"
 msgstr ""
 
-#: blocks/src/block/popular-list/edit.js:336
+#: blocks/src/block/popular-list/edit.js:346
 msgid "除外投稿(ID)"
 msgstr ""
 
