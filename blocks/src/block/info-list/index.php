@@ -20,6 +20,8 @@ function render_block_cocoon_block_info_list($attributes, $content)
 	$classes = $attributes['classNames'];
 	$atts = [
 		'count' => $attributes['count'],
+		'offset' => $attributes['offset'] ?? 0,
+		'order_by_id_on_tie' => true,
 		'cats' => $attributes['showAllCats'] ? 'all' : $attributes['cats'],
 		'caption' => $attributes['caption'],
 		'frame' => $attributes['showFrame'] ? 1 : 0,

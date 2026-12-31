@@ -36,6 +36,7 @@ export default function edit( props ) {
   const { attributes, setAttributes, className } = props;
   const {
     count,
+    offset,
     showAllCats,
     cats,
     caption,
@@ -111,6 +112,15 @@ export default function edit( props ) {
             onChange={ ( newValue ) => setAttributes( { count: newValue } ) }
             min={ 1 }
             max={ 100 }
+            __nextHasNoMarginBottom={ true }
+            __next40pxDefaultSize={ true }
+          />
+          <RangeControl
+            label={ __( '読み飛ばし', THEME_NAME ) }
+            isShiftStepEnabled={ false }
+            value={ offset }
+            onChange={ ( newValue ) => setAttributes( { offset: newValue } ) }
+            min={ 0 }
             __nextHasNoMarginBottom={ true }
             __next40pxDefaultSize={ true }
           />

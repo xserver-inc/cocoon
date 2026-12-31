@@ -1832,6 +1832,7 @@ function generate_info_list_tag($atts){
     'divider' => 1,
     'modified' => 0,
     'offset' => 0,
+    'order_by_id_on_tie' => false,
     'action' => null,
     'post_type' => 'post',
     'taxonomy' => 'category',
@@ -1851,6 +1852,11 @@ function generate_info_list_tag($atts){
   // 更新日順
   if ($modified) {
     $args['orderby'] = 'modified';
+  }
+
+  // 同じ日時の記事を読み飛ばすときの重複や抜けを防ぐための投稿ID順の追加
+  if ($order_by_id_on_tie) {
+    $args['orderby'] = ($args['orderby'] ?? 'date') . ' ID';
   }
 
   // インデックス除外カテゴリー
