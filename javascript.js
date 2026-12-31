@@ -209,8 +209,13 @@
     const target = getTocScrollTarget( window.location.hash );
     if ( target ) {
       correctTocScroll( target );
+    } else {
+      // 移動先が目次や見出しでない場合の補正の終了
+      stopTocScrollCorrection();
     }
   }
+  // ブラウザーによるスクロール位置の復元前に、直前の見出しへの補正を中止
+  $window.on( 'popstate', stopTocScrollCorrection );
   $window.on( 'hashchange load', correctTocHash );
   $window.on( 'pageshow', ( event ) => {
     // ページ全体の履歴復元位置を維持する、通常表示時だけのハッシュ補正

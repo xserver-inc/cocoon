@@ -206,6 +206,33 @@ for (const [width, mode] of [[390, 'fixed'], [700, 'logged']]) {
   });
 }
 
+for (const [width, mode] of [[1280, 'fixed'], [390, 'static']]) {
+  test(`目次移動の直後に戻るとハッシュのない元の位置を維持 ${width}px`, async ({page}) => {
+    await openFixture(page, {width, mode});
+    const originalUrl = page.url();
+    const link = page.locator('.entry-content .toc a[href="#toc3"]').first();
+    // ページ先頭への移動と区別できる、目次リンクが画面上部に見える位置
+    const originalY = await link.evaluate(element => {
+      scrollBy(0, element.getBoundingClientRect().top - 150);
+      return scrollY;
+    });
+    expect(originalY).toBeGreaterThan(0);
+
+    await link.click();
+    await expect(page).toHaveURL(/#toc3$/);
+    await expectTargetVisible(page, 'toc3', {delay: 100});
+    await page.goBack();
+    await expect(page).toHaveURL(originalUrl);
+    // ブラウザーの位置復元直後に続く再補正まで含めた表示位置の確認
+    await page.waitForTimeout(350);
+    expect(Math.abs(await page.evaluate(() => scrollY) - originalY)).toBeLessThanOrEqual(1);
+
+    await page.goForward();
+    await expect(page).toHaveURL(/#toc3$/);
+    await expectTargetVisible(page, 'toc3');
+  });
+}
+
 test('戻る・進むで見出しの表示位置を補正', async ({page}) => {
   await openFixture(page, {hash: '#toc2'});
   await expectTargetVisible(page, 'toc2');
