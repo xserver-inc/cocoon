@@ -8229,7 +8229,10 @@ msgstr "Posición de los bloques de Cocoon"
 
 #: lib/page-settings/editor-forms.php:220
 msgid "ブロックインサーターでCocoonブロックをまとめて表示する位置を選択します。「よく使うもの」が表示される場合は、その直後が先頭になります。"
-msgstr "Elige dónde aparecen juntas las categorías de bloques de Cocoon en el insertador de bloques. Si se muestra «Más usados», la opción «Al principio» las sitúa justo debajo."
+msgstr ""
+"Elige dónde aparecen juntas las categorías de bloques de Cocoon en el "
+"insertador de bloques. Si se muestra «Más usados», la opción «Al principio» "
+"las sitúa justo debajo."
 
 #: lib/page-settings/editor-funcs.php:199
 msgid "先頭"
