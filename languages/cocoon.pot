@@ -2316,8 +2316,8 @@ msgid "ページ内容が類似もしくは重複しているURLが複数存在�
 msgstr ""
 
 #: lib/custom-fields/seo-field.php:159
-#: lib/html-forms.php:556
-#: lib/html-forms.php:622
+#: lib/html-forms.php:558
+#: lib/html-forms.php:624
 #: lib/page-settings/skin-forms.php:67
 msgid "詳細設定"
 msgstr ""
@@ -2661,76 +2661,76 @@ msgstr ""
 msgid "XML"
 msgstr ""
 
-#: lib/html-forms.php:311
+#: lib/html-forms.php:313
 msgid "解説ページ"
 msgstr ""
 
-#: lib/html-forms.php:412
+#: lib/html-forms.php:414
 msgid "タイトル検索"
 msgstr ""
 
-#: lib/html-forms.php:416
+#: lib/html-forms.php:418
 msgid "タイトル昇順"
 msgstr ""
 
-#: lib/html-forms.php:417
+#: lib/html-forms.php:419
 msgid "タイトル降順"
 msgstr ""
 
-#: lib/html-forms.php:418
+#: lib/html-forms.php:420
 msgid "作成日昇順"
 msgstr ""
 
-#: lib/html-forms.php:419
+#: lib/html-forms.php:421
 msgid "作成日降順"
 msgstr ""
 
-#: lib/html-forms.php:420
+#: lib/html-forms.php:422
 msgid "編集日昇順"
 msgstr ""
 
-#: lib/html-forms.php:421
+#: lib/html-forms.php:423
 msgid "編集日降順"
 msgstr ""
 
-#: lib/html-forms.php:425
+#: lib/html-forms.php:427
 msgid "抽出"
 msgstr ""
 
-#: lib/html-forms.php:562
-#: lib/html-forms.php:628
+#: lib/html-forms.php:564
+#: lib/html-forms.php:630
 msgid "フォーマット（広告ユニット）"
 msgstr ""
 
-#: lib/html-forms.php:566
-#: lib/html-forms.php:631
+#: lib/html-forms.php:568
+#: lib/html-forms.php:633
 #: lib/widgets/ad.php:79
 #: lib/widgets/mobile-ad.php:79
 #: lib/widgets/pc-ad.php:83
 msgid "広告ラベルを表示する"
 msgstr ""
 
-#: lib/html-forms.php:573
+#: lib/html-forms.php:575
 msgid "広告の表示数を制御する"
 msgstr ""
 
-#: lib/html-forms.php:575
+#: lib/html-forms.php:577
 msgid "先頭から"
 msgstr ""
 
-#: lib/html-forms.php:577
+#: lib/html-forms.php:579
 msgid "個まで"
 msgstr ""
 
-#: lib/html-forms.php:579
+#: lib/html-forms.php:581
 msgid "※-1で全てのH2見出し手前に広告を挿入"
 msgstr ""
 
-#: lib/html-forms.php:609
+#: lib/html-forms.php:611
 msgid "入力済"
 msgstr ""
 
-#: lib/html-forms.php:611
+#: lib/html-forms.php:613
 #: blocks/src/block/balloon/edit.js:24
 #: blocks/src/old/balloon-1/block.js:22
 #: blocks/src/old/balloon-2/block.js:29
@@ -2741,40 +2741,40 @@ msgstr ""
 msgid "未入力"
 msgstr ""
 
-#: lib/html-forms.php:650
+#: lib/html-forms.php:652
 #: skins/skin-made-in-heaven/lib/hook-wp.php:847
 #: blocks/src/block/cta/edit.js:130
 msgid "選択"
 msgstr ""
 
-#: lib/html-forms.php:651
+#: lib/html-forms.php:653
 #: skins/skin-made-in-heaven/lib/function.php:144
 #: blocks/src/block/campaign/edit.js:89
 #: blocks/src/block/campaign/edit.js:126
 msgid "クリア"
 msgstr ""
 
-#: lib/html-forms.php:654
+#: lib/html-forms.php:656
 msgid "選択中の画像"
 msgstr ""
 
-#: lib/html-forms.php:658
+#: lib/html-forms.php:660
 msgid "大きな画像は縮小して表示されます。"
 msgstr ""
 
-#: lib/html-forms.php:679
+#: lib/html-forms.php:681
 msgid "画像を選択してください。"
 msgstr ""
 
-#: lib/html-forms.php:687
+#: lib/html-forms.php:689
 msgid "画像の選択"
 msgstr ""
 
-#: lib/html-forms.php:840
+#: lib/html-forms.php:842
 msgid "フロントページのみ"
 msgstr ""
 
-#: lib/html-forms.php:841
+#: lib/html-forms.php:843
 #: lib/page-settings/settings-tabs.php:23
 #: lib/page-settings/sns-follow-forms.php:91
 #: lib/page-settings/sns-share-forms-bottom.php:95
@@ -2783,7 +2783,7 @@ msgstr ""
 msgid "投稿"
 msgstr ""
 
-#: lib/html-forms.php:842
+#: lib/html-forms.php:844
 #: lib/page-settings/about-forms.php:82
 #: lib/page-settings/settings-tabs.php:24
 #: lib/page-settings/sns-follow-forms.php:94
@@ -2795,135 +2795,135 @@ msgstr ""
 msgid "固定ページ"
 msgstr ""
 
-#: lib/html-forms.php:843
+#: lib/html-forms.php:845
 msgid "カテゴリー一覧"
 msgstr ""
 
-#: lib/html-forms.php:844
+#: lib/html-forms.php:846
 msgid "タグ一覧"
 msgstr ""
 
-#: lib/html-forms.php:845
+#: lib/html-forms.php:847
 msgid "著者一覧"
 msgstr ""
 
-#: lib/html-forms.php:846
+#: lib/html-forms.php:848
 msgid "アーカイブ一覧"
 msgstr ""
 
-#: lib/html-forms.php:847
+#: lib/html-forms.php:849
 msgid "検索結果一覧"
 msgstr ""
 
-#: lib/html-forms.php:848
+#: lib/html-forms.php:850
 #: lib/page-settings/settings-tabs.php:40
 #: lib/widget-areas.php:501
 msgid "404ページ"
 msgstr ""
 
-#: lib/html-forms.php:853
+#: lib/html-forms.php:855
 msgid "AMPページ"
 msgstr ""
 
-#: lib/html-forms.php:856
+#: lib/html-forms.php:858
 msgid "wpForoページ"
 msgstr ""
 
-#: lib/html-forms.php:859
+#: lib/html-forms.php:861
 msgid "bbPressページ"
 msgstr ""
 
-#: lib/html-forms.php:862
+#: lib/html-forms.php:864
 msgid "BuddyPressページ"
 msgstr ""
 
-#: lib/html-forms.php:865
+#: lib/html-forms.php:867
 msgid "プラグインフォーラムページ（bbPress、BuddyPress、wpForo）"
 msgstr ""
 
-#: lib/html-forms.php:924
+#: lib/html-forms.php:926
 msgid "投稿ID入力"
 msgstr ""
 
-#: lib/html-forms.php:925
-#: lib/html-forms.php:945
-#: lib/html-forms.php:965
+#: lib/html-forms.php:927
+#: lib/html-forms.php:947
+#: lib/html-forms.php:967
 msgid "例：111,222,333"
 msgstr ""
 
-#: lib/html-forms.php:926
+#: lib/html-forms.php:928
 msgid "投稿IDをカンマ区切りで入力してください。"
 msgstr ""
 
-#: lib/html-forms.php:944
+#: lib/html-forms.php:946
 msgid "固定ページID入力"
 msgstr ""
 
-#: lib/html-forms.php:946
+#: lib/html-forms.php:948
 msgid "固定ページIDをカンマ区切りで入力してください。"
 msgstr ""
 
-#: lib/html-forms.php:964
+#: lib/html-forms.php:966
 msgid "タグID入力"
 msgstr ""
 
-#: lib/html-forms.php:966
+#: lib/html-forms.php:968
 msgid "タグIDをカンマ区切りで入力してください。"
 msgstr ""
 
-#: lib/html-forms.php:1004
+#: lib/html-forms.php:1006
 msgid "現在、「カスタム投稿タイプ」は存在しません。"
 msgstr ""
 
-#: lib/html-forms.php:1020
+#: lib/html-forms.php:1022
 #: tmp/admin-panel.php:39
 msgid "WLWで編集"
 msgstr ""
 
-#: lib/html-forms.php:1104
+#: lib/html-forms.php:1106
 msgid "人気記事は見つかりませんでした。"
 msgstr ""
 
-#: lib/html-forms.php:1352
-#: lib/html-forms.php:1925
+#: lib/html-forms.php:1354
+#: lib/html-forms.php:1927
 msgid "記事は見つかりませんでした。"
 msgstr ""
 
 #. translators: %s: author's display name
-#: lib/html-forms.php:1476
+#: lib/html-forms.php:1478
 #, php-format
 msgid "Posts by %s"
 msgstr ""
 
-#: lib/html-forms.php:1480
+#: lib/html-forms.php:1482
 msgid "NO USER"
 msgstr ""
 
-#: lib/html-forms.php:1519
+#: lib/html-forms.php:1521
 msgid "管理者用エラーメッセージ"
 msgstr ""
 
-#: lib/html-forms.php:1762
+#: lib/html-forms.php:1764
 msgid "おすすめ"
 msgstr ""
 
-#: lib/html-forms.php:1765
+#: lib/html-forms.php:1767
 msgid "新着"
 msgstr ""
 
-#: lib/html-forms.php:1768
+#: lib/html-forms.php:1770
 msgid "注目"
 msgstr ""
 
-#: lib/html-forms.php:1771
+#: lib/html-forms.php:1773
 msgid "必見"
 msgstr ""
 
-#: lib/html-forms.php:1774
+#: lib/html-forms.php:1776
 msgid "お得"
 msgstr ""
 
-#: lib/html-forms.php:1830
+#: lib/html-forms.php:1832
 #: lib/shortcodes.php:1074
 #: lib/widgets/info-list.php:19
 #: lib/widgets/info-list.php:96
@@ -9287,6 +9287,34 @@ msgstr ""
 msgid "ブロックインサーターでCocoonブロックをまとめて表示する位置を選択します。「よく使うもの」が表示される場合は、その直後が先頭になります。"
 msgstr ""
 
+#: lib/page-settings/editor-forms.php:228
+msgid "拡張カラーパレット色"
+msgstr ""
+
+#: lib/page-settings/editor-forms.php:239
+msgid "任意のカラーパレット色を設定できます。"
+msgstr ""
+
+#: lib/page-settings/editor-forms.php:256
+msgid "旧エディター設定"
+msgstr ""
+
+#: lib/page-settings/editor-forms.php:261
+msgid "ビジュアルエディター用の設定です。"
+msgstr ""
+
+#: lib/page-settings/editor-forms.php:266
+msgid "確認ダイアログ"
+msgstr ""
+
+#: lib/page-settings/editor-forms.php:270
+msgid "ページ公開前に確認アラートを出す"
+msgstr ""
+
+#: lib/page-settings/editor-forms.php:271
+msgid "記事を投稿する前に確認ダイアログを表示します。※旧エディター用の設定"
+msgstr ""
+
 #: lib/page-settings/editor-funcs.php:199
 msgid "先頭"
 msgstr ""
@@ -9317,34 +9345,6 @@ msgstr ""
 
 #: lib/page-settings/editor-funcs.php:206
 msgid "末尾"
-msgstr ""
-
-#: lib/page-settings/editor-forms.php:228
-msgid "拡張カラーパレット色"
-msgstr ""
-
-#: lib/page-settings/editor-forms.php:239
-msgid "任意のカラーパレット色を設定できます。"
-msgstr ""
-
-#: lib/page-settings/editor-forms.php:256
-msgid "旧エディター設定"
-msgstr ""
-
-#: lib/page-settings/editor-forms.php:261
-msgid "ビジュアルエディター用の設定です。"
-msgstr ""
-
-#: lib/page-settings/editor-forms.php:266
-msgid "確認ダイアログ"
-msgstr ""
-
-#: lib/page-settings/editor-forms.php:270
-msgid "ページ公開前に確認アラートを出す"
-msgstr ""
-
-#: lib/page-settings/editor-forms.php:271
-msgid "記事を投稿する前に確認ダイアログを表示します。※旧エディター用の設定"
 msgstr ""
 
 #: lib/page-settings/footer-forms.php:13
