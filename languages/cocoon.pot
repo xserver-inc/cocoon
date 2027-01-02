@@ -1,4 +1,4 @@
-# Copyright (C) 2026 わいひら
+# Copyright (C) 2027 わいひら
 # This file is distributed under the GNU General Public License.
 msgid ""
 msgstr ""
@@ -20089,7 +20089,7 @@ msgstr ""
 msgid "太字（boldクラス指定）"
 msgstr ""
 
-#: blocks/src/toolbutton/clear-format.js:16
+#: blocks/src/toolbutton/clear-format.js:17
 msgid "書式のクリア"
 msgstr ""
 
