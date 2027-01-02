@@ -7769,6 +7769,46 @@ msgid "ブロックエディターの「スタイル」オプションを表示�
 msgstr "블록 에디터의 \"스타일\" 옵션을 표시할지 여부."
 
 #: lib/page-settings/editor-forms.php:215
+msgid "Cocoonブロックの表示位置"
+msgstr "Cocoon 블록 표시 위치"
+
+#: lib/page-settings/editor-forms.php:220
+msgid "ブロックインサーターでCocoonブロックをまとめて表示する位置を選択します。「よく使うもの」が表示される場合は、その直後が先頭になります。"
+msgstr "블록 삽입기에서 Cocoon 블록 카테고리를 모아서 표시할 위치를 선택하세요. ‘자주 사용하는 블록’이 표시되면 ‘맨 위’는 해당 섹션 바로 아래를 의미합니다."
+
+#: lib/page-settings/editor-funcs.php:199
+msgid "先頭"
+msgstr "맨 위"
+
+#: lib/page-settings/editor-funcs.php:200
+msgid "テキストの後"
+msgstr "텍스트 다음"
+
+#: lib/page-settings/editor-funcs.php:201
+msgid "メディアの後"
+msgstr "미디어 다음"
+
+#: lib/page-settings/editor-funcs.php:202
+msgid "デザインの後"
+msgstr "디자인 다음"
+
+#: lib/page-settings/editor-funcs.php:203
+msgid "ウィジェットの後"
+msgstr "위젯 다음"
+
+#: lib/page-settings/editor-funcs.php:204
+msgid "テーマの後"
+msgstr "테마 다음"
+
+#: lib/page-settings/editor-funcs.php:205
+msgid "埋め込みの後"
+msgstr "임베드 다음"
+
+#: lib/page-settings/editor-funcs.php:206
+msgid "末尾"
+msgstr "맨 아래"
+
+#: lib/page-settings/editor-forms.php:215
 msgid "拡張カラーパレット色"
 msgstr "확장 컬러 팔레트 색"
 

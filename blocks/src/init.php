@@ -402,7 +402,7 @@ if (is_admin()) {
 if (!function_exists('add_cocoon_theme_block_categories')):
 	function add_cocoon_theme_block_categories($categories, $post)
 	{
-		$block_categories = array_merge($categories, [
+		$cocoon_categories = [
 			[
 				'slug' => THEME_NAME . '-block',
 				'title' => __('Cocoonブロック', THEME_NAME),
@@ -428,18 +428,32 @@ if (!function_exists('add_cocoon_theme_block_categories')):
 				'title' => __('Cocoonショートコード', THEME_NAME),
 				//'icon' => 'heart',
 			],
-			[
-				'slug' => THEME_NAME . '-old',
-				'title' => __('Cocoon旧ブロック（非推奨）', THEME_NAME),
-				//'icon' => 'heart',
-			],
-		]);
-		//ブロックカテゴリーのフィルターフック
-		$block_categories = apply_filters(
-			'cocoon_theme_block_categories',
-			$block_categories
-		);
-		return $block_categories;
+		];
+
+		// 指定カテゴリーの直後までの件数が挿入位置。該当なしの場合は末尾
+		$position = get_cocoon_block_category_position();
+		$offset = 0;
+		if ( 'last' === $position ) {
+			$offset = count( $categories );
+		} elseif ( 'first' !== $position ) {
+			foreach ( $categories as $category ) {
+				++$offset;
+				if ( ( $category['slug'] ?? null ) === $position ) {
+					break;
+				}
+			}
+		}
+
+		// 既存の順番を保ったまま現行の5カテゴリーをまとめて挿入
+		array_splice( $categories, $offset, 0, $cocoon_categories );
+
+		// 表示位置の設定にかかわらず末尾に残す旧ブロック
+		$categories[] = [
+			'slug'  => THEME_NAME . '-old',
+			'title' => __( 'Cocoon旧ブロック（非推奨）', THEME_NAME ),
+		];
+
+		return apply_filters( 'cocoon_theme_block_categories', $categories );
 	}
 endif;
 

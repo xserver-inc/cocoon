@@ -209,6 +209,19 @@ if ( !defined( 'ABSPATH' ) ) exit; ?>
           </td>
         </tr>
 
+        <!-- Cocoonブロックの表示位置 -->
+        <tr>
+          <th scope="row">
+            <?php generate_label_tag( OP_COCOON_BLOCK_CATEGORY_POSITION, __( 'Cocoonブロックの表示位置', THEME_NAME ) ); ?>
+          </th>
+          <td>
+            <?php
+            generate_selectbox_tag( OP_COCOON_BLOCK_CATEGORY_POSITION, get_cocoon_block_category_position_options(), get_cocoon_block_category_position(), null, false, OP_COCOON_BLOCK_CATEGORY_POSITION );
+            generate_tips_tag( __( 'ブロックインサーターでCocoonブロックをまとめて表示する位置を選択します。「よく使うもの」が表示される場合は、その直後が先頭になります。', THEME_NAME ) );
+            ?>
+          </td>
+        </tr>
+
         <!-- 拡張カラーパレット色 -->
         <tr>
           <th scope="row">

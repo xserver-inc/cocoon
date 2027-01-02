@@ -65,7 +65,9 @@ endif;
 
 //セレクトボックスの生成
 if ( !function_exists( 'generate_selectbox_tag' ) ):
-function generate_selectbox_tag($name, $options, $now_value, $label = null, $icon_font_visible = false){
+function generate_selectbox_tag($name, $options, $now_value, $label = null, $icon_font_visible = false, $id = null){
+  // 項目名のラベルと関連付ける場合だけ指定する選択欄のID
+  $id_attribute = $id ? ' id="' . esc_attr( $id ) . '"' : '';
   $style = null;
   if ($icon_font_visible) {
     $style = ' style="font-family: FontAwesome;font-size: 20px;text-align: center;"';
@@ -77,7 +79,7 @@ function generate_selectbox_tag($name, $options, $now_value, $label = null, $ico
   }
 
   ?>
-  <select name="<?php echo $name; ?>"<?php echo $style; ?>>
+  <select name="<?php echo $name; ?>"<?php echo $id_attribute . $style; ?>>
     <?php
     foreach ($options as $value => $caption) {
       //アイコンフォントを利用する場合

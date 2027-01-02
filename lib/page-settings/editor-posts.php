@@ -62,6 +62,11 @@ update_theme_option(OP_BLOCK_EDITOR_RANKING_SHORTCODE_DROPDOWN_VISIBLE);
 //ブロックエディタースタイルブロックオプション有効
 update_theme_option(OP_BLOCK_EDITOR_STYLE_BLOCK_OPTION_VISIBLE);
 
+// 選択肢に含まれる表示位置だけの保存
+if ( is_valid_cocoon_block_category_position( $_POST[ OP_COCOON_BLOCK_CATEGORY_POSITION ] ?? null ) ) {
+  update_theme_option( OP_COCOON_BLOCK_CATEGORY_POSITION );
+}
+
 //拡張カラーパレット色A
 update_theme_option(OP_BLOCK_EDITOR_EXTENDED_PALETTE_COLOR_A);
 

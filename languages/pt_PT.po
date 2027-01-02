@@ -8139,6 +8139,46 @@ msgid "ブロックエディターの「スタイル」オプションを表示�
 msgstr "Exibir a opção de \"Estilo\" no editor de blocos."
 
 #: lib/page-settings/editor-forms.php:215
+msgid "Cocoonブロックの表示位置"
+msgstr "Posição dos blocos do Cocoon"
+
+#: lib/page-settings/editor-forms.php:220
+msgid "ブロックインサーターでCocoonブロックをまとめて表示する位置を選択します。「よく使うもの」が表示される場合は、その直後が先頭になります。"
+msgstr "Escolha onde agrupar as categorias de blocos do Cocoon no inseridor de blocos. Se a secção «Mais utilizados» estiver visível, a opção «No início» coloca as categorias imediatamente abaixo."
+
+#: lib/page-settings/editor-funcs.php:199
+msgid "先頭"
+msgstr "No início"
+
+#: lib/page-settings/editor-funcs.php:200
+msgid "テキストの後"
+msgstr "Após Texto"
+
+#: lib/page-settings/editor-funcs.php:201
+msgid "メディアの後"
+msgstr "Após Multimédia"
+
+#: lib/page-settings/editor-funcs.php:202
+msgid "デザインの後"
+msgstr "Após Design"
+
+#: lib/page-settings/editor-funcs.php:203
+msgid "ウィジェットの後"
+msgstr "Após Widgets"
+
+#: lib/page-settings/editor-funcs.php:204
+msgid "テーマの後"
+msgstr "Após Tema"
+
+#: lib/page-settings/editor-funcs.php:205
+msgid "埋め込みの後"
+msgstr "Após Conteúdos incorporados"
+
+#: lib/page-settings/editor-funcs.php:206
+msgid "末尾"
+msgstr "No fim"
+
+#: lib/page-settings/editor-forms.php:215
 msgid "拡張カラーパレット色"
 msgstr "Cores da paleta de cores estendida"
 

@@ -80,7 +80,7 @@ msgstr ""
 msgid "Cocoonショートコード"
 msgstr ""
 
-#: blocks/src/init.php:433
+#: blocks/src/init.php:453
 msgid "Cocoon旧ブロック（非推奨）"
 msgstr ""
 
@@ -2512,32 +2512,32 @@ msgid "淡い緑"
 msgstr ""
 
 #: lib/gutenberg.php:193
-#: lib/page-settings/editor-forms.php:219
+#: lib/page-settings/editor-forms.php:232
 msgid "拡張色A"
 msgstr ""
 
 #: lib/gutenberg.php:198
-#: lib/page-settings/editor-forms.php:220
+#: lib/page-settings/editor-forms.php:233
 msgid "拡張色B"
 msgstr ""
 
 #: lib/gutenberg.php:203
-#: lib/page-settings/editor-forms.php:221
+#: lib/page-settings/editor-forms.php:234
 msgid "拡張色C"
 msgstr ""
 
 #: lib/gutenberg.php:208
-#: lib/page-settings/editor-forms.php:222
+#: lib/page-settings/editor-forms.php:235
 msgid "拡張色D"
 msgstr ""
 
 #: lib/gutenberg.php:213
-#: lib/page-settings/editor-forms.php:223
+#: lib/page-settings/editor-forms.php:236
 msgid "拡張色E"
 msgstr ""
 
 #: lib/gutenberg.php:218
-#: lib/page-settings/editor-forms.php:224
+#: lib/page-settings/editor-forms.php:237
 msgid "拡張色F"
 msgstr ""
 
@@ -9280,30 +9280,70 @@ msgid "ブロックエディターの「スタイル」オプションを表示�
 msgstr ""
 
 #: lib/page-settings/editor-forms.php:215
+msgid "Cocoonブロックの表示位置"
+msgstr ""
+
+#: lib/page-settings/editor-forms.php:220
+msgid "ブロックインサーターでCocoonブロックをまとめて表示する位置を選択します。「よく使うもの」が表示される場合は、その直後が先頭になります。"
+msgstr ""
+
+#: lib/page-settings/editor-funcs.php:199
+msgid "先頭"
+msgstr ""
+
+#: lib/page-settings/editor-funcs.php:200
+msgid "テキストの後"
+msgstr ""
+
+#: lib/page-settings/editor-funcs.php:201
+msgid "メディアの後"
+msgstr ""
+
+#: lib/page-settings/editor-funcs.php:202
+msgid "デザインの後"
+msgstr ""
+
+#: lib/page-settings/editor-funcs.php:203
+msgid "ウィジェットの後"
+msgstr ""
+
+#: lib/page-settings/editor-funcs.php:204
+msgid "テーマの後"
+msgstr ""
+
+#: lib/page-settings/editor-funcs.php:205
+msgid "埋め込みの後"
+msgstr ""
+
+#: lib/page-settings/editor-funcs.php:206
+msgid "末尾"
+msgstr ""
+
+#: lib/page-settings/editor-forms.php:228
 msgid "拡張カラーパレット色"
 msgstr ""
 
-#: lib/page-settings/editor-forms.php:226
+#: lib/page-settings/editor-forms.php:239
 msgid "任意のカラーパレット色を設定できます。"
 msgstr ""
 
-#: lib/page-settings/editor-forms.php:243
+#: lib/page-settings/editor-forms.php:256
 msgid "旧エディター設定"
 msgstr ""
 
-#: lib/page-settings/editor-forms.php:248
+#: lib/page-settings/editor-forms.php:261
 msgid "ビジュアルエディター用の設定です。"
 msgstr ""
 
-#: lib/page-settings/editor-forms.php:253
+#: lib/page-settings/editor-forms.php:266
 msgid "確認ダイアログ"
 msgstr ""
 
-#: lib/page-settings/editor-forms.php:257
+#: lib/page-settings/editor-forms.php:270
 msgid "ページ公開前に確認アラートを出す"
 msgstr ""
 
-#: lib/page-settings/editor-forms.php:258
+#: lib/page-settings/editor-forms.php:271
 msgid "記事を投稿する前に確認ダイアログを表示します。※旧エディター用の設定"
 msgstr ""
 

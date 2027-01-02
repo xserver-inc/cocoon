@@ -7696,6 +7696,46 @@ msgid "ブロックエディターの「スタイル」オプションを表示�
 msgstr "是否顯示區塊編輯器的「樣式」選項。"
 
 #: lib/page-settings/editor-forms.php:215
+msgid "Cocoonブロックの表示位置"
+msgstr "Cocoon 區塊顯示位置"
+
+#: lib/page-settings/editor-forms.php:220
+msgid "ブロックインサーターでCocoonブロックをまとめて表示する位置を選択します。「よく使うもの」が表示される場合は、その直後が先頭になります。"
+msgstr "選取在區塊插入器中集中顯示各個 Cocoon 區塊分類的位置。如果有顯示「常用」區域，選取「最上方」會將這些分類放在該區域正下方。"
+
+#: lib/page-settings/editor-funcs.php:199
+msgid "先頭"
+msgstr "最上方"
+
+#: lib/page-settings/editor-funcs.php:200
+msgid "テキストの後"
+msgstr "文字之後"
+
+#: lib/page-settings/editor-funcs.php:201
+msgid "メディアの後"
+msgstr "媒體之後"
+
+#: lib/page-settings/editor-funcs.php:202
+msgid "デザインの後"
+msgstr "設計之後"
+
+#: lib/page-settings/editor-funcs.php:203
+msgid "ウィジェットの後"
+msgstr "小工具之後"
+
+#: lib/page-settings/editor-funcs.php:204
+msgid "テーマの後"
+msgstr "佈景主題之後"
+
+#: lib/page-settings/editor-funcs.php:205
+msgid "埋め込みの後"
+msgstr "嵌入內容之後"
+
+#: lib/page-settings/editor-funcs.php:206
+msgid "末尾"
+msgstr "最下方"
+
+#: lib/page-settings/editor-forms.php:215
 msgid "拡張カラーパレット色"
 msgstr "擴展色盤顏色"
 

@@ -190,6 +190,39 @@ function is_block_editor_style_block_option_visible(){
 }
 endif;
 
+// ブロックインサーターでのCocoonブロックの表示位置
+define( 'OP_COCOON_BLOCK_CATEGORY_POSITION', 'cocoon_block_category_position' );
+if ( ! function_exists( 'get_cocoon_block_category_position_options' ) ) :
+function get_cocoon_block_category_position_options() {
+  // 先頭と末尾以外は、挿入箇所の目印となるWordPress標準カテゴリーのスラッグ
+  return array(
+    'first'   => __( '先頭', THEME_NAME ),
+    'text'    => __( 'テキストの後', THEME_NAME ),
+    'media'   => __( 'メディアの後', THEME_NAME ),
+    'design'  => __( 'デザインの後', THEME_NAME ),
+    'widgets' => __( 'ウィジェットの後', THEME_NAME ),
+    'theme'   => __( 'テーマの後', THEME_NAME ),
+    'embed'   => __( '埋め込みの後', THEME_NAME ),
+    'last'    => __( '末尾', THEME_NAME ),
+  );
+}
+endif;
+
+// 設定画面の選択肢と保存値の照合
+if ( ! function_exists( 'is_valid_cocoon_block_category_position' ) ) :
+function is_valid_cocoon_block_category_position( $position ) {
+  return is_string( $position ) && isset( get_cocoon_block_category_position_options()[ $position ] );
+}
+endif;
+
+// 未設定時や無効な保存値の読み込み時の既定位置
+if ( ! function_exists( 'get_cocoon_block_category_position' ) ) :
+function get_cocoon_block_category_position() {
+  $position = get_theme_option( OP_COCOON_BLOCK_CATEGORY_POSITION );
+  return is_valid_cocoon_block_category_position( $position ) ? $position : 'media';
+}
+endif;
+
 //拡張カラーパレット色A
 define('OP_BLOCK_EDITOR_EXTENDED_PALETTE_COLOR_A', 'block_editor_extended_palette_color_a');
 if ( !function_exists( 'get_block_editor_extended_palette_color_a' ) ):
